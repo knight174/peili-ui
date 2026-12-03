@@ -21,5 +21,5 @@ export async function readJsonFile<
  * @param rests {@link JSON.stringify} 的参数
  */
 export async function writeJsonFile(filePath: string, ...rests: Parameters<typeof JSON.stringify>) {
-  await writeFile(filePath, JSON.stringify(...rests), 'utf-8');
+  await writeFile(filePath, `${JSON.stringify(...rests)}\n`, 'utf-8');
 }
