@@ -4,11 +4,17 @@ import { mdPlugin } from './plugins';
 import apiConfig from '../configs/api.json';
 import componentsConfig from '../configs/components.json';
 
+const docsBase = process.env.DOCS_BASE || '/';
+
 // 配置参考：https://vitepress.dev/reference/site-config
 export default defineConfig({
+  base: docsBase,
   ignoreDeadLinks: true,
   title: 'PeiliUI',
   description: 'Vue3 组件库',
+  head: [
+    ['link', { rel: 'icon', href: `${docsBase}favicon.ico` }],
+  ],
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/' },
