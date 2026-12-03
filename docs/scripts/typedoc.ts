@@ -1,19 +1,22 @@
 // docs/scripts/typedoc.ts
 import { Application, TSConfigReader, ReflectionKind, ProjectReflection } from 'typedoc';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { readFile, writeFile } from 'node:fs/promises';
 import { DefaultTheme } from 'vitepress';
 
+const currentDir = dirname(fileURLToPath(import.meta.url));
+
 /** 从整个工程的根目录计算路径 */
-const fromRoot = (...paths: string[]) => join(__dirname, '..', '..', ...paths);
+const fromRoot = (...paths: string[]) => join(currentDir, '..', '..', ...paths);
 
 const tsConfigPath = fromRoot('tsconfig.src.json');
 
 /** 文档输出目录 */
-const OUT_DIR = join(__dirname, '..', 'api');
+const OUT_DIR = join(currentDir, '..', 'api');
 
 /** 章节导航配置所在目录 */
-const CONFIGS_DIR = join(__dirname, '..', 'configs');
+const CONFIGS_DIR = join(currentDir, '..', 'configs');
 
 async function readComponentsConfig(jsonDir: string) {
   const buffer = await readFile(jsonDir, 'utf8');

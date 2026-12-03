@@ -1,1 +1,105 @@
-# 组件首页
+# 组件总览
+
+PeiliUI 提供基于 Vue 3、TypeScript 与三层语义 Design Token 构建的基础、配置、表单与反馈组件。
+
+<script setup lang="ts">
+const groups = [
+  {
+    title: '基础组件',
+    items: [
+      { name: 'Button 按钮', desc: '通过 variant 区分外观的操作按钮', link: './button' },
+      { name: 'Popup 弹出层', desc: '相对锚点定位的通用浮层底座', link: './popup' },
+      { name: 'Overlay 遮罩层', desc: '全屏遮罩底座，支持层叠与点击关闭', link: './overlay' },
+    ],
+  },
+  {
+    title: '配置组件',
+    items: [
+      { name: 'ConfigProvider 配置', desc: '为子树注入语义主题变量，实现局部换肤', link: './config-provider' },
+    ],
+  },
+  {
+    title: '表单组件',
+    items: [
+      { name: 'Input 输入框', desc: '文本输入，支持清空、尺寸、只读与前后缀插槽', link: './input' },
+      { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持清空、禁用与尺寸', link: './select' },
+    ],
+  },
+  {
+    title: '反馈组件',
+    items: [
+      { name: 'Dropdown 下拉菜单', desc: '操作指令菜单，支持分割线与禁用项', link: './dropdown' },
+      { name: 'Tooltip 文字提示', desc: '轻量 hover / focus 文本提示', link: './tooltip' },
+      { name: 'Popover 气泡卡片', desc: '支持标题与富内容插槽的可交互浮层', link: './popover' },
+      { name: 'Dialog 对话框', desc: '模态确认与表单弹窗，内置焦点与 Esc 栈管理', link: './dialog' },
+      { name: 'Drawer 抽屉', desc: '四方向滑出的侧边面板，适合详情与配置', link: './drawer' },
+    ],
+  },
+];
+</script>
+
+<div v-for="group in groups" :key="group.title" class="comp-group">
+  <h2>{{ group.title }}</h2>
+  <ul role="list" class="comp-grid">
+    <li v-for="item in group.items" :key="item.link">
+      <a :href="item.link" class="comp-card">
+        <span class="comp-name">{{ item.name }}</span>
+        <span class="comp-desc">{{ item.desc }}</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<style scoped>
+.comp-group {
+  margin-top: 24px;
+}
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.comp-grid li {
+  margin: 0;
+}
+
+.comp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  text-decoration: none;
+  background-color: rgb(var(--pl-card));
+  border: 1px solid rgb(var(--pl-border));
+  border-radius: var(--pl-radius-md, 8px);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.comp-card:hover {
+  background-color: rgb(var(--pl-accent) / 0.5);
+  border-color: rgb(var(--pl-primary));
+}
+
+.comp-card:focus-visible {
+  outline: 2px solid rgb(var(--pl-ring));
+  outline-offset: 2px;
+}
+
+.comp-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(var(--pl-foreground));
+}
+
+.comp-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(var(--pl-muted-foreground));
+}
+</style>
