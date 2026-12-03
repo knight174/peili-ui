@@ -73,7 +73,11 @@ async function resolveConfig(documentJsonDir: string, componentsConfigJsonDir: s
   });
 
   // 输出最终的导航对象
-  await writeFile(join(CONFIGS_DIR, 'api.json'), JSON.stringify(componentsConfig, null, 2), 'utf8');
+  await writeFile(
+    join(CONFIGS_DIR, 'api.json'),
+    `${JSON.stringify(componentsConfig, null, 2)}\n`,
+    'utf8',
+  );
 }
 
 async function main() {
