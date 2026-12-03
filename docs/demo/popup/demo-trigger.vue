@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { PlButton, PlPopup } from 'peili-ui';
-
-const visible = ref(false);
 </script>
 
 <template>
-  <div class="demo-popup">
+  <div class="demo-row">
     <PlPopup trigger="click" placement="bottom-start">
       <template #reference>
         <PlButton>
@@ -15,20 +12,7 @@ const visible = ref(false);
       </template>
       <template #content>
         <div class="panel">
-          非受控 Popup 内容
-        </div>
-      </template>
-    </PlPopup>
-
-    <PlPopup v-model:visible="visible" trigger="manual" placement="bottom">
-      <template #reference>
-        <PlButton variant="secondary" @click="visible = !visible">
-          Manual：{{ visible ? '已打开' : '已关闭' }}
-        </PlButton>
-      </template>
-      <template #content>
-        <div class="panel">
-          受控 Popup 内容
+          点击触发的非受控 Popup 内容
         </div>
       </template>
     </PlPopup>
@@ -36,12 +20,12 @@ const visible = ref(false);
     <PlPopup trigger="hover" placement="top" show-arrow>
       <template #reference>
         <PlButton variant="secondary">
-          Hover 触发
+          Hover 触发（带箭头）
         </PlButton>
       </template>
       <template #content>
         <div class="panel">
-          Hover Popup
+          悬停展示，移出自动关闭
         </div>
       </template>
     </PlPopup>
@@ -49,7 +33,7 @@ const visible = ref(false);
 </template>
 
 <style scoped>
-.demo-popup {
+.demo-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;

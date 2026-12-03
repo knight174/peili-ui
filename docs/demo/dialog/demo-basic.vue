@@ -10,8 +10,10 @@ const visible = ref(false);
     <PlButton @click="visible = true">
       打开对话框
     </PlButton>
-    <PlDialog v-model="visible" title="提示" width="420px">
-      <p>这是一个基于 Overlay 的 Dialog。</p>
+    <PlDialog v-model="visible" title="操作提示" width="420px">
+      <p style="margin: 0">
+        这是一个基于 Overlay 的模态对话框，支持 Esc 键与点击遮罩关闭。
+      </p>
       <template #footer>
         <PlButton variant="secondary" @click="visible = false">
           取消

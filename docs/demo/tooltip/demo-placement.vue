@@ -4,22 +4,22 @@ import { PlButton, PlTooltip } from 'peili-ui';
 
 <template>
   <div class="demo-row">
-    <PlTooltip content="Top 提示" placement="top">
+    <PlTooltip content="上方提示" placement="top">
       <PlButton variant="secondary">
         Top
       </PlButton>
     </PlTooltip>
-    <PlTooltip content="Bottom 提示" placement="bottom">
+    <PlTooltip content="下方提示" placement="bottom">
       <PlButton variant="secondary">
         Bottom
       </PlButton>
     </PlTooltip>
-    <PlTooltip content="Left 提示" placement="left">
+    <PlTooltip content="左侧提示" placement="left">
       <PlButton variant="secondary">
         Left
       </PlButton>
     </PlTooltip>
-    <PlTooltip content="Right 提示" placement="right">
+    <PlTooltip content="右侧提示" placement="right">
       <PlButton variant="secondary">
         Right
       </PlButton>
