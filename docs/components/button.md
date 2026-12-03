@@ -1,6 +1,6 @@
 # Button 按钮
 
-常用的操作按钮。通过 `variant` 区分外观（`default` / `secondary` / `destructive` / `outline` / `ghost` / `link`），不再使用 Element 式的 `type` 色相矩阵。
+常用的操作按钮，通过 `variant` 区分外观（`default` / `secondary` / `destructive` / `outline` / `ghost` / `link`）。
 
 外观由语义 token 驱动，换肤见 [Design Tokens](../guide/design-tokens.md) 与 [ConfigProvider](./config-provider.md)。
 
@@ -38,8 +38,22 @@ Dialog footer 中 `default` 与 `secondary` 搭配，形成主次。
 
 :::
 
-## Button API
+## API
 
-## [Button Props](../api/Button/interfaces/ButtonProps.md)
+### Props
 
-## [Button Slots](../api/Button/interfaces/ButtonSlots.md)
+| 属性       | 说明         | 类型                                                                          | 默认值      |
+| ---------- | ------------ | ----------------------------------------------------------------------------- | ----------- |
+| `variant`  | 按钮外观变体 | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` |
+| `disabled` | 是否禁用     | `boolean`                                                                     | `false`     |
+
+### Slots
+
+| 插槽名    | 说明     |
+| --------- | -------- |
+| `default` | 按钮内容 |
+
+### 完整类型定义
+
+- [ButtonProps](../api/Button/interfaces/ButtonProps.md)
+- [ButtonSlots](../api/Button/interfaces/ButtonSlots.md)

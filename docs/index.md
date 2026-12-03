@@ -28,6 +28,6 @@ hero:
       text: 演练场
       link: /playground
     - theme: alt
-      text: Github
-      link: https://github.com/Knight174/peili-ui-lib
+      text: GitHub
+      link: https://github.com/Knight174/peili-ui
 ---

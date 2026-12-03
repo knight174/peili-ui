@@ -18,7 +18,18 @@ import App from './App.vue';
 createApp(App).use(Theme).mount('#app');
 ```
 
-项目需集成 [UnoCSS](https://unocss.dev/)，并使用 Peili 的 preset（见组件库 README）。
+## 配置 UnoCSS
+
+项目需集成 [UnoCSS](https://unocss.dev/)，并在 `uno.config.ts` 中启用 PeiliUI 的 preset：
+
+```ts
+import { defineConfig, presetUno } from 'unocss';
+import { peiliuiPreset } from '@peili-ui/styles/preset';
+
+export default defineConfig({
+  presets: [presetUno(), peiliuiPreset()],
+});
+```
 
 ## 主题
 
