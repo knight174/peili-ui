@@ -1,73 +1,90 @@
-import { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3';
 import { fn } from '@storybook/test';
-// import { action } from '@storybook/addon-actions';
-import { Button as MyButton } from '@peili-ui/button';
+import { PlButton } from '@peili-ui/button';
 
-// 用于描述组件的元信息
 const meta = {
-  title: 'UI/my-button',
-  component: MyButton,
-  tags: ['autodocs'], // 自动生成文档
+  title: 'UI/PlButton',
+  component: PlButton,
+  tags: ['autodocs'],
   argTypes: {
-    // 配置类型
-    type: {
-      // 控制类型
+    variant: {
       control: 'select',
-      // 配置可选项
-      options: ['primary', 'secondary', 'danger'],
+      options: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'],
     },
+    size: {
+      control: 'select',
+      options: ['xs', 'small', 'default', 'large'],
+    },
+    type: {
+      control: 'select',
+      options: ['button', 'submit', 'reset'],
+    },
+    disabled: { control: 'boolean' },
+    loading: { control: 'boolean' },
+    block: { control: 'boolean' },
+    icon: { control: 'boolean' },
   },
   args: {
-    // 配置默认值
-    type: 'primary',
-    // 配置事件
-    // onClick: action('click'),
+    variant: 'default',
+    size: 'default',
+    type: 'button',
+    disabled: false,
+    loading: false,
+    block: false,
+    icon: false,
     onClick: fn(),
   },
-} satisfies Meta<typeof MyButton>;
+} satisfies Meta<typeof PlButton>;
 
 export default meta;
 
-// 定义 story 的类型
 type Story = StoryObj<typeof meta>;
 
-// 导出 story
-export const Primary: Story = {
-  args: {
-    type: 'primary',
-  },
+export const Default: Story = {
   render: (args) => ({
-    components: { MyButton },
+    components: { PlButton },
     setup() {
       return { args };
     },
-    template: '<MyButton v-bind="args">Primary Button</MyButton>',
+    template: '<PlButton v-bind="args">Default Button</PlButton>',
   }),
 };
 
 export const Secondary: Story = {
   args: {
-    type: 'secondary',
+    variant: 'secondary',
   },
   render: (args) => ({
-    components: { MyButton },
+    components: { PlButton },
     setup() {
       return { args };
     },
-    template: '<MyButton v-bind="args">Secondary Button</MyButton>',
+    template: '<PlButton v-bind="args">Secondary Button</PlButton>',
   }),
 };
 
-export const Danger: Story = {
+export const Destructive: Story = {
   args: {
-    type: 'danger',
+    variant: 'destructive',
   },
-  // 配置测试
   render: (args) => ({
-    components: { MyButton },
+    components: { PlButton },
     setup() {
       return { args };
     },
-    template: '<MyButton v-bind="args">Danger Button</MyButton>',
+    template: '<PlButton v-bind="args">Destructive Button</PlButton>',
+  }),
+};
+
+export const Loading: Story = {
+  args: {
+    loading: true,
+  },
+  render: (args) => ({
+    components: { PlButton },
+    setup() {
+      return { args };
+    },
+    template: '<PlButton v-bind="args">Loading Button</PlButton>',
   }),
 };

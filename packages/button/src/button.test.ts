@@ -1,0 +1,182 @@
+import { describe, expect, it, vi } from 'vitest';
+import { mount } from '@vue/test-utils';
+import PlButton from './button.vue';
+import type { ButtonSize, ButtonVariant } from './props';
+
+describe('PlButton', () => {
+  it('renders native button with defaults', () => {
+    const wrapper = mount(PlButton, {
+      slots: { default: '提交' },
+    });
+
+    const btn = wrapper.find('button');
+    expect(btn.exists()).toBe(true);
+    expect(btn.attributes('type')).toBe('button');
+    expect(btn.classes()).toContain('pl-button');
+    expect(btn.classes()).toContain('pl-button--default');
+    expect(btn.attributes('disabled')).toBeUndefined();
+    expect(btn.attributes('aria-disabled')).toBeUndefined();
+    expect(btn.attributes('aria-busy')).toBeUndefined();
+    expect(btn.text()).toBe('提交');
+  });
+
+  it.each<ButtonVariant>([
+    'default',
+    'secondary',
+    'destructive',
+    'outline',
+    'ghost',
+    'link',
+  ])('applies variant class for %s', (variant) => {
+    const wrapper = mount(PlButton, {
+      props: { variant },
+      slots: { default: variant },
+    });
+
+    expect(wrapper.classes()).toContain(`pl-button--${variant}`);
+  });
+
+  it.each<Exclude<ButtonSize, 'default'>>(['xs', 'small', 'large'])(
+    'applies size class for %s',
+    (size) => {
+      const wrapper = mount(PlButton, {
+        props: { size },
+        slots: { default: size },
+      });
+
+      expect(wrapper.classes()).toContain(`pl-button--${size}`);
+    },
+  );
+
+  it('does not add extra size class for default size', () => {
+    const wrapper = mount(PlButton, {
+      props: { variant: 'secondary', size: 'default' },
+      slots: { default: 'Secondary' },
+    });
+
+    expect(wrapper.classes()).toContain('pl-button--secondary');
+    expect(wrapper.classes()).not.toContain('pl-button--default');
+  });
+
+  it('supports native type, block, and icon props', () => {
+    const wrapper = mount(PlButton, {
+      props: { type: 'submit', block: true, icon: true },
+      attrs: { 'aria-label': '搜索' },
+    });
+
+    expect(wrapper.attributes('type')).toBe('submit');
+    expect(wrapper.classes()).toContain('pl-button--block');
+    expect(wrapper.classes()).toContain('pl-button--icon');
+    expect(wrapper.attributes('aria-label')).toBe('搜索');
+  });
+
+  it('emits click event when interactive', async () => {
+    const wrapper = mount(PlButton, {
+      slots: { default: '点我' },
+    });
+
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toHaveLength(1);
+    expect(wrapper.emitted('click')![0][0]).toBeInstanceOf(MouseEvent);
+  });
+
+  it('blocks click and sets native disabled when disabled', async () => {
+    const wrapper = mount(PlButton, {
+      props: { disabled: true },
+      slots: { default: '禁用' },
+    });
+
+    expect(wrapper.classes()).toContain('pl-button--disabled');
+    expect(wrapper.attributes('disabled')).toBeDefined();
+    expect(wrapper.attributes('aria-disabled')).toBeUndefined();
+
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('sets aria-busy and aria-disabled, keeps focusability, and blocks click when loading', async () => {
+    const onParentClick = vi.fn();
+    const wrapper = mount({
+      components: { PlButton },
+      template: '<div @click="onParentClick"><PlButton loading type="submit">保存</PlButton></div>',
+      setup() {
+        return { onParentClick };
+      },
+    });
+
+    const btn = wrapper.findComponent(PlButton);
+    expect(btn.classes()).toContain('pl-button--loading');
+    expect(btn.attributes('disabled')).toBeUndefined();
+    expect(btn.attributes('aria-disabled')).toBe('true');
+    expect(btn.attributes('aria-busy')).toBe('true');
+    expect(btn.find('.pl-button__loading').attributes('aria-hidden')).toBe('true');
+    expect(btn.find('.pl-button__spinner').exists()).toBe(true);
+    expect(btn.text()).toContain('保存');
+
+    await btn.trigger('click');
+    expect(btn.emitted('click')).toBeUndefined();
+    expect(onParentClick).not.toHaveBeenCalled();
+  });
+
+  it('omits aria-disabled when both disabled and loading are true', () => {
+    const wrapper = mount(PlButton, {
+      props: { disabled: true, loading: true },
+      slots: { default: '加载中' },
+    });
+
+    expect(wrapper.attributes('disabled')).toBeDefined();
+    expect(wrapper.attributes('aria-disabled')).toBeUndefined();
+    expect(wrapper.attributes('aria-busy')).toBe('true');
+  });
+
+  it('renders prefix, suffix, and custom loading slots properly', async () => {
+    const wrapper = mount(PlButton, {
+      props: { loading: false },
+      slots: {
+        prefix: '<span class="custom-prefix">P</span>',
+        default: '内容',
+        suffix: '<span class="custom-suffix">S</span>',
+        loading: '<span class="custom-loader">L</span>',
+      },
+    });
+
+    expect(wrapper.find('.custom-prefix').exists()).toBe(true);
+    expect(wrapper.find('.custom-suffix').exists()).toBe(true);
+    expect(wrapper.find('.custom-loader').exists()).toBe(false);
+
+    await wrapper.setProps({ loading: true });
+    expect(wrapper.find('.custom-prefix').exists()).toBe(false);
+    expect(wrapper.find('.custom-loader').exists()).toBe(true);
+    expect(wrapper.find('.custom-suffix').exists()).toBe(true);
+    expect(wrapper.text()).toContain('内容');
+  });
+
+  it('hides default and suffix slots when icon button is loading', () => {
+    const wrapper = mount(PlButton, {
+      props: { icon: true, loading: true },
+      slots: {
+        default: '<span class="icon-glyph">*</span>',
+        suffix: '<span class="icon-suffix">!</span>',
+      },
+    });
+
+    expect(wrapper.find('.pl-button__spinner').exists()).toBe(true);
+    expect(wrapper.find('.icon-glyph').exists()).toBe(false);
+    expect(wrapper.find('.icon-suffix').exists()).toBe(false);
+  });
+
+  it('exposes focus and blur methods', () => {
+    const wrapper = mount(PlButton, {
+      attachTo: document.body,
+      slots: { default: '聚焦测试' },
+    });
+
+    wrapper.vm.focus();
+    expect(document.activeElement).toBe(wrapper.element);
+
+    wrapper.vm.blur();
+    expect(document.activeElement).not.toBe(wrapper.element);
+
+    wrapper.unmount();
+  });
+});

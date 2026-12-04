@@ -8,6 +8,14 @@
         "collapsed": true,
         "items": [
           {
+            "text": "ButtonEmits",
+            "link": "/api/Button/interfaces/ButtonEmits"
+          },
+          {
+            "text": "ButtonExpose",
+            "link": "/api/Button/interfaces/ButtonExpose"
+          },
+          {
             "text": "ButtonProps",
             "link": "/api/Button/interfaces/ButtonProps"
           },

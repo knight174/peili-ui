@@ -1,17 +1,38 @@
+@keyframes pl-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pl-button-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
 .pl-button {
   box-sizing: border-box;
   display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--pl-button-gap);
   align-items: center;
   justify-content: center;
-  min-height: var(--pl-button-height);
-  padding-block: 0;
+  min-block-size: var(--pl-button-height);
+  padding-block: var(--pl-button-padding-y);
   padding-inline: var(--pl-button-padding-x);
+  font-family: inherit;
   font-size: var(--pl-button-font-size);
-  font-weight: normal;
+  font-weight: var(--pl-button-font-weight);
   line-height: var(--pl-line-height-normal);
   color: var(--pl-button-color);
   text-align: center;
   text-decoration: none;
+  vertical-align: middle;
   cursor: pointer;
   user-select: none;
   background-color: var(--pl-button-bg-color);
@@ -19,20 +40,93 @@
   border-style: solid;
   border-width: 1px;
   border-radius: var(--pl-button-radius);
-  outline: none;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    opacity 150ms ease-out,
+    scale 150ms ease-out;
 
-  &:hover {
+  :where(svg) {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    pointer-events: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-button-focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  &:hover:not(:disabled, .pl-button--disabled, .pl-button--loading) {
     color: var(--pl-button-hover-color);
     background-color: var(--pl-button-hover-bg-color);
     border-color: var(--pl-button-hover-border-color);
   }
 
-  &:active {
+  &:active:not(:disabled, .pl-button--disabled, .pl-button--loading) {
     color: var(--pl-button-active-color);
     background-color: var(--pl-button-active-bg-color);
     border-color: var(--pl-button-active-border-color);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, .pl-button--disabled, .pl-button--loading, .pl-button--link) {
+      scale: 0.98;
+    }
+  }
+
+  &__loading,
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__spinner {
+    width: 1em;
+    height: 1em;
+    animation: pl-button-spin 0.8s linear infinite;
+  }
+
+  &__spinner-track {
+    opacity: 0.25;
+  }
+
+  /* Sizes */
+  &.pl-button--xs {
+    --pl-button-height: var(--pl-spacing-lg);
+    --pl-button-padding-x: var(--pl-spacing-xs);
+    --pl-button-padding-y: 2px;
+    --pl-button-gap: var(--pl-spacing-xxs);
+    --pl-button-font-size: var(--pl-font-size-xs);
+  }
+
+  &.pl-button--small {
+    --pl-button-height: var(--pl-spacing-xl);
+    --pl-button-padding-x: var(--pl-spacing-sm);
+    --pl-button-padding-y: 2px;
+    --pl-button-gap: var(--pl-spacing-xxs);
+    --pl-button-font-size: var(--pl-font-size-xs);
+  }
+
+  &.pl-button--large {
+    --pl-button-height: 40px;
+    --pl-button-padding-x: var(--pl-spacing-md);
+    --pl-button-padding-y: var(--pl-spacing-xxs);
+    --pl-button-gap: var(--pl-spacing-xs);
+    --pl-button-font-size: var(--pl-font-size-md);
+  }
+
+  /* Variants */
   &.pl-button--default {
     --pl-button-color: rgb(var(--pl-primary-foreground));
     --pl-button-bg-color: rgb(var(--pl-primary));
@@ -56,7 +150,7 @@
     --pl-button-hover-bg-color: rgb(var(--pl-accent));
     --pl-button-hover-border-color: rgb(var(--pl-border));
     --pl-button-active-color: rgb(var(--pl-accent-foreground));
-    --pl-button-active-bg-color: rgb(var(--pl-accent));
+    --pl-button-active-bg-color: color-mix(in srgb, rgb(var(--pl-accent)) 85%, rgb(var(--pl-foreground)));
     --pl-button-active-border-color: rgb(var(--pl-border));
     --pl-button-disabled-color: rgb(var(--pl-muted-foreground));
     --pl-button-disabled-bg-color: rgb(var(--pl-muted));
@@ -86,7 +180,7 @@
     --pl-button-hover-bg-color: rgb(var(--pl-accent));
     --pl-button-hover-border-color: rgb(var(--pl-border));
     --pl-button-active-color: rgb(var(--pl-accent-foreground));
-    --pl-button-active-bg-color: rgb(var(--pl-accent));
+    --pl-button-active-bg-color: color-mix(in srgb, rgb(var(--pl-accent)) 85%, rgb(var(--pl-foreground)));
     --pl-button-active-border-color: rgb(var(--pl-border));
     --pl-button-disabled-color: rgb(var(--pl-muted-foreground));
     --pl-button-disabled-bg-color: transparent;
@@ -101,7 +195,7 @@
     --pl-button-hover-bg-color: rgb(var(--pl-accent));
     --pl-button-hover-border-color: transparent;
     --pl-button-active-color: rgb(var(--pl-accent-foreground));
-    --pl-button-active-bg-color: rgb(var(--pl-accent));
+    --pl-button-active-bg-color: color-mix(in srgb, rgb(var(--pl-accent)) 85%, rgb(var(--pl-foreground)));
     --pl-button-active-border-color: transparent;
     --pl-button-disabled-color: rgb(var(--pl-muted-foreground));
     --pl-button-disabled-bg-color: transparent;
@@ -121,22 +215,51 @@
     --pl-button-disabled-color: rgb(var(--pl-muted-foreground));
     --pl-button-disabled-bg-color: transparent;
     --pl-button-disabled-border-color: transparent;
-    min-height: auto;
+    min-block-size: auto;
+    padding-block: 0;
     padding-inline: 0;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+
+    &:hover:not(:disabled, .pl-button--disabled, .pl-button--loading) {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* Layout modifiers */
+  &.pl-button--icon {
+    min-inline-size: var(--pl-button-height);
+    min-block-size: var(--pl-button-height);
+    padding-block: 0;
+    padding-inline: 0;
+  }
+
+  &.pl-button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* States */
+  &.pl-button--loading {
+    cursor: wait;
+    opacity: 0.75;
   }
 
   &.pl-button--disabled,
-  &:disabled,
-  &.pl-button--disabled:hover,
-  &:disabled:hover,
-  &.pl-button--disabled:active,
-  &:disabled:active {
+  &:disabled {
     color: var(--pl-button-disabled-color);
     cursor: not-allowed;
     background-color: var(--pl-button-disabled-bg-color);
     border-color: var(--pl-button-disabled-border-color);
     text-decoration: none;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    .pl-button__spinner {
+      animation: pl-button-pulse 1.6s ease-in-out infinite;
+    }
   }
 }

@@ -15,10 +15,14 @@ export const buttonVars = {
   'button-disabled-color': cssVarToRgba<ThemeCssVarsConfig>('muted-foreground'),
   'button-disabled-bg-color': cssVarToRgba<ThemeCssVarsConfig>('muted'),
   'button-disabled-border-color': cssVarToRgba<ThemeCssVarsConfig>('border'),
+  'button-focus-ring-color': cssVarToRgba<ThemeCssVarsConfig>('ring'),
   'button-height': getCssVar<ThemeCssVarsConfig>('spacing-xxl'),
   'button-padding-x': getCssVar<ThemeCssVarsConfig>('spacing-base'),
+  'button-padding-y': getCssVar<ThemeCssVarsConfig>('spacing-xxs'),
+  'button-gap': '6px',
   'button-radius': getCssVar('radius-sm'),
   'button-font-size': getCssVar('font-size-sm'),
+  'button-font-weight': getCssVar('font-weight-medium'),
 };
 
 export type ButtonCssVarsConfig = Partial<typeof buttonVars>;
