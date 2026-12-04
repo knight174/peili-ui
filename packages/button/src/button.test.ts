@@ -5,6 +5,16 @@ import PlButton from './button.vue';
 import PlButtonGroup from './button-group.vue';
 import type { ButtonSize, ButtonVariant } from './props';
 
+const RouterLinkStub = defineComponent({
+  name: 'RouterLinkStub',
+  props: {
+    to: { type: String, required: true },
+  },
+  setup(props, { slots }) {
+    return () => h('a', { href: props.to, class: 'router-link-stub' }, slots.default?.());
+  },
+});
+
 describe('PlButton', () => {
   it('renders native button with defaults', () => {
     const wrapper = mount(PlButton, {
@@ -239,16 +249,6 @@ describe('PlButton', () => {
   });
 
   it('supports rendering a custom component via `as` and exposes focus/blur', async () => {
-    const RouterLinkStub = defineComponent({
-      name: 'RouterLinkStub',
-      props: {
-        to: { type: String, required: true },
-      },
-      setup(props, { slots }) {
-        return () => h('a', { href: props.to, class: 'router-link-stub' }, slots.default?.());
-      },
-    });
-
     const wrapper = mount(PlButton, {
       attachTo: document.body,
       props: { as: RouterLinkStub, variant: 'outline' },
@@ -360,5 +360,169 @@ describe('PlButtonGroup', () => {
     expect(btn.classes()).toContain('pl-button--large');
     expect(btn.classes()).not.toContain('pl-button--small');
     expect(btn.attributes('disabled')).toBeDefined();
+  });
+});
+
+describe('PlButton asChild', () => {
+  it('merges button classes, attrs, and click handlers onto a child <a> without extra wrapper', async () => {
+    const onBtnClick = vi.fn();
+    const onLinkClick = vi.fn();
+
+    const wrapper = mount({
+      components: { PlButton },
+      setup() {
+        return { onBtnClick, onLinkClick };
+      },
+      template: `
+        <PlButton
+          as-child
+          variant="outline"
+          size="small"
+          class="outer-cls"
+          data-track="hero"
+          @click="onBtnClick"
+        >
+          <!-- leading comment -->
+          <a class="inner-cls" href="/docs" @click.prevent="onLinkClick">查看文档</a>
+        </PlButton>
+      `,
+    });
+
+    expect(wrapper.find('button').exists()).toBe(false);
+    const anchor = wrapper.find('a');
+    expect(anchor.exists()).toBe(true);
+    expect(anchor.classes()).toEqual(
+      expect.arrayContaining([
+        'pl-button',
+        'pl-button--outline',
+        'pl-button--small',
+        'outer-cls',
+        'inner-cls',
+      ]),
+    );
+    expect(anchor.attributes('href')).toBe('/docs');
+    expect(anchor.attributes('data-track')).toBe('hero');
+    expect(anchor.attributes('type')).toBeUndefined();
+
+    await anchor.trigger('click');
+    expect(onLinkClick).toHaveBeenCalledTimes(1);
+    expect(onBtnClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('blocks both child and button clicks and sets disabled a11y attrs on <a>', async () => {
+    const onBtnClick = vi.fn();
+    const onLinkClick = vi.fn();
+
+    const wrapper = mount({
+      components: { PlButton },
+      setup() {
+        return { onBtnClick, onLinkClick };
+      },
+      template: `
+        <PlButton as-child disabled @click="onBtnClick">
+          <a href="/docs" @click="onLinkClick">禁用链接</a>
+        </PlButton>
+      `,
+    });
+
+    const anchor = wrapper.find('a');
+    expect(anchor.attributes('href')).toBeUndefined();
+    expect(anchor.attributes('disabled')).toBeUndefined();
+    expect(anchor.attributes('role')).toBe('link');
+    expect(anchor.attributes('aria-disabled')).toBe('true');
+    expect(anchor.classes()).toContain('pl-button--disabled');
+
+    await anchor.trigger('click');
+    expect(onLinkClick).not.toHaveBeenCalled();
+    expect(onBtnClick).not.toHaveBeenCalled();
+  });
+
+  it('injects loading spinner into child <a>, keeps href, and blocks clicks while loading', async () => {
+    const onBtnClick = vi.fn();
+    const onLinkClick = vi.fn();
+
+    const wrapper = mount({
+      components: { PlButton },
+      setup() {
+        return { onBtnClick, onLinkClick };
+      },
+      template: `
+        <PlButton as-child loading @click="onBtnClick">
+          <a href="/docs" @click="onLinkClick">跳转中</a>
+        </PlButton>
+      `,
+    });
+
+    const anchor = wrapper.find('a');
+    expect(anchor.attributes('href')).toBe('/docs');
+    expect(anchor.attributes('aria-busy')).toBe('true');
+    expect(anchor.attributes('aria-disabled')).toBe('true');
+    expect(anchor.find('.pl-button__spinner').exists()).toBe(true);
+    expect(anchor.text()).toContain('跳转中');
+
+    await anchor.trigger('click');
+    expect(onLinkClick).not.toHaveBeenCalled();
+    expect(onBtnClick).not.toHaveBeenCalled();
+  });
+
+  it('supports custom component child, merges refs for focus/blur, and injects prefix slot', async () => {
+    const childRef = ref<unknown>(null);
+    const btnRef = ref<{ focus: () => void; blur: () => void } | null>(null);
+
+    const wrapper = mount({
+      components: { PlButton, RouterLinkStub },
+      setup() {
+        return { childRef, btnRef };
+      },
+      template: `
+        <PlButton ref="btnRef" as-child variant="secondary">
+          <template #prefix>
+            <span class="slot-prefix">*</span>
+          </template>
+          <RouterLinkStub ref="childRef" to="/guide">指南</RouterLinkStub>
+        </PlButton>
+      `,
+    }, {
+      attachTo: document.body,
+    });
+
+    const anchor = wrapper.find('a');
+    expect(anchor.classes()).toEqual(
+      expect.arrayContaining(['router-link-stub', 'pl-button', 'pl-button--secondary']),
+    );
+    expect(anchor.attributes('href')).toBe('/guide');
+    expect(anchor.find('.slot-prefix').exists()).toBe(true);
+    expect(anchor.text()).toContain('指南');
+    expect(childRef.value).not.toBeNull();
+
+    btnRef.value?.focus();
+    expect(document.activeElement).toBe(anchor.element);
+    btnRef.value?.blur();
+    expect(document.activeElement).not.toBe(anchor.element);
+
+    wrapper.unmount();
+  });
+
+  it('inherits PlButtonGroup context when used with asChild', () => {
+    const wrapper = mount({
+      components: { PlButton, PlButtonGroup },
+      template: `
+        <PlButtonGroup variant="outline" size="small">
+          <PlButton as-child>
+            <a href="/a">A</a>
+          </PlButton>
+          <PlButton as-child>
+            <a href="/b">B</a>
+          </PlButton>
+        </PlButtonGroup>
+      `,
+    });
+
+    const links = wrapper.findAll('a');
+    expect(links).toHaveLength(2);
+    links.forEach((link) => {
+      expect(link.classes()).toContain('pl-button--outline');
+      expect(link.classes()).toContain('pl-button--small');
+    });
   });
 });

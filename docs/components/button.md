@@ -70,7 +70,11 @@
 
 ## 链接与多态渲染
 
-传入 `href` 时会自动渲染为原生 `<a>` 元素（不输出仅适用于 `<button>` 的 `type` 与 `disabled` 属性）；设置 `target="_blank"` 且未提供 `rel` 时会自动补充 `rel="noopener noreferrer"`。需要配合路由组件时，可通过 `as` 指定自定义组件（如 `:as="RouterLink" to="/guide"`）。
+提供三种多态渲染方式：
+
+- **自动链接**：传入 `href` 时自动渲染为原生 `<a>` 元素（不输出仅适用于 `<button>` 的 `type` 与 `disabled` 属性）；设置 `target="_blank"` 且未提供 `rel` 时自动补充 `rel="noopener noreferrer"`。
+- **指定标签 / 组件（`as`）**：通过 `as` 指定目标元素或路由组件（如 `:as="RouterLink" to="/guide"`）。
+- **子元素透传（`asChild`）**：将按钮样式、事件与无障碍属性直接合并到默认插槽的单个子元素上，不再额外包裹 `<button>`，适合保留子元素自身完整属性与类型的场景（如 `<PlButton as-child><RouterLink to="/guide">指南</RouterLink></PlButton>`）。
 
 :::demo
 
@@ -108,6 +112,7 @@
 | `size`     | 按钮尺寸                                                                   | `'xs' \| 'small' \| 'default' \| 'large'`                                     | `'default'` |
 | `type`     | 原生 button 的 `type` 属性（渲染为 `<button>` 时生效）                     | `'button' \| 'submit' \| 'reset'`                                             | `'button'`  |
 | `as`       | 渲染的标签名或组件（如 `'a'`、`RouterLink`）；传入 `href` 时自动切为 `'a'` | `string \| Component`                                                         | `'button'`  |
+| `asChild`  | 将按钮样式与交互直接合并到默认插槽的单个子元素上，不额外包裹 `<button>`    | `boolean`                                                                     | `false`     |
 | `href`     | 链接地址，传入后未指定 `as` 时自动渲染为 `<a>`                             | `string`                                                                      | —           |
 | `target`   | 链接打开方式（非 `<button>` 渲染时生效）                                   | `string`                                                                      | —           |
 | `rel`      | 链接关系（`target="_blank"` 且未指定时自动补充 `'noopener noreferrer'`）   | `string`                                                                      | —           |

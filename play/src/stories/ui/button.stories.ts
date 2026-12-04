@@ -23,6 +23,7 @@ const meta = {
     loading: { control: 'boolean' },
     block: { control: 'boolean' },
     icon: { control: 'boolean' },
+    asChild: { control: 'boolean' },
     href: { control: 'text' },
     target: { control: 'text' },
   },
@@ -103,6 +104,19 @@ export const AsLink: Story = {
       return { args };
     },
     template: '<PlButton v-bind="args">Link Button</PlButton>',
+  }),
+};
+
+export const AsChild: Story = {
+  render: () => ({
+    components: { PlButton },
+    template: `
+      <PlButton as-child variant="secondary">
+        <a href="https://github.com/Knight174/peili-ui" target="_blank" rel="noopener noreferrer">
+          asChild Link
+        </a>
+      </PlButton>
+    `,
   }),
 };
 

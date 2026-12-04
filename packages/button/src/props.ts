@@ -45,6 +45,12 @@ export interface ButtonProps {
   as?: ButtonTag;
 
   /**
+   * 将按钮的样式、交互与无障碍属性直接合并到默认插槽的单个子元素上，不再额外包裹 `<button>`
+   * @default false
+   */
+  asChild?: boolean;
+
+  /**
    * 链接地址。传入后若未显式指定 `as`，自动切换为 `<a>` 渲染
    */
   href?: string;
@@ -90,6 +96,7 @@ export function defaultButtonProps() {
     variant: undefined as ButtonVariant | undefined,
     size: undefined as ButtonSize | undefined,
     type: 'button' as ButtonType,
+    asChild: false,
     disabled: undefined as boolean | undefined,
     loading: false,
     block: false,

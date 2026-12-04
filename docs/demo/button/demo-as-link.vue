@@ -14,6 +14,9 @@ import { PlButton } from 'peili-ui';
     >
       打开 GitHub
     </PlButton>
+    <PlButton as-child variant="secondary">
+      <a href="#variants">asChild 渲染链接</a>
+    </PlButton>
     <PlButton variant="link" href="#variants">
       查看变体说明
     </PlButton>
