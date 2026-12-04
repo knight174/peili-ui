@@ -68,6 +68,16 @@
 
 :::
 
+## 链接与多态渲染
+
+传入 `href` 时会自动渲染为原生 `<a>` 元素（不输出仅适用于 `<button>` 的 `type` 与 `disabled` 属性）；设置 `target="_blank"` 且未提供 `rel` 时会自动补充 `rel="noopener noreferrer"`。需要配合路由组件时，可通过 `as` 指定自定义组件（如 `:as="RouterLink" to="/guide"`）。
+
+:::demo
+
+../demo/button/demo-as-link.vue
+
+:::
+
 ## 组合示意
 
 在 Dialog 页脚中通过 `default` 与 `secondary` 区分主次操作。
@@ -82,15 +92,19 @@
 
 ### Props
 
-| 属性       | 说明                        | 类型                                                                          | 默认值      |
-| ---------- | --------------------------- | ----------------------------------------------------------------------------- | ----------- |
-| `variant`  | 按钮外观变体                | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` |
-| `size`     | 按钮尺寸                    | `'xs' \| 'small' \| 'default' \| 'large'`                                     | `'default'` |
-| `type`     | 原生 button 的 `type` 属性  | `'button' \| 'submit' \| 'reset'`                                             | `'button'`  |
-| `disabled` | 是否禁用                    | `boolean`                                                                     | `false`     |
-| `loading`  | 是否处于加载中状态          | `boolean`                                                                     | `false`     |
-| `block`    | 是否为块级按钮（宽度 100%） | `boolean`                                                                     | `false`     |
-| `icon`     | 是否为仅图标的正方形按钮    | `boolean`                                                                     | `false`     |
+| 属性       | 说明                                                                       | 类型                                                                          | 默认值      |
+| ---------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------- |
+| `variant`  | 按钮外观变体                                                               | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` |
+| `size`     | 按钮尺寸                                                                   | `'xs' \| 'small' \| 'default' \| 'large'`                                     | `'default'` |
+| `type`     | 原生 button 的 `type` 属性（渲染为 `<button>` 时生效）                     | `'button' \| 'submit' \| 'reset'`                                             | `'button'`  |
+| `as`       | 渲染的标签名或组件（如 `'a'`、`RouterLink`）；传入 `href` 时自动切为 `'a'` | `string \| Component`                                                         | `'button'`  |
+| `href`     | 链接地址，传入后未指定 `as` 时自动渲染为 `<a>`                             | `string`                                                                      | —           |
+| `target`   | 链接打开方式（非 `<button>` 渲染时生效）                                   | `string`                                                                      | —           |
+| `rel`      | 链接关系（`target="_blank"` 且未指定时自动补充 `'noopener noreferrer'`）   | `string`                                                                      | —           |
+| `disabled` | 是否禁用                                                                   | `boolean`                                                                     | `false`     |
+| `loading`  | 是否处于加载中状态                                                         | `boolean`                                                                     | `false`     |
+| `block`    | 是否为块级按钮（宽度 100%）                                                | `boolean`                                                                     | `false`     |
+| `icon`     | 是否为仅图标的正方形按钮                                                   | `boolean`                                                                     | `false`     |
 
 ### Events
 

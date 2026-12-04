@@ -1,4 +1,5 @@
 /** @module Button */
+import type { Component } from 'vue';
 import { InferVueDefaults } from '@peili-ui/shared';
 
 export type ButtonVariant =
@@ -12,6 +13,8 @@ export type ButtonVariant =
 export type ButtonSize = 'xs' | 'small' | 'default' | 'large';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
+
+export type ButtonTag = string | Component;
 
 /** 按钮组件的属性 */
 export interface ButtonProps {
@@ -28,10 +31,31 @@ export interface ButtonProps {
   size?: ButtonSize;
 
   /**
-   * 原生 button 的 type 属性
+   * 原生 button 的 type 属性（渲染为 `<button>` 时生效）
    * @default 'button'
    */
   type?: ButtonType;
+
+  /**
+   * 渲染的标签名或组件（如 `'a'`、`RouterLink`）。未指定但传入 `href` 时自动渲染为 `'a'`
+   * @default 'button'
+   */
+  as?: ButtonTag;
+
+  /**
+   * 链接地址。传入后若未显式指定 `as`，自动切换为 `<a>` 渲染
+   */
+  href?: string;
+
+  /**
+   * 链接打开方式（非 `<button>` 渲染时透传）
+   */
+  target?: string;
+
+  /**
+   * 链接关系（当 `target="_blank"` 且未指定时自动补充 `'noopener noreferrer'`）
+   */
+  rel?: string;
 
   /**
    * 按钮是否不可用
@@ -68,7 +92,7 @@ export function defaultButtonProps() {
     loading: false,
     block: false,
     icon: false,
-  } satisfies Required<InferVueDefaults<ButtonProps>>;
+  } satisfies InferVueDefaults<ButtonProps>;
 }
 
 /** 按钮组件的事件 */

@@ -1,3 +1,4 @@
+import { defineComponent, h } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import PlButton from './button.vue';
@@ -176,6 +177,100 @@ describe('PlButton', () => {
 
     wrapper.vm.blur();
     expect(document.activeElement).not.toBe(wrapper.element);
+
+    wrapper.unmount();
+  });
+
+  it('auto-renders as <a> when href is provided and omits button-only attributes', () => {
+    const wrapper = mount(PlButton, {
+      props: { href: 'https://example.com', target: '_blank' },
+      slots: { default: '查看文档' },
+    });
+
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes('href')).toBe('https://example.com');
+    expect(wrapper.attributes('target')).toBe('_blank');
+    expect(wrapper.attributes('rel')).toBe('noopener noreferrer');
+    expect(wrapper.attributes('type')).toBeUndefined();
+    expect(wrapper.attributes('disabled')).toBeUndefined();
+    expect(wrapper.attributes('role')).toBeUndefined();
+  });
+
+  it('respects explicit rel when target="_blank"', () => {
+    const wrapper = mount(PlButton, {
+      props: { href: 'https://example.com', target: '_blank', rel: 'external' },
+      slots: { default: '外链' },
+    });
+
+    expect(wrapper.attributes('rel')).toBe('external');
+  });
+
+  it('disables <a> cleanly with role="link", aria-disabled, no href, and blocked click', async () => {
+    const wrapper = mount(PlButton, {
+      props: { href: 'https://example.com', disabled: true },
+      slots: { default: '禁用链接' },
+    });
+
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes('href')).toBeUndefined();
+    expect(wrapper.attributes('disabled')).toBeUndefined();
+    expect(wrapper.attributes('role')).toBe('link');
+    expect(wrapper.attributes('aria-disabled')).toBe('true');
+    expect(wrapper.classes()).toContain('pl-button--disabled');
+
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('keeps <a> focusable during loading while preventing click', async () => {
+    const wrapper = mount(PlButton, {
+      props: { href: 'https://example.com', loading: true },
+      slots: { default: '加载中' },
+    });
+
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes('href')).toBe('https://example.com');
+    expect(wrapper.attributes('aria-disabled')).toBe('true');
+    expect(wrapper.attributes('aria-busy')).toBe('true');
+
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+  });
+
+  it('supports rendering a custom component via `as` and exposes focus/blur', async () => {
+    const RouterLinkStub = defineComponent({
+      name: 'RouterLinkStub',
+      props: {
+        to: { type: String, required: true },
+      },
+      setup(props, { slots }) {
+        return () => h('a', { href: props.to, class: 'router-link-stub' }, slots.default?.());
+      },
+    });
+
+    const wrapper = mount(PlButton, {
+      attachTo: document.body,
+      props: { as: RouterLinkStub, variant: 'outline' },
+      attrs: { to: '/guide' },
+      slots: { default: '指南' },
+    });
+
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.classes()).toContain('router-link-stub');
+    expect(wrapper.classes()).toContain('pl-button--outline');
+    expect(wrapper.attributes('href')).toBe('/guide');
+    expect(wrapper.attributes('type')).toBeUndefined();
+
+    wrapper.vm.focus();
+    expect(document.activeElement).toBe(wrapper.element);
+    wrapper.vm.blur();
+    expect(document.activeElement).not.toBe(wrapper.element);
+
+    await wrapper.setProps({ disabled: true });
+    expect(wrapper.attributes('tabindex')).toBe('-1');
+    expect(wrapper.attributes('aria-disabled')).toBe('true');
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
 
     wrapper.unmount();
   });

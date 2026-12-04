@@ -83,7 +83,7 @@ async function copySource() {
 
 <template>
   <div class="demo">
-    <div class="demo-render">
+    <div class="demo-render vp-raw">
       <!-- 用例渲染插槽 -->
       <slot name="demo" />
     </div>

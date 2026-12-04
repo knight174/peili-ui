@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ComponentPublicInstance, computed, ref } from 'vue';
 import {
   defaultButtonProps,
   ButtonProps,
@@ -21,7 +21,51 @@ const emit = defineEmits<ButtonEmits>();
 
 defineSlots<ButtonSlots>();
 
-const buttonRef = ref<HTMLButtonElement>();
+const buttonRef = ref<HTMLElement | ComponentPublicInstance | null>(null);
+
+const tag = computed(() => props.as ?? (props.href ? 'a' : 'button'));
+const isNativeButton = computed(() => tag.value === 'button');
+const isAnchor = computed(() => tag.value === 'a');
+
+const componentAttrs = computed(() => {
+  const attrs: { [key: string]: unknown } = {};
+
+  if (isNativeButton.value) {
+    attrs.type = props.type;
+    if (props.disabled) {
+      attrs.disabled = true;
+    } else if (props.loading) {
+      attrs['aria-disabled'] = 'true';
+    }
+  } else {
+    if (props.href !== undefined && !props.disabled) {
+      attrs.href = props.href;
+    }
+    if (props.target !== undefined) {
+      attrs.target = props.target;
+    }
+    if (props.rel !== undefined) {
+      attrs.rel = props.rel;
+    } else if (props.target === '_blank') {
+      attrs.rel = 'noopener noreferrer';
+    }
+    if (isAnchor.value && props.disabled) {
+      attrs.role = 'link';
+    }
+    if (!isAnchor.value && props.disabled) {
+      attrs.tabindex = -1;
+    }
+    if (props.disabled || props.loading) {
+      attrs['aria-disabled'] = 'true';
+    }
+  }
+
+  if (props.loading) {
+    attrs['aria-busy'] = 'true';
+  }
+
+  return attrs;
+});
 
 const classes = computed(() => {
   const result = [`pl-button--${props.variant}`];
@@ -52,12 +96,26 @@ function onClick(e: MouseEvent) {
   emit('click', e);
 }
 
+function getElement(): HTMLElement | undefined {
+  const el = buttonRef.value;
+  if (!el) {
+    return undefined;
+  }
+  if (el instanceof HTMLElement) {
+    return el;
+  }
+  if ('$el' in el && el.$el instanceof HTMLElement) {
+    return el.$el;
+  }
+  return undefined;
+}
+
 function focus() {
-  buttonRef.value?.focus();
+  getElement()?.focus();
 }
 
 function blur() {
-  buttonRef.value?.blur();
+  getElement()?.blur();
 }
 
 defineExpose<ButtonExpose>({
@@ -67,14 +125,12 @@ defineExpose<ButtonExpose>({
 </script>
 
 <template>
-  <button
+  <component
+    :is="tag"
     ref="buttonRef"
-    :type="type"
+    v-bind="componentAttrs"
     class="pl-button"
     :class="classes"
-    :disabled="disabled"
-    :aria-disabled="loading && !disabled ? 'true' : undefined"
-    :aria-busy="loading || undefined"
     @click="onClick"
   >
     <span v-if="loading" class="pl-button__loading" aria-hidden="true">
@@ -107,5 +163,5 @@ defineExpose<ButtonExpose>({
     <span v-if="$slots.suffix && !(icon && loading)" class="pl-button__suffix">
       <slot name="suffix" />
     </span>
-  </button>
+  </component>
 </template>

@@ -23,6 +23,8 @@ const meta = {
     loading: { control: 'boolean' },
     block: { control: 'boolean' },
     icon: { control: 'boolean' },
+    href: { control: 'text' },
+    target: { control: 'text' },
   },
   args: {
     variant: 'default',
@@ -86,5 +88,20 @@ export const Loading: Story = {
       return { args };
     },
     template: '<PlButton v-bind="args">Loading Button</PlButton>',
+  }),
+};
+
+export const AsLink: Story = {
+  args: {
+    variant: 'outline',
+    href: 'https://github.com/Knight174/peili-ui',
+    target: '_blank',
+  },
+  render: (args) => ({
+    components: { PlButton },
+    setup() {
+      return { args };
+    },
+    template: '<PlButton v-bind="args">Link Button</PlButton>',
   }),
 };
