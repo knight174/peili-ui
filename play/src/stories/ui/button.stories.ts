@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import { fn } from '@storybook/test';
-import { PlButton } from '@peili-ui/button';
+import { PlButton, PlButtonGroup } from '@peili-ui/button';
 
 const meta = {
   title: 'UI/PlButton',
@@ -103,5 +103,18 @@ export const AsLink: Story = {
       return { args };
     },
     template: '<PlButton v-bind="args">Link Button</PlButton>',
+  }),
+};
+
+export const Group: Story = {
+  render: () => ({
+    components: { PlButton, PlButtonGroup },
+    template: `
+      <PlButtonGroup variant="outline" aria-label="示例按钮组">
+        <PlButton>左</PlButton>
+        <PlButton>中</PlButton>
+        <PlButton>右</PlButton>
+      </PlButtonGroup>
+    `,
   }),
 };

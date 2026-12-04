@@ -1,7 +1,8 @@
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import PlButton from './button.vue';
+import PlButtonGroup from './button-group.vue';
 import type { ButtonSize, ButtonVariant } from './props';
 
 describe('PlButton', () => {
@@ -273,5 +274,91 @@ describe('PlButton', () => {
     expect(wrapper.emitted('click')).toBeUndefined();
 
     wrapper.unmount();
+  });
+});
+
+describe('PlButtonGroup', () => {
+  it('renders role="group" with horizontal orientation by default', () => {
+    const wrapper = mount({
+      components: { PlButton, PlButtonGroup },
+      template: `
+        <PlButtonGroup aria-label="视图切换">
+          <PlButton>列表</PlButton>
+          <PlButton>网格</PlButton>
+        </PlButtonGroup>
+      `,
+    });
+
+    const group = wrapper.find('.pl-button-group');
+    expect(group.attributes('role')).toBe('group');
+    expect(group.attributes('aria-label')).toBe('视图切换');
+    expect(group.classes()).toContain('pl-button-group--horizontal');
+    expect(group.classes()).not.toContain('pl-button-group--block');
+    expect(wrapper.findAll('button')).toHaveLength(2);
+  });
+
+  it('supports vertical orientation and block modifier', () => {
+    const wrapper = mount(PlButtonGroup, {
+      props: { orientation: 'vertical', block: true },
+      slots: {
+        default: () => [h(PlButton, null, () => '上'), h(PlButton, null, () => '下')],
+      },
+    });
+
+    expect(wrapper.classes()).toContain('pl-button-group--vertical');
+    expect(wrapper.classes()).toContain('pl-button-group--block');
+  });
+
+  it('propagates variant, size, and disabled to child buttons while allowing child overrides', async () => {
+    const wrapper = mount({
+      components: { PlButton, PlButtonGroup },
+      template: `
+        <PlButtonGroup variant="outline" size="small" disabled>
+          <PlButton class="btn-inherited">继承</PlButton>
+          <PlButton class="btn-override" variant="default" size="large" :disabled="false">覆盖</PlButton>
+        </PlButtonGroup>
+      `,
+    });
+
+    const inherited = wrapper.find('.btn-inherited');
+    expect(inherited.classes()).toContain('pl-button--outline');
+    expect(inherited.classes()).toContain('pl-button--small');
+    expect(inherited.classes()).toContain('pl-button--disabled');
+    expect(inherited.attributes('disabled')).toBeDefined();
+
+    const override = wrapper.find('.btn-override');
+    expect(override.classes()).toContain('pl-button--default');
+    expect(override.classes()).toContain('pl-button--large');
+    expect(override.classes()).not.toContain('pl-button--disabled');
+    expect(override.attributes('disabled')).toBeUndefined();
+  });
+
+  it('reactively updates child buttons when group props change', async () => {
+    const size = ref<ButtonSize>('small');
+    const disabled = ref(false);
+
+    const wrapper = mount({
+      components: { PlButton, PlButtonGroup },
+      setup() {
+        return { size, disabled };
+      },
+      template: `
+        <PlButtonGroup :size="size" :disabled="disabled">
+          <PlButton>操作</PlButton>
+        </PlButtonGroup>
+      `,
+    });
+
+    const btn = wrapper.find('button');
+    expect(btn.classes()).toContain('pl-button--small');
+    expect(btn.attributes('disabled')).toBeUndefined();
+
+    size.value = 'large';
+    disabled.value = true;
+    await wrapper.vm.$nextTick();
+
+    expect(btn.classes()).toContain('pl-button--large');
+    expect(btn.classes()).not.toContain('pl-button--small');
+    expect(btn.attributes('disabled')).toBeDefined();
   });
 });

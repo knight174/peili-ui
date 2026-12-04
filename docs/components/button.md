@@ -78,6 +78,16 @@
 
 :::
 
+## 按钮组
+
+使用 `PlButtonGroup` 将多个关联按钮组合在一起，自动合并相邻圆角与边框，支持 `orientation` 切换水平/垂直方向，并可通过组级 `variant` / `size` / `disabled` 统一配置（子按钮显式传值时优先生效）。建议通过 `aria-label` 为按钮组提供无障碍名称。
+
+:::demo
+
+../demo/button/demo-group.vue
+
+:::
+
 ## 组合示意
 
 在 Dialog 页脚中通过 `default` 与 `secondary` 区分主次操作。
@@ -128,9 +138,27 @@
 | `focus` | 聚焦按钮   | `() => void` |
 | `blur`  | 使按钮失焦 | `() => void` |
 
+### ButtonGroup Props
+
+| 属性          | 说明                                                     | 类型                                                                          | 默认值         |
+| ------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------- |
+| `orientation` | 排列方向                                                 | `'horizontal' \| 'vertical'`                                                  | `'horizontal'` |
+| `variant`     | 统一设置组内按钮外观变体（子按钮显式设置时以子按钮为准） | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | —              |
+| `size`        | 统一设置组内按钮尺寸（子按钮显式设置时以子按钮为准）     | `'xs' \| 'small' \| 'default' \| 'large'`                                     | —              |
+| `disabled`    | 统一禁用组内按钮（子按钮显式设置时以子按钮为准）         | `boolean`                                                                     | —              |
+| `block`       | 是否占满父容器宽度                                       | `boolean`                                                                     | `false`        |
+
+### ButtonGroup Slots
+
+| 插槽名    | 说明           |
+| --------- | -------------- |
+| `default` | 组内的按钮列表 |
+
 ### 完整类型定义
 
 - [ButtonProps](../api/Button/interfaces/ButtonProps.md)
 - [ButtonEmits](../api/Button/interfaces/ButtonEmits.md)
 - [ButtonSlots](../api/Button/interfaces/ButtonSlots.md)
 - [ButtonExpose](../api/Button/interfaces/ButtonExpose.md)
+- [ButtonGroupProps](../api/Button/interfaces/ButtonGroupProps.md)
+- [ButtonGroupSlots](../api/Button/interfaces/ButtonGroupSlots.md)

@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { ComponentPublicInstance, computed, ref } from 'vue';
+import { ComponentPublicInstance, computed, inject, ref } from 'vue';
 import {
   defaultButtonProps,
   ButtonProps,
   ButtonEmits,
   ButtonSlots,
   ButtonExpose,
+  ButtonVariant,
+  ButtonSize,
 } from './props';
+import { BUTTON_GROUP_CONTEXT_KEY } from './context';
 
 defineOptions({
   name: 'PlButton',
@@ -21,7 +24,19 @@ const emit = defineEmits<ButtonEmits>();
 
 defineSlots<ButtonSlots>();
 
+const buttonGroup = inject(BUTTON_GROUP_CONTEXT_KEY, null);
+
 const buttonRef = ref<HTMLElement | ComponentPublicInstance | null>(null);
+
+const resolvedVariant = computed<ButtonVariant>(
+  () => props.variant ?? buttonGroup?.variant.value ?? 'default',
+);
+const resolvedSize = computed<ButtonSize>(
+  () => props.size ?? buttonGroup?.size.value ?? 'default',
+);
+const resolvedDisabled = computed<boolean>(
+  () => props.disabled ?? buttonGroup?.disabled.value ?? false,
+);
 
 const tag = computed(() => props.as ?? (props.href ? 'a' : 'button'));
 const isNativeButton = computed(() => tag.value === 'button');
@@ -29,16 +44,17 @@ const isAnchor = computed(() => tag.value === 'a');
 
 const componentAttrs = computed(() => {
   const attrs: { [key: string]: unknown } = {};
+  const isDisabled = resolvedDisabled.value;
 
   if (isNativeButton.value) {
     attrs.type = props.type;
-    if (props.disabled) {
+    if (isDisabled) {
       attrs.disabled = true;
     } else if (props.loading) {
       attrs['aria-disabled'] = 'true';
     }
   } else {
-    if (props.href !== undefined && !props.disabled) {
+    if (props.href !== undefined && !isDisabled) {
       attrs.href = props.href;
     }
     if (props.target !== undefined) {
@@ -49,13 +65,13 @@ const componentAttrs = computed(() => {
     } else if (props.target === '_blank') {
       attrs.rel = 'noopener noreferrer';
     }
-    if (isAnchor.value && props.disabled) {
+    if (isAnchor.value && isDisabled) {
       attrs.role = 'link';
     }
-    if (!isAnchor.value && props.disabled) {
+    if (!isAnchor.value && isDisabled) {
       attrs.tabindex = -1;
     }
-    if (props.disabled || props.loading) {
+    if (isDisabled || props.loading) {
       attrs['aria-disabled'] = 'true';
     }
   }
@@ -68,11 +84,11 @@ const componentAttrs = computed(() => {
 });
 
 const classes = computed(() => {
-  const result = [`pl-button--${props.variant}`];
-  if (props.size !== 'default') {
-    result.push(`pl-button--${props.size}`);
+  const result = [`pl-button--${resolvedVariant.value}`];
+  if (resolvedSize.value !== 'default') {
+    result.push(`pl-button--${resolvedSize.value}`);
   }
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     result.push('pl-button--disabled');
   }
   if (props.loading) {
@@ -88,7 +104,7 @@ const classes = computed(() => {
 });
 
 function onClick(e: MouseEvent) {
-  if (props.disabled || props.loading) {
+  if (resolvedDisabled.value || props.loading) {
     e.preventDefault();
     e.stopPropagation();
     return;

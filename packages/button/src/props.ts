@@ -16,6 +16,8 @@ export type ButtonType = 'button' | 'submit' | 'reset';
 
 export type ButtonTag = string | Component;
 
+export type ButtonGroupOrientation = 'horizontal' | 'vertical';
+
 /** 按钮组件的属性 */
 export interface ButtonProps {
   /**
@@ -85,10 +87,10 @@ export interface ButtonProps {
 /** @hidden */
 export function defaultButtonProps() {
   return {
-    variant: 'default' as ButtonVariant,
-    size: 'default' as ButtonSize,
+    variant: undefined as ButtonVariant | undefined,
+    size: undefined as ButtonSize | undefined,
     type: 'button' as ButtonType,
-    disabled: false,
+    disabled: undefined as boolean | undefined,
     loading: false,
     block: false,
     icon: false,
@@ -123,4 +125,49 @@ export interface ButtonExpose {
 
   /** 使按钮失焦 */
   blur: () => void;
+}
+
+/** 按钮组组件的属性 */
+export interface ButtonGroupProps {
+  /**
+   * 排列方向
+   * @default 'horizontal'
+   */
+  orientation?: ButtonGroupOrientation;
+
+  /**
+   * 统一设置组内按钮外观变体（子按钮显式设置时以子按钮为准）
+   */
+  variant?: ButtonVariant;
+
+  /**
+   * 统一设置组内按钮尺寸（子按钮显式设置时以子按钮为准）
+   */
+  size?: ButtonSize;
+
+  /**
+   * 统一禁用组内按钮（子按钮显式设置时以子按钮为准）
+   */
+  disabled?: boolean;
+
+  /**
+   * 是否占满父容器宽度
+   * @default false
+   */
+  block?: boolean;
+}
+
+/** @hidden */
+export function defaultButtonGroupProps() {
+  return {
+    orientation: 'horizontal' as ButtonGroupOrientation,
+    disabled: undefined as boolean | undefined,
+    block: false,
+  } satisfies InferVueDefaults<ButtonGroupProps>;
+}
+
+/** 按钮组组件的插槽信息 */
+export interface ButtonGroupSlots {
+  /** 组内的按钮列表 */
+  default?(): any;
 }

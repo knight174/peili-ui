@@ -16,6 +16,14 @@
             "link": "/api/Button/interfaces/ButtonExpose"
           },
           {
+            "text": "ButtonGroupProps",
+            "link": "/api/Button/interfaces/ButtonGroupProps"
+          },
+          {
+            "text": "ButtonGroupSlots",
+            "link": "/api/Button/interfaces/ButtonGroupSlots"
+          },
+          {
             "text": "ButtonProps",
             "link": "/api/Button/interfaces/ButtonProps"
           },
