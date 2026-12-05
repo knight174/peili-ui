@@ -1,0 +1,35 @@
+{
+  "skill": "peili-ui-component",
+  "test_cases": [
+    {
+      "name": "improve_existing_button",
+      "input": "审查并完善 Button 组件至完整度标准",
+      "assertions": [
+        "对照清单进行差距分析",
+        "识别缺失功能（如 sizes、loading、asChild）",
+        "提议或实现 props、vue、scss、文档和测试的更新",
+        "重新评估直到清单满足"
+      ]
+    },
+    {
+      "name": "create_new_input_like",
+      "input": "按照 PeiliUI 标准新建一个 Textarea 组件",
+      "assertions": [
+        "从盘点与清单开始",
+        "包含尺寸、disabled 与 token 驱动样式",
+        "添加带 playground 和 API 表格的文档",
+        "对齐 Button 模式以保持一致性"
+      ]
+    },
+    {
+      "name": "add_polymorphism_to_component",
+      "input": "为 Select 组件添加 as 与 asChild 支持",
+      "assertions": [
+        "参考 Button 的多态实现",
+        "更新 props、渲染逻辑与 a11y 属性",
+        "更新文档并添加示例",
+        "添加对应测试"
+      ]
+    }
+  ]
+}

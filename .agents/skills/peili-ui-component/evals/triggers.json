@@ -1,0 +1,25 @@
+{
+  "skill": "peili-ui-component",
+  "test_cases": [
+    {
+      "input": "把 Input 组件提升到 Button 的完整度",
+      "should_trigger": true
+    },
+    {
+      "input": "新建一个 PeiliUI Avatar 组件",
+      "should_trigger": true
+    },
+    {
+      "input": "审查 Select 缺少的无障碍和多态支持",
+      "should_trigger": true
+    },
+    {
+      "input": "如何用 CSS 写按钮样式？",
+      "should_trigger": false
+    },
+    {
+      "input": "解释一下 Vue 3 的响应式",
+      "should_trigger": false
+    }
+  ]
+}
