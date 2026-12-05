@@ -148,6 +148,9 @@ importers:
 
   packages/button:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
@@ -179,6 +182,9 @@ importers:
 
   packages/dialog:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/overlay':
         specifier: workspace:^
         version: link:../overlay
@@ -191,6 +197,9 @@ importers:
 
   packages/drawer:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/overlay':
         specifier: workspace:^
         version: link:../overlay
@@ -243,6 +252,9 @@ importers:
 
   packages/input:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
@@ -319,6 +331,9 @@ importers:
 
   packages/popover:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/popup':
         specifier: workspace:^
         version: link:../popup
@@ -350,6 +365,9 @@ importers:
 
   packages/select:
     dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
       '@peili-ui/popup':
         specifier: workspace:^
         version: link:../popup

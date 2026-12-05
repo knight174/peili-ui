@@ -1,20 +1,3 @@
-@keyframes pl-input-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pl-input-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
-  }
-}
-
 .pl-input {
   box-sizing: border-box;
   display: inline-flex;
@@ -212,11 +195,6 @@
   &__spinner {
     width: 1em;
     height: 1em;
-    animation: pl-input-spin 0.8s linear infinite;
-  }
-
-  &__spinner-track {
-    opacity: 0.25;
   }
 
   &__action {
@@ -273,10 +251,6 @@
 
     .pl-input__action {
       transition: none;
-    }
-
-    .pl-input__spinner {
-      animation: pl-input-pulse 1.6s ease-in-out infinite;
     }
   }
 }

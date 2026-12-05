@@ -9,6 +9,7 @@ import {
   useAttrs,
   watch,
 } from 'vue';
+import { PlIcon } from '@peili-ui/icon';
 import {
   defaultInputProps,
   InputProps,
@@ -420,23 +421,7 @@ defineExpose<InputExpose>({
     <span v-if="hasSuffixArea" class="pl-input__suffix">
       <span v-if="loading" class="pl-input__loading" aria-hidden="true">
         <slot name="loading">
-          <svg class="pl-input__spinner" viewBox="0 0 16 16" fill="none">
-            <circle
-              class="pl-input__spinner-track"
-              cx="8"
-              cy="8"
-              r="6"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <path
-              class="pl-input__spinner-arc"
-              d="M14 8a6 6 0 0 0-6-6"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
+          <PlIcon loading class="pl-input__spinner" />
         </slot>
       </span>
       <button
@@ -447,14 +432,7 @@ defineExpose<InputExpose>({
         @mousedown.prevent
         @click="clear"
       >
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M4.5 4.5l7 7m0-7l-7 7"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-        </svg>
+        <PlIcon name="close" />
       </button>
       <button
         v-if="showPasswordToggle"
@@ -465,44 +443,7 @@ defineExpose<InputExpose>({
         @mousedown.prevent
         @click="togglePasswordVisible"
       >
-        <svg v-if="passwordVisible" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M2.2 8s2.2-4 5.8-4 5.8 4 5.8 4-2.2 4-5.8 4-5.8-4-5.8-4Z"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linejoin="round"
-          />
-          <circle
-            cx="8"
-            cy="8"
-            r="1.75"
-            stroke="currentColor"
-            stroke-width="1.4"
-          />
-        </svg>
-        <svg v-else viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M6.6 4.2A5.7 5.7 0 0 1 8 4c3.6 0 5.8 4 5.8 4a10.6 10.6 0 0 1-1.9 2.3"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M9.8 11.7A5.6 5.6 0 0 1 8 12c-3.6 0-5.8-4-5.8-4a11 11 0 0 1 2.2-2.6"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M2.5 2.5l11 11"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <PlIcon :name="passwordVisible ? 'eye' : 'eye-off'" />
       </button>
       <span
         v-if="showCount"

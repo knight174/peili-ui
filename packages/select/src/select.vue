@@ -8,6 +8,7 @@ import {
   useAttrs,
   watch,
 } from 'vue';
+import { PlIcon } from '@peili-ui/icon';
 import { PlPopup } from '@peili-ui/popup';
 import {
   defaultSelectProps,
@@ -857,14 +858,7 @@ defineExpose<SelectExpose>({
                   @mousedown.prevent
                   @click.stop="removeTag(opt.value)"
                 >
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M4.5 4.5l7 7m0-7l-7 7"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                    />
-                  </svg>
+                  <PlIcon name="close" :size="11" />
                 </button>
               </span>
               <span v-if="collapsedTagCount > 0" class="pl-select__tag pl-select__tag--count">
@@ -947,23 +941,7 @@ defineExpose<SelectExpose>({
           <span class="pl-select__suffix">
             <span v-if="loading" class="pl-select__loading" aria-hidden="true">
               <slot name="loading">
-                <svg class="pl-select__spinner" viewBox="0 0 16 16" fill="none">
-                  <circle
-                    class="pl-select__spinner-track"
-                    cx="8"
-                    cy="8"
-                    r="6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path
-                    class="pl-select__spinner-arc"
-                    d="M14 8a6 6 0 0 0-6-6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                </svg>
+                <PlIcon loading class="pl-select__spinner" />
               </slot>
             </span>
 
@@ -975,14 +953,7 @@ defineExpose<SelectExpose>({
               @mousedown.prevent
               @click.stop="clear"
             >
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M4.5 4.5l7 7m0-7l-7 7"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
+              <PlIcon name="close" />
             </button>
 
             <slot name="suffix" />
@@ -992,15 +963,7 @@ defineExpose<SelectExpose>({
               aria-hidden="true"
               @click.stop="onArrowClick"
             >
-              <svg viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M4.25 6.25 8 10l3.75-3.75"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <PlIcon name="chevron-down" />
             </span>
           </span>
         </div>
@@ -1081,15 +1044,7 @@ defineExpose<SelectExpose>({
                       class="pl-select__check"
                       aria-hidden="true"
                     >
-                      <svg viewBox="0 0 16 16" fill="none">
-                        <path
-                          d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
+                      <PlIcon name="check" />
                     </span>
                   </div>
                 </div>
@@ -1131,15 +1086,7 @@ defineExpose<SelectExpose>({
                     class="pl-select__check"
                     aria-hidden="true"
                   >
-                    <svg viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
+                    <PlIcon name="check" />
                   </span>
                 </div>
               </template>

@@ -1,20 +1,12 @@
 <script setup lang="ts">
-import { PlButton, PlTooltip } from 'peili-ui';
+import { PlButton, PlIcon, PlTooltip } from 'peili-ui';
 </script>
 
 <template>
   <div class="demo-row">
     <PlTooltip content="快速打开命令面板">
       <template #prefix>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" />
-          <path
-            d="M10.5 10.5L14 14"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-        </svg>
+        <PlIcon name="search" />
       </template>
       <template #suffix>
         <kbd class="demo-kbd">⌘K</kbd>

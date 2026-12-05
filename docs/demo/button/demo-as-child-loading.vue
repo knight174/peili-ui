@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { PlButton } from 'peili-ui';
+import { PlButton, PlIcon } from 'peili-ui';
 
 const navigating = ref(false);
 const clickCount = ref(0);
@@ -34,15 +34,7 @@ function handleNavigate() {
 
       <PlButton as-child variant="secondary" icon loading aria-label="同步中">
         <a href="#api" @click.prevent>
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M3 8a5 5 0 0 1 8.5-3.5L13 6M13 8a5 5 0 0 1-8.5 3.5L3 10"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <PlIcon name="refresh" />
         </a>
       </PlButton>
     </div>

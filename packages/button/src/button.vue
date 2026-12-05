@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ComponentPublicInstance, computed, inject, ref } from 'vue';
+import { PlIcon } from '@peili-ui/icon';
 import {
   defaultButtonProps,
   ButtonProps,
@@ -164,23 +165,7 @@ defineExpose<ButtonExpose>({
     <template v-if="loading || $slots.prefix" #prefix>
       <span v-if="loading" class="pl-button__loading" aria-hidden="true">
         <slot name="loading">
-          <svg class="pl-button__spinner" viewBox="0 0 16 16" fill="none">
-            <circle
-              class="pl-button__spinner-track"
-              cx="8"
-              cy="8"
-              r="6"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <path
-              class="pl-button__spinner-arc"
-              d="M14 8a6 6 0 0 0-6-6"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
+          <PlIcon loading class="pl-button__spinner" />
         </slot>
       </span>
       <span v-else-if="$slots.prefix" class="pl-button__prefix">
@@ -205,23 +190,7 @@ defineExpose<ButtonExpose>({
   >
     <span v-if="loading" class="pl-button__loading" aria-hidden="true">
       <slot name="loading">
-        <svg class="pl-button__spinner" viewBox="0 0 16 16" fill="none">
-          <circle
-            class="pl-button__spinner-track"
-            cx="8"
-            cy="8"
-            r="6"
-            stroke="currentColor"
-            stroke-width="2"
-          />
-          <path
-            class="pl-button__spinner-arc"
-            d="M14 8a6 6 0 0 0-6-6"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-        </svg>
+        <PlIcon loading class="pl-button__spinner" />
       </slot>
     </span>
     <span v-else-if="$slots.prefix" class="pl-button__prefix">

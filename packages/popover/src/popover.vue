@@ -15,6 +15,7 @@ import {
   type ComponentPublicInstance,
   type VNode,
 } from 'vue';
+import { PlIcon } from '@peili-ui/icon';
 import { PlPopup, type PopupExpose } from '@peili-ui/popup';
 import { Z_INDEX } from '@peili-ui/shared';
 import {
@@ -497,46 +498,14 @@ defineExpose<PopoverExpose>({
             :aria-label="closeLabel"
             @click="onCloseButtonClick"
           >
-            <svg
-              class="pl-popover__close-icon"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 4L12 12M12 4L4 12"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              />
-            </svg>
+            <PlIcon name="close" :size="14" class="pl-popover__close-icon" />
           </button>
         </div>
 
         <div v-if="hasBodyContent" ref="bodyRef" class="pl-popover__body">
           <div v-if="loading" class="pl-popover__loading">
             <slot name="loading">
-              <svg
-                class="pl-popover__spinner"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="8"
-                  cy="8"
-                  r="6"
-                  stroke="currentColor"
-                  stroke-opacity="0.25"
-                  stroke-width="2"
-                />
-                <path
-                  d="M14 8a6 6 0 0 0-6-6"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
+              <PlIcon loading :size="20" class="pl-popover__spinner" />
             </slot>
           </div>
           <template v-else>

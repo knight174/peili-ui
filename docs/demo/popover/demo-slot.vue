@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { PlButton, PlPopover } from 'peili-ui';
+import { PlButton, PlIcon, PlPopover } from 'peili-ui';
 
 const status = ref('等待操作');
 
@@ -29,15 +29,7 @@ function onCancel(close: () => void) {
       </PlButton>
 
       <template #prefix>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />
-          <path
-            d="M8 5v3.5M8 11h.01"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-        </svg>
+        <PlIcon name="alert" />
       </template>
 
       <template #title>

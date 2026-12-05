@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { PlIcon } from '@peili-ui/icon';
 import { PlOverlay } from '@peili-ui/overlay';
 import { createFocusTrap, getPopupLayerRoots, pushOverlayLayer } from '@peili-ui/shared';
 import {
@@ -117,7 +118,7 @@ defineExpose<DialogExpose>({
           aria-label="close"
           @click="close"
         >
-          ×
+          <PlIcon name="close" :size="16" />
         </button>
       </div>
       <div class="pl-dialog__body">
