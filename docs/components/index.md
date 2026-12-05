@@ -24,7 +24,7 @@ const groups = [
     title: '表单组件',
     items: [
       { name: 'Input 输入框', desc: '文本输入，支持清空、尺寸、只读与前后缀插槽', link: '/components/input' },
-      { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持清空、禁用与尺寸', link: '/components/select' },
+      { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持单选、多选、分组、搜索与校验状态', link: '/components/select' },
     ],
   },
   {

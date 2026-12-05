@@ -149,8 +149,16 @@
             "link": "/api/Select/interfaces/SelectOption"
           },
           {
+            "text": "SelectOptionGroup",
+            "link": "/api/Select/interfaces/SelectOptionGroup"
+          },
+          {
             "text": "SelectProps",
             "link": "/api/Select/interfaces/SelectProps"
+          },
+          {
+            "text": "SelectSlots",
+            "link": "/api/Select/interfaces/SelectSlots"
           }
         ]
       }

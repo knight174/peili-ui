@@ -327,6 +327,16 @@ importers:
       vue:
         specifier: '>=3.0.0'
         version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
   packages/shared:
     dependencies:
@@ -4166,10 +4176,6 @@ packages:
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
-
-  minimatch@10.0.1:
-    resolution: {integrity: sha512-ethXTt3SGGR+95gudmqJ1eNhRO7eGEGIgYA9vnPatK4/etz2MEVDno5GMCibdMTuBMyElzIlgxMna3K94XDIDQ==}
-    engines: {node: 20 || >=22}
 
   minimatch@10.2.6:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
@@ -9285,7 +9291,7 @@ snapshots:
     dependencies:
       foreground-child: 3.2.1
       jackspeak: 4.0.1
-      minimatch: 10.0.1
+      minimatch: 10.2.6
       minipass: 7.1.2
       package-json-from-dist: 1.0.0
       path-scurry: 2.0.0
@@ -9920,10 +9926,6 @@ snapshots:
   mimic-function@5.0.1: {}
 
   min-indent@1.0.1: {}
-
-  minimatch@10.0.1:
-    dependencies:
-      brace-expansion: 2.0.1
 
   minimatch@10.2.6:
     dependencies:
