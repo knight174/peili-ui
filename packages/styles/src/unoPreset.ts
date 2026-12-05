@@ -12,6 +12,7 @@ import {
   tooltipConfig,
   popoverConfig,
   overlayConfig,
+  dialogConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -26,6 +27,7 @@ const configMaps = {
   tooltip: tooltipConfig,
   popover: popoverConfig,
   overlay: overlayConfig,
+  dialog: dialogConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

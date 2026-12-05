@@ -9,3 +9,4 @@ export * from './popup';
 export * from './tooltip';
 export * from './popover';
 export * from './overlay';
+export * from './dialog';

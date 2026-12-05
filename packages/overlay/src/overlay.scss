@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overscroll-behavior: contain;
   background-color: var(--pl-overlay-bg-color);
 }
 
@@ -15,4 +16,11 @@
 .pl-overlay-fade-enter-from,
 .pl-overlay-fade-leave-to {
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-overlay-fade-enter-active,
+  .pl-overlay-fade-leave-active {
+    transition: none;
+  }
 }

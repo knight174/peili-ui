@@ -309,8 +309,24 @@
             "link": "/api/Dialog/interfaces/DialogExpose"
           },
           {
+            "text": "DialogGroupProps",
+            "link": "/api/Dialog/interfaces/DialogGroupProps"
+          },
+          {
+            "text": "DialogGroupSlots",
+            "link": "/api/Dialog/interfaces/DialogGroupSlots"
+          },
+          {
+            "text": "DialogHeaderSlotScope",
+            "link": "/api/Dialog/interfaces/DialogHeaderSlotScope"
+          },
+          {
             "text": "DialogProps",
             "link": "/api/Dialog/interfaces/DialogProps"
+          },
+          {
+            "text": "DialogSlotScope",
+            "link": "/api/Dialog/interfaces/DialogSlotScope"
           },
           {
             "text": "DialogSlots",

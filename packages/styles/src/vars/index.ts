@@ -8,6 +8,7 @@ import type { PopupCssVarsConfig } from './component/popup';
 import type { TooltipCssVarsConfig } from './component/tooltip';
 import type { PopoverCssVarsConfig } from './component/popover';
 import type { OverlayCssVarsConfig } from './component/overlay';
+import type { DialogCssVarsConfig } from './component/dialog';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -21,7 +22,8 @@ export interface PeiliuiCssVarsConfig
   PopupCssVarsConfig,
   TooltipCssVarsConfig,
   PopoverCssVarsConfig,
-  OverlayCssVarsConfig {
+  OverlayCssVarsConfig,
+  DialogCssVarsConfig {
   [key: string]: string | undefined;
 }
 

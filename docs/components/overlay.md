@@ -34,6 +34,7 @@
 | `zIndex`                 | 自定义层级；未传时按 `zIndexFloor` 自动递增 | `number`  | —                   |
 | `zIndexFloor`            | 自动取层时的基准下限                        | `number`  | `2000`              |
 | `transition`             | 过渡动画名称                                | `string`  | `'pl-overlay-fade'` |
+| `lockScroll`             | 打开时是否锁定页面滚动                      | `boolean` | `true`              |
 | `overlayClass`           | 自定义遮罩类名                              | `string`  | `''`                |
 
 ### Events
@@ -42,6 +43,8 @@
 | ------------------- | ------------------ | -------------------- |
 | `update:modelValue` | 显示状态变化时触发 | `(visible: boolean)` |
 | `click`             | 点击遮罩背景时触发 | —                    |
+| `after-enter`       | 入场动画结束后触发 | —                    |
+| `after-leave`       | 离场动画结束后触发 | —                    |
 
 ### Slots
 

@@ -40,6 +40,12 @@ export interface OverlayProps {
   transition?: string;
 
   /**
+   * 打开时是否锁定页面滚动
+   * @default true
+   */
+  lockScroll?: boolean;
+
+  /**
    * 自定义遮罩类名
    * @default ''
    */
@@ -55,6 +61,7 @@ export function defaultOverlayProps() {
     zIndex: undefined as number | undefined,
     zIndexFloor: Z_INDEX.overlay,
     transition: 'pl-overlay-fade',
+    lockScroll: true,
     overlayClass: '',
   } satisfies InferVueDefaults<OverlayProps>;
 }
@@ -63,6 +70,8 @@ export function defaultOverlayProps() {
 export interface OverlayEmits {
   (event: 'update:modelValue', visible: boolean): void;
   (event: 'click'): void;
+  (event: 'after-enter'): void;
+  (event: 'after-leave'): void;
 }
 
 /** 遮罩层组件的插槽 */
