@@ -10,6 +10,7 @@ const groups = [
     title: '基础组件',
     items: [
       { name: 'Button 按钮', desc: '通过 variant 区分外观的操作按钮', link: '/components/button' },
+      { name: 'Icon 图标', desc: '语义化矢量图标，支持多来源渲染、旋转加载态、多态与图标组', link: '/components/icon' },
       { name: 'Popup 弹出层', desc: '相对锚点定位的通用浮层底座', link: '/components/popup' },
       { name: 'Overlay 遮罩层', desc: '全屏遮罩底座，支持层叠与点击关闭', link: '/components/overlay' },
     ],

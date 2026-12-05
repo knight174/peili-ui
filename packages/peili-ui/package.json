@@ -53,6 +53,7 @@
     "@peili-ui/dialog": "workspace:^",
     "@peili-ui/drawer": "workspace:^",
     "@peili-ui/dropdown": "workspace:^",
+    "@peili-ui/icon": "workspace:^",
     "@peili-ui/input": "workspace:^",
     "@peili-ui/overlay": "workspace:^",
     "@peili-ui/popover": "workspace:^",

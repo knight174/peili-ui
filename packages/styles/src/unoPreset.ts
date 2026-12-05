@@ -4,6 +4,7 @@ import {
   baseConfig,
   themeConfig,
   buttonConfig,
+  iconConfig,
   inputConfig,
   selectConfig,
   dropdownConfig,
@@ -17,6 +18,7 @@ import {
 const configMaps = {
   theme: themeConfig,
   button: buttonConfig,
+  icon: iconConfig,
   input: inputConfig,
   select: selectConfig,
   dropdown: dropdownConfig,

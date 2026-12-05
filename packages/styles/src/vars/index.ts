@@ -1,5 +1,6 @@
 import type { ThemeCssVarsConfig } from './theme';
 import type { ButtonCssVarsConfig } from './component/button';
+import type { IconCssVarsConfig } from './component/icon';
 import type { InputCssVarsConfig } from './component/input';
 import type { SelectCssVarsConfig } from './component/select';
 import type { DropdownCssVarsConfig } from './component/dropdown';
@@ -13,6 +14,7 @@ export interface PeiliuiCssVarsConfig
   extends
   ThemeCssVarsConfig,
   ButtonCssVarsConfig,
+  IconCssVarsConfig,
   InputCssVarsConfig,
   SelectCssVarsConfig,
   DropdownCssVarsConfig,
