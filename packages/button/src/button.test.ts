@@ -465,6 +465,24 @@ describe('PlButton asChild', () => {
     expect(onBtnClick).not.toHaveBeenCalled();
   });
 
+  it('replaces child icon with spinner when asChild, icon, and loading are combined', () => {
+    const wrapper = mount({
+      components: { PlButton },
+      template: `
+        <PlButton as-child icon loading aria-label="同步中">
+          <a href="/sync"><span class="child-icon">*</span></a>
+        </PlButton>
+      `,
+    });
+
+    const anchor = wrapper.find('a');
+    expect(anchor.classes()).toEqual(
+      expect.arrayContaining(['pl-button--icon', 'pl-button--loading']),
+    );
+    expect(anchor.find('.pl-button__spinner').exists()).toBe(true);
+    expect(anchor.find('.child-icon').exists()).toBe(false);
+  });
+
   it('supports custom component child, merges refs for focus/blur, and injects prefix slot', async () => {
     const childRef = ref<unknown>(null);
     const btnRef = ref<{ focus: () => void; blur: () => void } | null>(null);

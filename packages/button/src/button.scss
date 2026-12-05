@@ -170,6 +170,7 @@
     --pl-button-disabled-color: rgb(var(--pl-muted-foreground));
     --pl-button-disabled-bg-color: rgb(var(--pl-muted));
     --pl-button-disabled-border-color: rgb(var(--pl-border));
+    --pl-button-focus-ring-color: rgb(var(--pl-destructive));
   }
 
   &.pl-button--outline {
@@ -224,6 +225,10 @@
     &:hover:not(:disabled, .pl-button--disabled, .pl-button--loading) {
       text-decoration-thickness: 2px;
     }
+
+    &:focus-visible {
+      outline-offset: 3px;
+    }
   }
 
   /* Layout modifiers */
@@ -273,13 +278,18 @@
     position: relative;
     z-index: 0;
 
-    &:hover,
-    &:active {
+    &.pl-button--default:not(:disabled, .pl-button--disabled),
+    &.pl-button--destructive:not(:disabled, .pl-button--disabled) {
       z-index: 1;
     }
 
-    &:focus-visible {
+    &:hover,
+    &:active {
       z-index: 2;
+    }
+
+    &:focus-visible {
+      z-index: 3;
     }
 
     &:active:not(:disabled, .pl-button--disabled, .pl-button--loading, .pl-button--link) {
@@ -301,9 +311,14 @@
       border-end-end-radius: 0;
     }
 
-    > .pl-button--default:not(:first-child),
-    > .pl-button--destructive:not(:first-child) {
-      border-inline-start-color: rgb(var(--pl-background) / 0.25);
+    > .pl-button--default:not(:disabled, .pl-button--disabled)
+      + .pl-button--default:not(:disabled, .pl-button--disabled) {
+      border-inline-start-color: rgb(var(--pl-primary-foreground) / 0.25);
+    }
+
+    > .pl-button--destructive:not(:disabled, .pl-button--disabled)
+      + .pl-button--destructive:not(:disabled, .pl-button--disabled) {
+      border-inline-start-color: rgb(var(--pl-destructive-foreground) / 0.25);
     }
   }
 
@@ -325,9 +340,14 @@
       border-end-end-radius: 0;
     }
 
-    > .pl-button--default:not(:first-child),
-    > .pl-button--destructive:not(:first-child) {
-      border-block-start-color: rgb(var(--pl-background) / 0.25);
+    > .pl-button--default:not(:disabled, .pl-button--disabled)
+      + .pl-button--default:not(:disabled, .pl-button--disabled) {
+      border-block-start-color: rgb(var(--pl-primary-foreground) / 0.25);
+    }
+
+    > .pl-button--destructive:not(:disabled, .pl-button--disabled)
+      + .pl-button--destructive:not(:disabled, .pl-button--disabled) {
+      border-block-start-color: rgb(var(--pl-destructive-foreground) / 0.25);
     }
   }
 

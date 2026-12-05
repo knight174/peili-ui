@@ -82,6 +82,16 @@
 
 :::
 
+### `asChild` 配合加载态
+
+将 `asChild` 与 `loading` 组合使用时，加载指示器会自动注入到子元素内，并在加载期间同步设置 `aria-busy="true"`、`aria-disabled="true"` 且拦截按钮与子元素自身的点击（同时保留键盘焦点）。配合 `icon` 使用时会自动隐藏原图标，仅居中展示加载指示器。
+
+:::demo
+
+../demo/button/demo-as-child-loading.vue
+
+:::
+
 ## 按钮组
 
 使用 `PlButtonGroup` 将多个关联按钮组合在一起，自动合并相邻圆角与边框，支持 `orientation` 切换水平/垂直方向，并可通过组级 `variant` / `size` / `disabled` 统一配置（子按钮显式传值时优先生效）。建议通过 `aria-label` 为按钮组提供无障碍名称。

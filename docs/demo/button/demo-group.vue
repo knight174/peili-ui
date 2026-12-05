@@ -36,6 +36,23 @@ const activeView = ref<'list' | 'grid' | 'kanban'>('list');
     </div>
 
     <div class="row">
+      <PlButtonGroup variant="outline" aria-label="编辑与删除">
+        <PlButton>编辑</PlButton>
+        <PlButton>复制</PlButton>
+        <PlButton variant="destructive">
+          删除
+        </PlButton>
+      </PlButtonGroup>
+
+      <PlButtonGroup variant="outline" aria-label="删除与取消">
+        <PlButton variant="destructive">
+          确认删除
+        </PlButton>
+        <PlButton>取消</PlButton>
+      </PlButtonGroup>
+    </div>
+
+    <div class="row">
       <PlButtonGroup orientation="vertical" variant="outline" aria-label="缩放控制">
         <PlButton size="small">
           放大

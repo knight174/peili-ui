@@ -33,11 +33,14 @@ describe('theme WCAG AA contrast (shadcn pairs)', () => {
       expectPair(v, 'destructive-foreground', 'destructive', 4.5);
     });
 
-    it('border / input / ring ≥ 3:1 on background', () => {
+    it('border / input / ring ≥ 3:1 on surfaces', () => {
       const v = lightColorVars;
       expectPair(v, 'border', 'background', 3);
       expectPair(v, 'input', 'background', 3);
-      expectPair(v, 'ring', 'background', 3);
+      ['background', 'card', 'popover', 'accent', 'muted'].forEach((surface) => {
+        expectPair(v, 'ring', surface, 3);
+        expectPair(v, 'destructive', surface, 3);
+      });
     });
   });
 
@@ -53,11 +56,15 @@ describe('theme WCAG AA contrast (shadcn pairs)', () => {
       expectPair(v, 'destructive-foreground', 'destructive', 4.5);
     });
 
-    it('border / input ≥ 3:1 on background and card', () => {
+    it('border / input / ring ≥ 3:1 on surfaces', () => {
       const v = darkColorVars;
       expectPair(v, 'border', 'background', 3);
       expectPair(v, 'border', 'card', 3);
       expectPair(v, 'input', 'background', 3);
+      ['background', 'card', 'popover', 'accent', 'muted'].forEach((surface) => {
+        expectPair(v, 'ring', surface, 3);
+        expectPair(v, 'destructive', surface, 3);
+      });
     });
 
     it('popover distinct from background', () => {
