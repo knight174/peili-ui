@@ -34,6 +34,27 @@ function onSearch() {
       </PlButton>
     </PlInputGroup>
 
+    <PlInputGroup block aria-label="不同按钮变体混排">
+      <PlButton variant="outline">
+        前置操作
+      </PlButton>
+      <PlInput placeholder="outline 输入框 + secondary / destructive 按钮" />
+      <PlButton variant="secondary">
+        校验
+      </PlButton>
+      <PlButton variant="destructive">
+        删除
+      </PlButton>
+    </PlInputGroup>
+
+    <PlInputGroup variant="filled" block aria-label="填充变体组合">
+      <PlInputAddon>标签</PlInputAddon>
+      <PlInput placeholder="filled 变体与按钮组合" />
+      <PlButton variant="secondary">
+        添加
+      </PlButton>
+    </PlInputGroup>
+
     <PlInputGroup size="small" block aria-label="金额区间">
       <PlInputAddon>¥</PlInputAddon>
       <PlInput inputmode="decimal" placeholder="最小值" />

@@ -32,6 +32,11 @@ function handleSearch() {
       @enter="handleSearch"
     />
     <PlInput model-value="持续加载态" loading />
+    <PlInput model-value="自定义加载指示器" loading>
+      <template #loading>
+        <span class="custom-dots" aria-hidden="true">•••</span>
+      </template>
+    </PlInput>
     <span class="demo-status">{{ statusText }}</span>
   </div>
 </template>
@@ -42,6 +47,12 @@ function handleSearch() {
   flex-direction: column;
   gap: 10px;
   max-width: 360px;
+}
+
+.custom-dots {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: rgb(var(--pl-primary));
 }
 
 .demo-status {

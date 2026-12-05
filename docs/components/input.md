@@ -36,7 +36,15 @@
 
 ## 校验状态
 
-通过 `status` 设置 `error`、`warning` 或 `success` 语义状态；当 `status="error"` 时自动同步 `aria-invalid="true"`。配合原生表单约束（如 `required`、`type="email"`、`pattern`）使用时，会在用户编辑失焦或提交失败后同步错误样式与 `aria-invalid`，并在修正输入后即时清除。建议配合 `aria-describedby` 关联具体错误说明文案。
+通过 `status` 设置 `error`、`warning` 或 `success` 语义状态；当 `status="error"` 时自动同步 `aria-invalid="true"`。建议配合 `aria-describedby` 关联具体错误说明文案。
+
+当传入原生表单约束（`required`、`pattern`、`minlength`、`min`、`max`、`step` 或 `type="email" | "url" | "number"`）且未显式覆盖 `status` / `aria-invalid` 时，内部会按以下时机自动同步错误样式与 `aria-invalid`：
+
+- **初始加载**：默认设为 `aria-invalid="false"`，避免空必填项被读屏提前误报；
+- **仅聚焦后直接失焦**：未编辑过内容时不触发错误态；
+- **编辑后失焦（`blur`）或提交失败（`invalid`）**：校验不通过时同步 `aria-invalid="true"` 与错误边框；
+- **输入修正（`input`）**：重新满足约束后即时清除错误态；
+- **表单重置（`reset`）**：恢复初始状态。
 
 :::demo
 
@@ -76,7 +84,7 @@
 
 ## 加载中与回车提交
 
-设置 `loading` 展示加载指示器并同步 `aria-busy="true"`，期间保留键盘焦点并阻止回车提交与清空。`enter` 事件会自动规避中文、日文等输入法（IME）组词确认时的误触发。
+设置 `loading` 展示加载指示器并同步 `aria-busy="true"`，期间保留键盘焦点并阻止回车提交与清空；支持通过 `#loading` 插槽自定义加载指示器（与 `PlButton` 保持一致）。`enter` 事件会自动规避中文、日文等输入法（IME）组词确认时的误触发。
 
 :::demo
 

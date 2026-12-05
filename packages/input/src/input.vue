@@ -213,6 +213,15 @@ watch(
   },
 );
 
+/**
+ * 原生约束校验（:user-invalid <-> aria-invalid）联动时机：
+ * 1. 初始加载：存在原生约束（required/pattern/minlength/min/max/step 或 email/url/number）时，
+ *    默认输出 aria-invalid="false"，避免空必填项在加载时被读屏提前误报。
+ * 2. 仅聚焦后直接失焦（未编辑）：不触发错误态，与 CSS :user-invalid 语义一致。
+ * 3. 编辑后失焦（blur）或表单提交校验失败（invalid）：未通过原生校验时同步 aria-invalid="true" 与错误样式。
+ * 4. 输入修正（input）：校验恢复通过后即时清除错误样式与 aria-invalid。
+ * 5. 所属 <form> 触发 reset：重置所有交互标记与错误状态。
+ */
 function checkNativeUserInvalid(): boolean {
   const el = inputRef.value;
   if (!el || !hasNativeConstraint.value) {

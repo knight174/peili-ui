@@ -411,6 +411,7 @@ describe('PlInputGroup & PlInputAddon', () => {
     });
 
     const addon = wrapper.find('.addon-inherited');
+    expect(addon.classes()).toContain('pl-input-addon--filled');
     expect(addon.classes()).toContain('pl-input-addon--small');
     expect(addon.classes()).toContain('pl-input-addon--disabled');
 
