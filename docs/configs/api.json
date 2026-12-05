@@ -102,12 +102,24 @@
         "collapsed": true,
         "items": [
           {
+            "text": "InputAddonSlots",
+            "link": "/api/Input/interfaces/InputAddonSlots"
+          },
+          {
             "text": "InputEmits",
             "link": "/api/Input/interfaces/InputEmits"
           },
           {
             "text": "InputExpose",
             "link": "/api/Input/interfaces/InputExpose"
+          },
+          {
+            "text": "InputGroupProps",
+            "link": "/api/Input/interfaces/InputGroupProps"
+          },
+          {
+            "text": "InputGroupSlots",
+            "link": "/api/Input/interfaces/InputGroupSlots"
           },
           {
             "text": "InputProps",
