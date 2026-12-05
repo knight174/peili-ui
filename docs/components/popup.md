@@ -36,23 +36,27 @@
 
 ### Props
 
-| 属性                          | 说明                                        | 类型                             | 默认值            |
-| ----------------------------- | ------------------------------------------- | -------------------------------- | ----------------- |
-| `visible` / `v-model:visible` | 是否显示弹出层（受控）                      | `boolean`                        | —                 |
-| `trigger`                     | 触发方式                                    | `PopupTrigger \| PopupTrigger[]` | `'click'`         |
-| `placement`                   | 弹出位置                                    | `PopupPlacement`                 | `'bottom-start'`  |
-| `disabled`                    | 是否禁用                                    | `boolean`                        | `false`           |
-| `teleported`                  | 是否插入到 `body`                           | `boolean`                        | `true`            |
-| `offset`                      | 与触发器的间距（px）                        | `number`                         | `4`               |
-| `showArrow`                   | 是否显示箭头                                | `boolean`                        | `false`           |
-| `destroyOnClose`              | 关闭时是否销毁内容                          | `boolean`                        | `false`           |
-| `flip`                        | 触及视口边界时是否自动翻转                  | `boolean`                        | `true`            |
-| `matchTriggerWidth`           | 弹层宽度是否与触发器保持一致                | `boolean`                        | `false`           |
-| `openDelay`                   | hover / focus 打开延迟（ms）                | `number`                         | `0`               |
-| `closeDelay`                  | hover 关闭延迟（ms）                        | `number`                         | `150`             |
-| `transition`                  | 过渡动画名称                                | `string`                         | `'pl-popup-fade'` |
-| `zIndex`                      | 自定义层级；未传时按 `zIndexFloor` 自动递增 | `number`                         | —                 |
-| `zIndexFloor`                 | 自动取层时的基准下限                        | `number`                         | `1000`            |
+| 属性                          | 说明                                                                      | 类型                                            | 默认值            |
+| ----------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------- | ----------------- |
+| `visible` / `v-model:visible` | 是否显示弹出层（受控）                                                    | `boolean`                                       | —                 |
+| `trigger`                     | 触发方式                                                                  | `PopupTrigger \| PopupTrigger[]`                | `'click'`         |
+| `placement`                   | 弹出位置                                                                  | `PopupPlacement`                                | `'bottom-start'`  |
+| `disabled`                    | 是否禁用                                                                  | `boolean`                                       | `false`           |
+| `teleported`                  | 是否插入到 `body`                                                         | `boolean`                                       | `true`            |
+| `offset`                      | 与触发器的间距（px）                                                      | `number`                                        | `4`               |
+| `showArrow`                   | 是否显示箭头                                                              | `boolean`                                       | `false`           |
+| `destroyOnClose`              | 关闭时是否销毁内容                                                        | `boolean`                                       | `false`           |
+| `flip`                        | 触及视口边界时是否自动翻转                                                | `boolean`                                       | `true`            |
+| `matchTriggerWidth`           | 弹层宽度是否与触发器保持一致                                              | `boolean`                                       | `false`           |
+| `openDelay`                   | hover / focus 打开延迟（ms）                                              | `number`                                        | `0`               |
+| `closeDelay`                  | hover 关闭延迟（ms）                                                      | `number`                                        | `150`             |
+| `transition`                  | 过渡动画名称                                                              | `string`                                        | `'pl-popup-fade'` |
+| `asChild`                     | 移除触发器外层 `<span>`，将事件与锚点直接合并到 `#reference` 唯一子元素上 | `boolean`                                       | `false`           |
+| `interactive`                 | 指针移入弹出层内容时是否保持展开（设为 `false` 时不响应指针事件）         | `boolean`                                       | `true`            |
+| `popupClass`                  | 附加到弹出层容器（`.pl-popup`）的自定义类名                               | `string \| string[] \| Record<string, boolean>` | —                 |
+| `popupStyle`                  | 附加到弹出层容器（`.pl-popup`）的内联样式                                 | `StyleValue`                                    | —                 |
+| `zIndex`                      | 自定义层级；未传时按 `zIndexFloor` 自动递增                               | `number`                                        | —                 |
+| `zIndexFloor`                 | 自动取层时的基准下限                                                      | `number`                                        | `1000`            |
 
 ### Events
 

@@ -6,6 +6,7 @@ import {
   onMounted,
   ref,
   watch,
+  type ComponentPublicInstance,
 } from 'vue';
 import { nextZIndex, pushOverlayLayer, Z_INDEX } from '@peili-ui/shared';
 import {
@@ -17,6 +18,7 @@ import {
 } from './props';
 import type { PopupTrigger } from './props';
 import { computePosition } from './utils/placement';
+import { PlPopupReferenceSlot } from './reference-slot';
 
 defineOptions({
   name: 'PlPopup',
@@ -33,6 +35,22 @@ defineSlots<PopupSlots>();
 
 const referenceRef = ref<HTMLElement>();
 const contentRef = ref<HTMLElement>();
+
+function setReferenceRef(el: Element | ComponentPublicInstance | null) {
+  if (!el) {
+    referenceRef.value = undefined;
+    return;
+  }
+  if (el instanceof HTMLElement) {
+    referenceRef.value = el;
+    return;
+  }
+  if ('$el' in el && el.$el instanceof HTMLElement) {
+    referenceRef.value = el.$el;
+    return;
+  }
+  referenceRef.value = undefined;
+}
 const uncontrolledVisible = ref(false);
 const resolvedPlacement = ref(props.placement);
 const activeZIndex = ref(props.zIndex ?? props.zIndexFloor ?? Z_INDEX.popup);
@@ -74,7 +92,7 @@ function clearTimers() {
 }
 
 function setVisible(next: boolean) {
-  if (props.disabled || realVisible.value === next) {
+  if ((next && props.disabled) || realVisible.value === next) {
     return;
   }
   if (!isControlled.value) {
@@ -96,9 +114,12 @@ function open() {
 function close() {
   clearTimers();
   // hover 移到 Teleport 内容区时，至少保留一小段延迟，避免立刻关闭
-  const delay = hasTrigger('hover')
-    ? Math.max(props.closeDelay, 50)
-    : 0;
+  let delay = 0;
+  if (hasTrigger('hover')) {
+    delay = props.interactive
+      ? Math.max(props.closeDelay, 50)
+      : props.closeDelay;
+  }
   if (delay > 0) {
     closeTimer = window.setTimeout(() => setVisible(false), delay);
     return;
@@ -231,20 +252,20 @@ function onReferenceMouseLeave(e: MouseEvent) {
     return;
   }
   const next = e.relatedTarget as Node | null;
-  if (next && contentRef.value?.contains(next)) {
+  if (props.interactive && next && contentRef.value?.contains(next)) {
     return;
   }
   close();
 }
 
 function onContentMouseEnter() {
-  if (hasTrigger('hover')) {
+  if (hasTrigger('hover') && props.interactive) {
     clearTimers();
   }
 }
 
 function onContentMouseLeave(e: MouseEvent) {
-  if (!hasTrigger('hover')) {
+  if (!hasTrigger('hover') || !props.interactive) {
     return;
   }
   const next = e.relatedTarget as Node | null;
@@ -345,13 +366,31 @@ onBeforeUnmount(() => {
 
 defineExpose<PopupExpose>({
   updatePosition,
-  open: () => setVisible(true),
-  close: () => setVisible(false),
+  open: () => {
+    clearTimers();
+    setVisible(true);
+  },
+  close: () => {
+    clearTimers();
+    setVisible(false);
+  },
 });
 </script>
 
 <template>
+  <PlPopupReferenceSlot
+    v-if="asChild"
+    :set-el-ref="setReferenceRef"
+    @click="onReferenceClick"
+    @mouseenter="onReferenceMouseEnter"
+    @mouseleave="onReferenceMouseLeave"
+    @focusin="onReferenceFocus"
+    @focusout="onReferenceBlur"
+  >
+    <slot name="reference" />
+  </PlPopupReferenceSlot>
   <span
+    v-else
     ref="referenceRef"
     class="pl-popup__reference"
     @click="onReferenceClick"
@@ -374,12 +413,16 @@ defineExpose<PopupExpose>({
         v-show="realVisible"
         ref="contentRef"
         class="pl-popup"
-        :class="[`pl-popup--${resolvedPlacement}`]"
-        :style="contentStyle"
+        :class="[
+          `pl-popup--${resolvedPlacement}`,
+          { 'pl-popup--non-interactive': !interactive },
+          popupClass,
+        ]"
+        :style="[contentStyle, popupStyle]"
         @mouseenter="onContentMouseEnter"
         @mouseleave="onContentMouseLeave"
       >
-        <div v-if="showArrow" class="pl-popup__arrow" />
+        <div v-if="showArrow" class="pl-popup__arrow" aria-hidden="true" />
         <div class="pl-popup__content">
           <slot name="content" />
         </div>

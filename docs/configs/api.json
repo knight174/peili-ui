@@ -196,6 +196,22 @@
         "collapsed": true,
         "items": [
           {
+            "text": "TooltipEmits",
+            "link": "/api/Tooltip/interfaces/TooltipEmits"
+          },
+          {
+            "text": "TooltipExpose",
+            "link": "/api/Tooltip/interfaces/TooltipExpose"
+          },
+          {
+            "text": "TooltipGroupProps",
+            "link": "/api/Tooltip/interfaces/TooltipGroupProps"
+          },
+          {
+            "text": "TooltipGroupSlots",
+            "link": "/api/Tooltip/interfaces/TooltipGroupSlots"
+          },
+          {
             "text": "TooltipProps",
             "link": "/api/Tooltip/interfaces/TooltipProps"
           },

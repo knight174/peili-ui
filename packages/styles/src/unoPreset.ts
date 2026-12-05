@@ -8,6 +8,7 @@ import {
   selectConfig,
   dropdownConfig,
   popupConfig,
+  tooltipConfig,
   overlayConfig,
 } from './unocss';
 
@@ -19,6 +20,7 @@ const configMaps = {
   select: selectConfig,
   dropdown: dropdownConfig,
   popup: popupConfig,
+  tooltip: tooltipConfig,
   overlay: overlayConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 

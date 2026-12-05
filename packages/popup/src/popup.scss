@@ -15,6 +15,10 @@
   box-shadow: var(--pl-popup-shadow);
   outline: none;
 
+  &--non-interactive {
+    pointer-events: none;
+  }
+
   &__content {
     max-height: inherit;
   }
@@ -102,4 +106,16 @@
 .pl-popup-fade-leave-to {
   opacity: 0;
   transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-popup-fade-enter-active,
+  .pl-popup-fade-leave-active {
+    transition: none;
+  }
+
+  .pl-popup-fade-enter-from,
+  .pl-popup-fade-leave-to {
+    transform: none;
+  }
 }

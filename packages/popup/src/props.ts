@@ -1,4 +1,5 @@
 /** @module Popup */
+import type { StyleValue } from 'vue';
 import { InferVueDefaults, Z_INDEX } from '@peili-ui/shared';
 import type PlPopup from './popup.vue';
 
@@ -99,6 +100,28 @@ export interface PopupProps {
   transition?: string;
 
   /**
+   * 将触发器事件与锚点引用直接合并到 `#reference` 插槽的唯一子元素上，不额外包裹 `<span>`
+   * @default false
+   */
+  asChild?: boolean;
+
+  /**
+   * 指针移入弹出层内容时是否保持展开（设为 `false` 时弹出层不响应指针事件）
+   * @default true
+   */
+  interactive?: boolean;
+
+  /**
+   * 附加到弹出层容器（`.pl-popup`）的自定义类名
+   */
+  popupClass?: string | string[] | Record<string, boolean>;
+
+  /**
+   * 附加到弹出层容器（`.pl-popup`）的内联样式
+   */
+  popupStyle?: StyleValue;
+
+  /**
    * 弹出层 z-index；未传时打开时按 zIndexFloor 自动累加取层
    */
   zIndex?: number;
@@ -127,6 +150,8 @@ export function defaultPopupProps() {
     openDelay: 0,
     closeDelay: 150,
     transition: 'pl-popup-fade',
+    asChild: false,
+    interactive: true,
     zIndex: undefined as number | undefined,
     zIndexFloor: Z_INDEX.popup,
   } satisfies InferVueDefaults<PopupProps>;

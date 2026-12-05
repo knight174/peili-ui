@@ -31,6 +31,10 @@ describe('theme WCAG AA contrast (shadcn pairs)', () => {
       expectPair(v, 'secondary-foreground', 'secondary', 4.5);
       expectPair(v, 'muted-foreground', 'muted', 4.5);
       expectPair(v, 'destructive-foreground', 'destructive', 4.5);
+      expectPair(v, 'background', 'foreground', 4.5);
+      expectPair(v, 'success-foreground', 'success', 4.5);
+      expectPair(v, 'warning-foreground', 'warning', 4.5);
+      expectPair(v, 'info-foreground', 'info', 4.5);
     });
 
     it('border / input / ring ≥ 3:1 on surfaces', () => {
@@ -54,6 +58,10 @@ describe('theme WCAG AA contrast (shadcn pairs)', () => {
       expectPair(v, 'secondary-foreground', 'secondary', 4.5);
       expectPair(v, 'muted-foreground', 'muted', 4.5);
       expectPair(v, 'destructive-foreground', 'destructive', 4.5);
+      expectPair(v, 'background', 'foreground', 4.5);
+      expectPair(v, 'success-foreground', 'success', 4.5);
+      expectPair(v, 'warning-foreground', 'warning', 4.5);
+      expectPair(v, 'info-foreground', 'info', 4.5);
     });
 
     it('border / input / ring ≥ 3:1 on surfaces', () => {

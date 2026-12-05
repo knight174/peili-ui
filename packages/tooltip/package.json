@@ -39,7 +39,9 @@
     "./style.css": "./dist/style.css"
   },
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "peerDependencies": {
     "vue": ">=3.0.0"
@@ -47,5 +49,10 @@
   "dependencies": {
     "@peili-ui/popup": "workspace:^",
     "@peili-ui/shared": "workspace:^"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "vitest": "2.1.9"
   }
 }

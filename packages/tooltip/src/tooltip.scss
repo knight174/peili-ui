@@ -1,12 +1,122 @@
 .pl-tooltip__trigger {
   display: inline-flex;
   align-items: center;
+  border-radius: var(--pl-radius-xs);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(var(--pl-ring));
+    outline-offset: 2px;
+  }
 }
 
-.pl-tooltip__content {
-  max-width: 280px;
-  padding: var(--pl-spacing-xxs) var(--pl-spacing-sm);
-  font-size: var(--pl-font-size-xs);
-  line-height: var(--pl-line-height-normal);
-  word-break: break-all;
+.pl-tooltip {
+  --pl-popup-color: var(--pl-tooltip-color);
+  --pl-popup-bg-color: var(--pl-tooltip-bg-color);
+  --pl-popup-border-color: var(--pl-tooltip-border-color);
+  --pl-popup-shadow: var(--pl-tooltip-shadow);
+  border-radius: var(--pl-tooltip-radius);
+
+  /* Variants */
+  &.pl-tooltip--default {
+    --pl-tooltip-color: rgb(var(--pl-background));
+    --pl-tooltip-bg-color: rgb(var(--pl-foreground));
+    --pl-tooltip-border-color: rgb(var(--pl-foreground));
+  }
+
+  &.pl-tooltip--outline {
+    --pl-tooltip-color: rgb(var(--pl-popover-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-popover));
+    --pl-tooltip-border-color: rgb(var(--pl-border));
+  }
+
+  &.pl-tooltip--primary {
+    --pl-tooltip-color: rgb(var(--pl-primary-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-primary));
+    --pl-tooltip-border-color: rgb(var(--pl-primary));
+  }
+
+  &.pl-tooltip--destructive {
+    --pl-tooltip-color: rgb(var(--pl-destructive-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-destructive));
+    --pl-tooltip-border-color: rgb(var(--pl-destructive));
+  }
+
+  &.pl-tooltip--success {
+    --pl-tooltip-color: rgb(var(--pl-success-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-success));
+    --pl-tooltip-border-color: rgb(var(--pl-success));
+  }
+
+  &.pl-tooltip--warning {
+    --pl-tooltip-color: rgb(var(--pl-warning-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-warning));
+    --pl-tooltip-border-color: rgb(var(--pl-warning));
+  }
+
+  &.pl-tooltip--info {
+    --pl-tooltip-color: rgb(var(--pl-info-foreground));
+    --pl-tooltip-bg-color: rgb(var(--pl-info));
+    --pl-tooltip-border-color: rgb(var(--pl-info));
+  }
+
+  /* Sizes */
+  &.pl-tooltip--xs {
+    --pl-tooltip-padding-x: var(--pl-spacing-xs);
+    --pl-tooltip-padding-y: 2px;
+    --pl-tooltip-gap: var(--pl-spacing-xxs);
+    --pl-tooltip-font-size: var(--pl-font-size-xs);
+    --pl-tooltip-line-height: var(--pl-line-height-tight);
+  }
+
+  &.pl-tooltip--small {
+    --pl-tooltip-padding-x: var(--pl-spacing-xs);
+    --pl-tooltip-padding-y: var(--pl-spacing-xxs);
+    --pl-tooltip-gap: var(--pl-spacing-xxs);
+    --pl-tooltip-font-size: var(--pl-font-size-xs);
+    --pl-tooltip-line-height: var(--pl-line-height-normal);
+  }
+
+  &.pl-tooltip--large {
+    --pl-tooltip-padding-x: var(--pl-spacing-base);
+    --pl-tooltip-padding-y: var(--pl-spacing-xs);
+    --pl-tooltip-gap: var(--pl-spacing-xs);
+    --pl-tooltip-font-size: var(--pl-font-size-sm);
+    --pl-tooltip-line-height: var(--pl-line-height-normal);
+    --pl-tooltip-radius: var(--pl-radius-md);
+  }
+
+  &__content {
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--pl-tooltip-gap);
+    align-items: center;
+    max-inline-size: var(--pl-tooltip-max-width);
+    padding-block: var(--pl-tooltip-padding-y);
+    padding-inline: var(--pl-tooltip-padding-x);
+    font-size: var(--pl-tooltip-font-size);
+    line-height: var(--pl-tooltip-line-height);
+    overflow-wrap: break-word;
+  }
+
+  &__body {
+    min-inline-size: 0;
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    :where(svg) {
+      width: 1em;
+      height: 1em;
+      pointer-events: none;
+    }
+  }
 }
