@@ -4,6 +4,8 @@ import type { InputCssVarsConfig } from './component/input';
 import type { SelectCssVarsConfig } from './component/select';
 import type { DropdownCssVarsConfig } from './component/dropdown';
 import type { PopupCssVarsConfig } from './component/popup';
+import type { TooltipCssVarsConfig } from './component/tooltip';
+import type { PopoverCssVarsConfig } from './component/popover';
 import type { OverlayCssVarsConfig } from './component/overlay';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
@@ -15,6 +17,8 @@ export interface PeiliuiCssVarsConfig
   SelectCssVarsConfig,
   DropdownCssVarsConfig,
   PopupCssVarsConfig,
+  TooltipCssVarsConfig,
+  PopoverCssVarsConfig,
   OverlayCssVarsConfig {
   [key: string]: string | undefined;
 }

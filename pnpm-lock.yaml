@@ -306,6 +306,16 @@ importers:
       vue:
         specifier: '>=3.0.0'
         version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
   packages/popup:
     dependencies:

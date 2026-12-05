@@ -1,22 +1,285 @@
+@keyframes pl-popover-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pl-popover-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
 .pl-popover__trigger {
   display: inline-flex;
   align-items: center;
+  cursor: pointer;
+  border-radius: var(--pl-radius-xs);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(var(--pl-ring));
+    outline-offset: 2px;
+  }
 }
 
-.pl-popover__panel {
-  padding: var(--pl-spacing-sm);
-}
+.pl-popover {
+  --pl-popup-color: var(--pl-popover-color);
+  --pl-popup-bg-color: var(--pl-popover-bg-color);
+  --pl-popup-border-color: var(--pl-popover-border-color);
+  --pl-popup-shadow: var(--pl-popover-shadow);
+  --pl-popover-close-hover-bg: rgb(var(--pl-accent));
+  --pl-popover-close-hover-color: rgb(var(--pl-accent-foreground));
+  border-radius: var(--pl-popover-radius);
 
-.pl-popover__title {
-  margin-bottom: var(--pl-spacing-xs);
-  font-size: var(--pl-font-size-sm);
-  font-weight: var(--pl-font-weight-semibold);
-  line-height: 1.4;
-  color: var(--pl-popup-color);
-}
+  /* Variants */
+  &.pl-popover--default {
+    --pl-popover-color: rgb(var(--pl-popover-foreground));
+    --pl-popover-body-color: rgb(var(--pl-muted-foreground));
+    --pl-popover-bg-color: rgb(var(--pl-popover));
+    --pl-popover-border-color: rgb(var(--pl-border));
+    --pl-popover-accent-color: rgb(var(--pl-primary));
+  }
 
-.pl-popover__body {
-  font-size: var(--pl-font-size-xs);
-  line-height: var(--pl-line-height-normal);
-  color: rgb(var(--pl-muted-foreground));
+  &.pl-popover--secondary {
+    --pl-popover-color: rgb(var(--pl-secondary-foreground));
+    --pl-popover-body-color: rgb(var(--pl-muted-foreground));
+    --pl-popover-bg-color: rgb(var(--pl-secondary));
+    --pl-popover-border-color: rgb(var(--pl-border));
+    --pl-popover-accent-color: rgb(var(--pl-secondary-foreground));
+    --pl-popover-shadow: var(--pl-shadow-sm);
+  }
+
+  &.pl-popover--inverted {
+    --pl-popover-color: rgb(var(--pl-background));
+    --pl-popover-body-color: rgb(var(--pl-background) / 0.85);
+    --pl-popover-bg-color: rgb(var(--pl-foreground));
+    --pl-popover-border-color: rgb(var(--pl-foreground));
+    --pl-popover-divider-color: rgb(var(--pl-background) / 0.2);
+    --pl-popover-accent-color: rgb(var(--pl-background));
+    --pl-popover-shadow: var(--pl-shadow-lg);
+    --pl-popover-close-hover-bg: rgb(var(--pl-background) / 0.16);
+    --pl-popover-close-hover-color: rgb(var(--pl-background));
+  }
+
+  &.pl-popover--primary {
+    --pl-popover-border-color: rgb(var(--pl-primary));
+    --pl-popover-accent-color: rgb(var(--pl-primary));
+    --pl-popover-shadow: 0 0 0 1px rgb(var(--pl-primary) / 0.16), var(--pl-shadow-md);
+  }
+
+  &.pl-popover--destructive {
+    --pl-popover-border-color: rgb(var(--pl-destructive));
+    --pl-popover-accent-color: rgb(var(--pl-destructive));
+    --pl-popover-shadow: 0 0 0 1px rgb(var(--pl-destructive) / 0.16), var(--pl-shadow-md);
+  }
+
+  &.pl-popover--success {
+    --pl-popover-border-color: rgb(var(--pl-success));
+    --pl-popover-accent-color: rgb(var(--pl-success));
+    --pl-popover-shadow: 0 0 0 1px rgb(var(--pl-success) / 0.16), var(--pl-shadow-md);
+  }
+
+  &.pl-popover--warning {
+    --pl-popover-border-color: rgb(var(--pl-warning));
+    --pl-popover-accent-color: rgb(var(--pl-warning));
+    --pl-popover-shadow: 0 0 0 1px rgb(var(--pl-warning) / 0.16), var(--pl-shadow-md);
+  }
+
+  &.pl-popover--info {
+    --pl-popover-border-color: rgb(var(--pl-info));
+    --pl-popover-accent-color: rgb(var(--pl-info));
+    --pl-popover-shadow: 0 0 0 1px rgb(var(--pl-info) / 0.16), var(--pl-shadow-md);
+  }
+
+  /* Sizes */
+  &.pl-popover--xs {
+    --pl-popover-padding-x: var(--pl-spacing-xs);
+    --pl-popover-padding-y: var(--pl-spacing-xs);
+    --pl-popover-gap: var(--pl-spacing-xxs);
+    --pl-popover-title-font-size: var(--pl-font-size-xs);
+    --pl-popover-body-font-size: var(--pl-font-size-xs);
+    --pl-popover-line-height: var(--pl-line-height-tight);
+    --pl-popover-radius: var(--pl-radius-sm);
+    --pl-popover-close-size: 20px;
+  }
+
+  &.pl-popover--small {
+    --pl-popover-padding-x: var(--pl-spacing-sm);
+    --pl-popover-padding-y: var(--pl-spacing-xs);
+    --pl-popover-gap: 6px;
+    --pl-popover-title-font-size: var(--pl-font-size-sm);
+    --pl-popover-body-font-size: var(--pl-font-size-xs);
+    --pl-popover-line-height: var(--pl-line-height-normal);
+    --pl-popover-radius: var(--pl-radius-sm);
+    --pl-popover-close-size: 22px;
+  }
+
+  &.pl-popover--large {
+    --pl-popover-padding-x: var(--pl-spacing-md);
+    --pl-popover-padding-y: var(--pl-spacing-base);
+    --pl-popover-gap: var(--pl-spacing-sm);
+    --pl-popover-title-font-size: var(--pl-font-size-md);
+    --pl-popover-body-font-size: var(--pl-font-size-sm);
+    --pl-popover-line-height: var(--pl-line-height-normal);
+    --pl-popover-radius: var(--pl-radius-lg);
+    --pl-popover-close-size: 28px;
+  }
+
+  &__panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pl-popover-gap);
+    width: var(--pl-popover-width);
+    max-inline-size: var(--pl-popover-max-width);
+    padding-block: var(--pl-popover-padding-y);
+    padding-inline: var(--pl-popover-padding-x);
+    overflow-wrap: break-word;
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--pl-ring));
+      outline-offset: -2px;
+      border-radius: inherit;
+    }
+  }
+
+  &__header {
+    display: flex;
+    gap: var(--pl-spacing-xs);
+    align-items: center;
+    min-inline-size: 0;
+
+    &--close-only {
+      justify-content: flex-end;
+      margin-block-end: calc(var(--pl-popover-gap) * -0.5);
+    }
+  }
+
+  &__prefix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--pl-popover-accent-color);
+
+    :where(svg) {
+      width: 1.125em;
+      height: 1.125em;
+      pointer-events: none;
+    }
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: var(--pl-popover-title-font-size);
+    font-weight: var(--pl-font-weight-semibold);
+    line-height: 1.4;
+    color: var(--pl-popover-color);
+  }
+
+  &__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    font-size: var(--pl-popover-body-font-size);
+    color: var(--pl-popover-body-color);
+  }
+
+  &__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--pl-popover-close-size);
+    height: var(--pl-popover-close-size);
+    padding: 0;
+    margin-inline-end: -4px;
+    color: var(--pl-popover-body-color);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--pl-radius-sm);
+    outline: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: var(--pl-popover-close-hover-color);
+      background-color: var(--pl-popover-close-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--pl-ring));
+      outline-offset: 1px;
+    }
+  }
+
+  &__close-icon {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  &__body {
+    min-inline-size: 0;
+    font-size: var(--pl-popover-body-font-size);
+    line-height: var(--pl-popover-line-height);
+    color: var(--pl-popover-body-color);
+  }
+
+  &__body-row {
+    display: flex;
+    gap: var(--pl-spacing-xs);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  &__body-inner {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 40px;
+    color: var(--pl-popover-accent-color);
+  }
+
+  &__spinner {
+    width: 20px;
+    height: 20px;
+    animation: pl-popover-spin 0.8s linear infinite;
+  }
+
+  &__footer {
+    display: flex;
+    gap: var(--pl-spacing-xs);
+    align-items: center;
+    justify-content: flex-end;
+    padding-block-start: var(--pl-spacing-xs);
+    border-block-start: 1px solid var(--pl-popover-divider-color);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-popover__close {
+      transition: none;
+    }
+
+    .pl-popover__spinner {
+      animation: pl-popover-pulse 1.6s ease-in-out infinite;
+    }
+  }
 }

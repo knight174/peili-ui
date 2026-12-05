@@ -112,6 +112,18 @@ export interface PopupProps {
   interactive?: boolean;
 
   /**
+   * 点击弹出层与触发器外部时是否关闭（仅 click 触发时生效）
+   * @default true
+   */
+  closeOnClickOutside?: boolean;
+
+  /**
+   * 按 Escape 键时是否关闭（非 manual 触发时生效）
+   * @default true
+   */
+  closeOnEscape?: boolean;
+
+  /**
    * 附加到弹出层容器（`.pl-popup`）的自定义类名
    */
   popupClass?: string | string[] | Record<string, boolean>;
@@ -152,6 +164,8 @@ export function defaultPopupProps() {
     transition: 'pl-popup-fade',
     asChild: false,
     interactive: true,
+    closeOnClickOutside: true,
+    closeOnEscape: true,
     zIndex: undefined as number | undefined,
     zIndexFloor: Z_INDEX.popup,
   } satisfies InferVueDefaults<PopupProps>;

@@ -204,7 +204,7 @@ function releaseLayer() {
 
 function syncLayer(visible: boolean) {
   releaseLayer();
-  if (!visible || hasTrigger('manual')) {
+  if (!visible || hasTrigger('manual') || !props.closeOnEscape) {
     return;
   }
   popLayer = pushOverlayLayer({
@@ -225,7 +225,7 @@ function syncLayer(visible: boolean) {
 
 function onDocumentClick(e: MouseEvent) {
   // 仅 click 触发需要“点外部关闭”；hover/focus 走自身离开逻辑
-  if (!realVisible.value || !hasTrigger('click')) {
+  if (!realVisible.value || !hasTrigger('click') || !props.closeOnClickOutside) {
     return;
   }
   const target = e.target as Node;
@@ -297,8 +297,12 @@ function onReferenceBlur(e: FocusEvent) {
     ) {
       return;
     }
-    // hover 仍在触发器上时勿因失焦关掉（hover+focus 组合）
-    if (hasTrigger('hover') && referenceRef.value?.matches(':hover')) {
+    // hover 仍在触发器或内容区上时勿因失焦关掉（hover+focus 组合）
+    if (
+      hasTrigger('hover')
+      && (referenceRef.value?.matches(':hover')
+        || (props.interactive && contentRef.value?.matches(':hover')))
+    ) {
       return;
     }
     setVisible(false);
@@ -330,6 +334,15 @@ watch(
   () => {
     if (realVisible.value) {
       updatePosition();
+    }
+  },
+);
+
+watch(
+  () => props.closeOnEscape,
+  () => {
+    if (realVisible.value) {
+      syncLayer(true);
     }
   },
 );
@@ -421,6 +434,7 @@ defineExpose<PopupExpose>({
         :style="[contentStyle, popupStyle]"
         @mouseenter="onContentMouseEnter"
         @mouseleave="onContentMouseLeave"
+        @focusout="onReferenceBlur"
       >
         <div v-if="showArrow" class="pl-popup__arrow" aria-hidden="true" />
         <div class="pl-popup__content">

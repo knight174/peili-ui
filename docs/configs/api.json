@@ -231,8 +231,24 @@
             "link": "/api/Popover/interfaces/PopoverEmits"
           },
           {
+            "text": "PopoverExpose",
+            "link": "/api/Popover/interfaces/PopoverExpose"
+          },
+          {
+            "text": "PopoverGroupProps",
+            "link": "/api/Popover/interfaces/PopoverGroupProps"
+          },
+          {
+            "text": "PopoverGroupSlots",
+            "link": "/api/Popover/interfaces/PopoverGroupSlots"
+          },
+          {
             "text": "PopoverProps",
             "link": "/api/Popover/interfaces/PopoverProps"
+          },
+          {
+            "text": "PopoverSlotScope",
+            "link": "/api/Popover/interfaces/PopoverSlotScope"
           },
           {
             "text": "PopoverSlots",

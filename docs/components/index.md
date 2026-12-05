@@ -32,7 +32,7 @@ const groups = [
     items: [
       { name: 'Dropdown 下拉菜单', desc: '操作指令菜单，支持分割线与禁用项', link: '/components/dropdown' },
       { name: 'Tooltip 文字提示', desc: '轻量文字提示，支持多语义变体、尺寸、asChild 透传与提示组快切', link: '/components/tooltip' },
-      { name: 'Popover 气泡卡片', desc: '支持标题与富内容插槽的可交互浮层', link: '/components/popover' },
+      { name: 'Popover 气泡卡片', desc: '可交互气泡卡片，支持多语义变体、尺寸、富插槽、加载态、asChild 与互斥卡片组', link: '/components/popover' },
       { name: 'Dialog 对话框', desc: '模态确认与表单弹窗，内置焦点与 Esc 栈管理', link: '/components/dialog' },
       { name: 'Drawer 抽屉', desc: '四方向滑出的侧边面板，适合详情与配置', link: '/components/drawer' },
     ],

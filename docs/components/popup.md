@@ -53,6 +53,8 @@
 | `transition`                  | 过渡动画名称                                                              | `string`                                        | `'pl-popup-fade'` |
 | `asChild`                     | 移除触发器外层 `<span>`，将事件与锚点直接合并到 `#reference` 唯一子元素上 | `boolean`                                       | `false`           |
 | `interactive`                 | 指针移入弹出层内容时是否保持展开（设为 `false` 时不响应指针事件）         | `boolean`                                       | `true`            |
+| `closeOnClickOutside`         | 点击弹出层与触发器外部区域时是否关闭（仅 `click` 触发时生效）             | `boolean`                                       | `true`            |
+| `closeOnEscape`               | 按 `Escape` 键时是否关闭（非 `manual` 触发时生效）                        | `boolean`                                       | `true`            |
 | `popupClass`                  | 附加到弹出层容器（`.pl-popup`）的自定义类名                               | `string \| string[] \| Record<string, boolean>` | —                 |
 | `popupStyle`                  | 附加到弹出层容器（`.pl-popup`）的内联样式                                 | `StyleValue`                                    | —                 |
 | `zIndex`                      | 自定义层级；未传时按 `zIndexFloor` 自动递增                               | `number`                                        | —                 |
