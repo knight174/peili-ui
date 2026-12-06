@@ -11,6 +11,7 @@ import type { OverlayCssVarsConfig } from './component/overlay';
 import type { DialogCssVarsConfig } from './component/dialog';
 import type { DrawerCssVarsConfig } from './component/drawer';
 import type { SwitchCssVarsConfig } from './component/switch';
+import type { ToastCssVarsConfig } from './component/toast';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -27,7 +28,8 @@ export interface PeiliuiCssVarsConfig
   OverlayCssVarsConfig,
   DialogCssVarsConfig,
   DrawerCssVarsConfig,
-  SwitchCssVarsConfig {
+  SwitchCssVarsConfig,
+  ToastCssVarsConfig {
   [key: string]: string | undefined;
 }
 

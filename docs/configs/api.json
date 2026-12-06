@@ -407,6 +407,69 @@
             "link": "/api/Drawer/interfaces/DrawerSlots"
           }
         ]
+      },
+      {
+        "text": "Toast 轻提示",
+        "link": "/api/Toast/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "ToastAction",
+            "link": "/api/Toast/interfaces/ToastAction"
+          },
+          {
+            "text": "ToastApi",
+            "link": "/api/Toast/interfaces/ToastApi"
+          },
+          {
+            "text": "ToastEmits",
+            "link": "/api/Toast/interfaces/ToastEmits"
+          },
+          {
+            "text": "ToastExpose",
+            "link": "/api/Toast/interfaces/ToastExpose"
+          },
+          {
+            "text": "ToastHandle",
+            "link": "/api/Toast/interfaces/ToastHandle"
+          },
+          {
+            "text": "ToastOptions",
+            "link": "/api/Toast/interfaces/ToastOptions"
+          },
+          {
+            "text": "ToastPromiseMessages",
+            "link": "/api/Toast/interfaces/ToastPromiseMessages"
+          },
+          {
+            "text": "ToastProps",
+            "link": "/api/Toast/interfaces/ToastProps"
+          },
+          {
+            "text": "ToastRecord",
+            "link": "/api/Toast/interfaces/ToastRecord"
+          },
+          {
+            "text": "ToastSlotScope",
+            "link": "/api/Toast/interfaces/ToastSlotScope"
+          },
+          {
+            "text": "ToastSlots",
+            "link": "/api/Toast/interfaces/ToastSlots"
+          },
+          {
+            "text": "ToasterEmits",
+            "link": "/api/Toast/interfaces/ToasterEmits"
+          },
+          {
+            "text": "ToasterExpose",
+            "link": "/api/Toast/interfaces/ToasterExpose"
+          },
+          {
+            "text": "ToasterProps",
+            "link": "/api/Toast/interfaces/ToasterProps"
+          }
+        ]
       }
     ]
   }

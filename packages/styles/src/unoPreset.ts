@@ -15,6 +15,7 @@ import {
   dialogConfig,
   drawerConfig,
   switchConfig,
+  toastConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -32,6 +33,7 @@ const configMaps = {
   dialog: dialogConfig,
   drawer: drawerConfig,
   switch: switchConfig,
+  toast: toastConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

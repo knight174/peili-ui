@@ -10,6 +10,7 @@ export * from '@peili-ui/tooltip';
 export * from '@peili-ui/popover';
 export * from '@peili-ui/dialog';
 export * from '@peili-ui/drawer';
+export * from '@peili-ui/toast';
 export * from '@peili-ui/shared';
 export * from '@peili-ui/styles';
 export * from '@peili-ui/config-provider';
