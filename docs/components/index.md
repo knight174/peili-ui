@@ -1,6 +1,6 @@
 # 组件总览
 
-PeiliUI 提供基于 Vue 3、TypeScript 与三层语义 Design Token 构建的基础、配置、表单与反馈组件。
+PeiliUI 提供基于 Vue 3、TypeScript 与三层语义 Design Token 构建的基础、配置、表单、展示与反馈组件。
 
 <script setup lang="ts">
 import { withBase } from 'vitepress';
@@ -30,6 +30,17 @@ const groups = [
       { name: 'Radio 单选框', desc: '互斥单选控件，自动同步组级字段名以支持原生方向键导航，支持多语义变体、异步拦截与单选框组', link: '/components/radio' },
       { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持单选、多选、分组、搜索与校验状态', link: '/components/select' },
       { name: 'Switch 开关', desc: '原生语义的二元状态开关，支持多语义变体、四档尺寸、加载拦截、自定义值与开关组', link: '/components/switch' },
+    ],
+  },
+  {
+    title: '展示组件',
+    items: [
+      { name: 'Badge 徽标', desc: '用于附着计数角标、小红点提示、独立徽章与状态圆点标识，支持封顶值、逻辑停靠与脉动动画', link: '/components/badge' },
+      { name: 'Tag 标签', desc: '用于分类标记、状态展示、可关闭项与筛选切换，支持多语义变体、异步关闭拦截、多态与标签组', link: '/components/tag' },
+      { name: 'Separator 分割线', desc: '语义化水平与垂直分割线，支持虚实线型、四档尺寸、内嵌文案与装饰隐藏', link: '/components/separator' },
+      { name: 'Card 卡片', desc: '语义化内容容器卡片，支持多变体阴影、容器查询自适应布局、延展链接、选中态与卡片组', link: '/components/card' },
+      { name: 'Avatar 头像', desc: '用户或实体头像展示，支持图片降级链、中英文首字母提取、在线状态点、多态与堆叠头像组', link: '/components/avatar' },
+      { name: 'Empty 空状态', desc: '无数据、搜索无结果与异常占位引导，内置多套预设主题插画、多种容器外观与加载态', link: '/components/empty' },
     ],
   },
   {

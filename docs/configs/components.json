@@ -24,6 +24,17 @@
     ]
   },
   {
+    "text": "展示组件",
+    "items": [
+      { "text": "Badge 徽标", "link": "/components/badge" },
+      { "text": "Tag 标签", "link": "/components/tag" },
+      { "text": "Separator 分割线", "link": "/components/separator" },
+      { "text": "Card 卡片", "link": "/components/card" },
+      { "text": "Avatar 头像", "link": "/components/avatar" },
+      { "text": "Empty 空状态", "link": "/components/empty" }
+    ]
+  },
+  {
     "text": "反馈组件",
     "items": [
       { "text": "Dropdown 下拉菜单", "link": "/components/dropdown" },

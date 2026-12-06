@@ -336,6 +336,169 @@
     ]
   },
   {
+    "text": "展示组件",
+    "items": [
+      {
+        "text": "Badge 徽标",
+        "link": "/api/Badge/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "BadgeExpose",
+            "link": "/api/Badge/interfaces/BadgeExpose"
+          },
+          {
+            "text": "BadgeProps",
+            "link": "/api/Badge/interfaces/BadgeProps"
+          },
+          {
+            "text": "BadgeSlots",
+            "link": "/api/Badge/interfaces/BadgeSlots"
+          }
+        ]
+      },
+      {
+        "text": "Tag 标签",
+        "link": "/api/Tag/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "TagEmits",
+            "link": "/api/Tag/interfaces/TagEmits"
+          },
+          {
+            "text": "TagExpose",
+            "link": "/api/Tag/interfaces/TagExpose"
+          },
+          {
+            "text": "TagGroupEmits",
+            "link": "/api/Tag/interfaces/TagGroupEmits"
+          },
+          {
+            "text": "TagGroupProps",
+            "link": "/api/Tag/interfaces/TagGroupProps"
+          },
+          {
+            "text": "TagGroupSlots",
+            "link": "/api/Tag/interfaces/TagGroupSlots"
+          },
+          {
+            "text": "TagProps",
+            "link": "/api/Tag/interfaces/TagProps"
+          },
+          {
+            "text": "TagSlots",
+            "link": "/api/Tag/interfaces/TagSlots"
+          }
+        ]
+      },
+      {
+        "text": "Separator 分割线",
+        "link": "/api/Separator/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "SeparatorExpose",
+            "link": "/api/Separator/interfaces/SeparatorExpose"
+          },
+          {
+            "text": "SeparatorProps",
+            "link": "/api/Separator/interfaces/SeparatorProps"
+          },
+          {
+            "text": "SeparatorSlots",
+            "link": "/api/Separator/interfaces/SeparatorSlots"
+          }
+        ]
+      },
+      {
+        "text": "Card 卡片",
+        "link": "/api/Card/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "CardEmits",
+            "link": "/api/Card/interfaces/CardEmits"
+          },
+          {
+            "text": "CardExpose",
+            "link": "/api/Card/interfaces/CardExpose"
+          },
+          {
+            "text": "CardGroupProps",
+            "link": "/api/Card/interfaces/CardGroupProps"
+          },
+          {
+            "text": "CardGroupSlots",
+            "link": "/api/Card/interfaces/CardGroupSlots"
+          },
+          {
+            "text": "CardProps",
+            "link": "/api/Card/interfaces/CardProps"
+          },
+          {
+            "text": "CardSlots",
+            "link": "/api/Card/interfaces/CardSlots"
+          }
+        ]
+      },
+      {
+        "text": "Avatar 头像",
+        "link": "/api/Avatar/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "AvatarEmits",
+            "link": "/api/Avatar/interfaces/AvatarEmits"
+          },
+          {
+            "text": "AvatarExpose",
+            "link": "/api/Avatar/interfaces/AvatarExpose"
+          },
+          {
+            "text": "AvatarGroupOverflowScope",
+            "link": "/api/Avatar/interfaces/AvatarGroupOverflowScope"
+          },
+          {
+            "text": "AvatarGroupProps",
+            "link": "/api/Avatar/interfaces/AvatarGroupProps"
+          },
+          {
+            "text": "AvatarGroupSlots",
+            "link": "/api/Avatar/interfaces/AvatarGroupSlots"
+          },
+          {
+            "text": "AvatarProps",
+            "link": "/api/Avatar/interfaces/AvatarProps"
+          },
+          {
+            "text": "AvatarSlots",
+            "link": "/api/Avatar/interfaces/AvatarSlots"
+          }
+        ]
+      },
+      {
+        "text": "Empty 空状态",
+        "link": "/api/Empty/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "EmptyExpose",
+            "link": "/api/Empty/interfaces/EmptyExpose"
+          },
+          {
+            "text": "EmptyProps",
+            "link": "/api/Empty/interfaces/EmptyProps"
+          },
+          {
+            "text": "EmptySlots",
+            "link": "/api/Empty/interfaces/EmptySlots"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "text": "反馈组件",
     "items": [
       {

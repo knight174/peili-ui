@@ -1,0 +1,60 @@
+{
+  "name": "@peili-ui/badge",
+  "version": "0.0.4",
+  "description": "peili-ui badge",
+  "keywords": [
+    "vue",
+    "ui",
+    "badge",
+    "status",
+    "counter",
+    "component library"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "author": "Eric",
+  "license": "MIT",
+  "homepage": "https://github.com/Knight174/peili-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Knight174/peili-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Knight174/peili-ui/issues"
+  },
+  "type": "module",
+  "main": "./dist/peili-ui-badge.umd.js",
+  "module": "./dist/peili-ui-badge.mjs",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/peili-ui-badge.umd.js",
+      "import": "./dist/peili-ui-badge.mjs",
+      "types": "./dist/src/index.d.ts"
+    },
+    "./*": "./*",
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "vue": ">=3.0.0"
+  },
+  "dependencies": {
+    "@peili-ui/shared": "workspace:^"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "vitest": "2.1.9"
+  }
+}

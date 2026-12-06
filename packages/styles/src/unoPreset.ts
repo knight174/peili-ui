@@ -20,6 +20,12 @@ import {
   textareaConfig,
   toastConfig,
   alertConfig,
+  badgeConfig,
+  tagConfig,
+  separatorConfig,
+  cardConfig,
+  avatarConfig,
+  emptyConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -42,6 +48,12 @@ const configMaps = {
   textarea: textareaConfig,
   toast: toastConfig,
   alert: alertConfig,
+  badge: badgeConfig,
+  tag: tagConfig,
+  separator: separatorConfig,
+  card: cardConfig,
+  avatar: avatarConfig,
+  empty: emptyConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

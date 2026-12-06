@@ -16,6 +16,12 @@ import type { RadioCssVarsConfig } from './component/radio';
 import type { TextareaCssVarsConfig } from './component/textarea';
 import type { ToastCssVarsConfig } from './component/toast';
 import type { AlertCssVarsConfig } from './component/alert';
+import type { BadgeCssVarsConfig } from './component/badge';
+import type { TagCssVarsConfig } from './component/tag';
+import type { SeparatorCssVarsConfig } from './component/separator';
+import type { CardCssVarsConfig } from './component/card';
+import type { AvatarCssVarsConfig } from './component/avatar';
+import type { EmptyCssVarsConfig } from './component/empty';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -37,7 +43,13 @@ export interface PeiliuiCssVarsConfig
   RadioCssVarsConfig,
   TextareaCssVarsConfig,
   ToastCssVarsConfig,
-  AlertCssVarsConfig {
+  AlertCssVarsConfig,
+  BadgeCssVarsConfig,
+  TagCssVarsConfig,
+  SeparatorCssVarsConfig,
+  CardCssVarsConfig,
+  AvatarCssVarsConfig,
+  EmptyCssVarsConfig {
   [key: string]: string | undefined;
 }
 

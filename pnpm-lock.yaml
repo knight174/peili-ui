@@ -141,6 +141,47 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
+  packages/avatar:
+    dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
+  packages/badge:
+    dependencies:
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
   packages/build:
     dependencies:
       '@rollup/plugin-replace':
@@ -173,6 +214,25 @@ importers:
       '@peili-ui/icon':
         specifier: workspace:^
         version: link:../icon
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
+  packages/card:
+    dependencies:
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
@@ -299,6 +359,28 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
+  packages/empty:
+    dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
   packages/icon:
     dependencies:
       '@peili-ui/shared':
@@ -363,9 +445,18 @@ importers:
       '@peili-ui/alert':
         specifier: workspace:^
         version: link:../alert
+      '@peili-ui/avatar':
+        specifier: workspace:^
+        version: link:../avatar
+      '@peili-ui/badge':
+        specifier: workspace:^
+        version: link:../badge
       '@peili-ui/button':
         specifier: workspace:^
         version: link:../button
+      '@peili-ui/card':
+        specifier: workspace:^
+        version: link:../card
       '@peili-ui/checkbox':
         specifier: workspace:^
         version: link:../checkbox
@@ -381,6 +472,9 @@ importers:
       '@peili-ui/dropdown':
         specifier: workspace:^
         version: link:../dropdown
+      '@peili-ui/empty':
+        specifier: workspace:^
+        version: link:../empty
       '@peili-ui/icon':
         specifier: workspace:^
         version: link:../icon
@@ -402,6 +496,9 @@ importers:
       '@peili-ui/select':
         specifier: workspace:^
         version: link:../select
+      '@peili-ui/separator':
+        specifier: workspace:^
+        version: link:../separator
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
@@ -411,6 +508,9 @@ importers:
       '@peili-ui/switch':
         specifier: workspace:^
         version: link:../switch
+      '@peili-ui/tag':
+        specifier: workspace:^
+        version: link:../tag
       '@peili-ui/textarea':
         specifier: workspace:^
         version: link:../textarea
@@ -505,6 +605,25 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
+  packages/separator:
+    dependencies:
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
   packages/shared:
     dependencies:
       '@types/lodash':
@@ -537,6 +656,28 @@ importers:
         version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
   packages/switch:
+    dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
+  packages/tag:
     dependencies:
       '@peili-ui/icon':
         specifier: workspace:^
