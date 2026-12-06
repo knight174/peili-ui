@@ -36,10 +36,11 @@ import {
 const VARIANT_ICON_MAP: { [K in ToastVariant]: string } = {
   default: 'info',
   secondary: 'info',
+  inverted: 'info',
   primary: 'bell',
+  destructive: 'error',
   success: 'success',
   warning: 'warning',
-  destructive: 'error',
   info: 'info',
 };
 
@@ -147,6 +148,10 @@ const isStandalonePopover = computed(() => !inToaster.value && !props.inline);
 
 const effectiveDuration = computed<number>(() => {
   if (resolvedPersistent.value || props.loading) {
+    return 0;
+  }
+  // 内嵌静态模式默认常驻不自动关闭，除非显式传入 duration
+  if (props.inline && !inToaster.value && props.duration === undefined) {
     return 0;
   }
   return Math.max(0, resolvedDuration.value);

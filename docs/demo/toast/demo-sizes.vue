@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { PlToast } from 'peili-ui';
+import { PlButton, PlToast, PlToaster, useToast } from 'peili-ui';
 import type { ToastSize } from 'peili-ui';
+
+const { toast } = useToast('demo-sizes');
 
 const sizes: { size: ToastSize; label: string }[] = [
   { size: 'xs', label: '超小（xs）' },
@@ -8,10 +10,30 @@ const sizes: { size: ToastSize; label: string }[] = [
   { size: 'default', label: '默认（default）' },
   { size: 'large', label: '大号（large）' },
 ];
+
+function openSize(item: (typeof sizes)[number]) {
+  toast.info({
+    size: item.size,
+    title: item.label,
+    description: '宽度、内边距、图标与字号均由组件 token 控制。',
+  });
+}
 </script>
 
 <template>
   <div class="demo-stack">
+    <div class="demo-row">
+      <PlButton
+        v-for="item in sizes"
+        :key="item.size"
+        size="small"
+        variant="outline"
+        @click="openSize(item)"
+      >
+        弹出 {{ item.size }}
+      </PlButton>
+    </div>
+
     <PlToast
       v-for="item in sizes"
       :key="item.size"
@@ -32,6 +54,8 @@ const sizes: { size: ToastSize; label: string }[] = [
       :closable="false"
     />
   </div>
+
+  <PlToaster toaster-id="demo-sizes" />
 </template>
 
 <style scoped>
@@ -40,5 +64,11 @@ const sizes: { size: ToastSize; label: string }[] = [
   flex-direction: column;
   gap: 12px;
   align-items: flex-start;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 </style>

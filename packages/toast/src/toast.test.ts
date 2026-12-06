@@ -50,7 +50,16 @@ describe('PlToast', () => {
   });
 
   it('supports all variants, sizes, block layout, and hiding icon or close button', () => {
-    const variants = ['default', 'secondary', 'primary', 'success', 'warning', 'destructive', 'info'] as const;
+    const variants = [
+      'default',
+      'secondary',
+      'inverted',
+      'primary',
+      'destructive',
+      'success',
+      'warning',
+      'info',
+    ] as const;
     const sizes = ['xs', 'small', 'default', 'large'] as const;
 
     variants.forEach((variant) => {
@@ -106,7 +115,7 @@ describe('PlToast', () => {
       props: {
         modelValue: true,
         title: '系统提醒',
-        placement: 'bottom-left',
+        placement: 'bottom-start',
       },
     });
     await nextTick();
@@ -114,7 +123,7 @@ describe('PlToast', () => {
     const root = wrapper.find('.pl-toast');
     expect(root.attributes('popover')).toBe('manual');
     expect(root.classes()).toContain('pl-toast--standalone');
-    expect(root.classes()).toContain('pl-toast--placement-bottom-left');
+    expect(root.classes()).toContain('pl-toast--placement-bottom-start');
     expect(root.attributes('data-open')).toBe('true');
 
     const closeBtn = wrapper.find('.pl-toast__close');
@@ -252,6 +261,22 @@ describe('PlToast', () => {
     expect(w2.emitted('close')).toBeUndefined();
   });
 
+  it('keeps inline toasts permanently visible by default unless duration is explicitly passed', async () => {
+    const wStatic = mount(PlToast, {
+      props: { inline: true, title: '内嵌常驻' },
+    });
+    const wTimed = mount(PlToast, {
+      props: { inline: true, title: '内嵌定时', duration: 1500 },
+    });
+    await nextTick();
+
+    vi.advanceTimersByTime(10000);
+    await nextTick();
+    expect(wStatic.find('.pl-toast').exists()).toBe(true);
+    expect(wStatic.emitted('close')).toBeUndefined();
+    expect(wTimed.emitted('close')?.[0]).toEqual(['timeout']);
+  });
+
   it('invokes action callback and respects closeOnClick / returning false', async () => {
     const keepOpen = vi.fn(() => false);
     const wKeep = mount(PlToast, {
@@ -372,7 +397,7 @@ describe('PlToaster & Imperative toast API', () => {
       components: { PlToaster, PlToast },
       template: `
         <PlToaster
-          placement="bottom-center"
+          placement="bottom"
           label="全局通知"
           variant="info"
           size="small"
@@ -393,7 +418,7 @@ describe('PlToaster & Imperative toast API', () => {
 
     const viewport = wrapper.find('.pl-toaster');
     expect(viewport.attributes('popover')).toBe('manual');
-    expect(viewport.classes()).toContain('pl-toaster--bottom-center');
+    expect(viewport.classes()).toContain('pl-toaster--bottom');
     expect(viewport.attributes('data-open')).toBe('true');
     expect(viewport.attributes('style')).toContain('--pl-toast-viewport-offset: 24px');
     expect(viewport.attributes('style')).toContain('--pl-toast-stack-gap: 12px');

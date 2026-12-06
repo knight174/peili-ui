@@ -39,7 +39,7 @@ function pushOverride() {
 
   <PlToaster
     toaster-id="demo-group"
-    placement="bottom-left"
+    placement="bottom-start"
     label="工作区通知"
     variant="primary"
     size="small"

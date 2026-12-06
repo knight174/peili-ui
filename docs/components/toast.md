@@ -18,7 +18,7 @@
 
 ## 语义变体
 
-支持 `default`（默认）、`secondary`（次要）、`primary`（主要）、`success`（成功）、`warning`（警告）、`destructive`（危险）与 `info`（信息）七种语义变体，全部由语义 token 驱动并自动适配明暗主题。
+支持 `default`（默认）、`secondary`（次要）、`inverted`（深色反色）、`primary`（主要）、`destructive`（危险）、`success`（成功）、`warning`（警告）与 `info`（信息）八种语义变体，全部由语义 token 驱动并自动适配明暗主题。
 
 :::demo
 
@@ -38,11 +38,11 @@
 
 ## 停靠位置
 
-`PlToaster` 与独立浮层模式下的 `PlToast` 均支持 6 个视口停靠位置：`top-left`、`top-center`、`top-right`（默认）、`bottom-left`、`bottom-center`、`bottom-right`。
+`PlToaster` 与独立浮层模式下的 `PlToast` 均支持 6 个逻辑方向停靠位置：`top-start`、`top`、`top-end`（默认）、`bottom-start`、`bottom`、`bottom-end`，与 `Popup`、`Tooltip`、`Popover` 的逻辑方向命名保持一致。
 
 :::demo
 
-../demo/toast/demo-placements.vue
+../demo/toast/demo-placement.vue
 
 :::
 
@@ -90,37 +90,37 @@
 
 ### PlToast Props
 
-| 属性                     | 说明                                                                   | 类型                                                                                              | 默认值               |
-| ------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------- |
-| `modelValue` / `v-model` | 是否显示（未传时为非受控模式）                                         | `boolean`                                                                                         | `undefined`          |
-| `defaultOpen`            | 非受控模式下的初始显示状态                                             | `boolean`                                                                                         | `false`              |
-| `title`                  | 标题文本                                                               | `string`                                                                                          | `''`                 |
-| `description`            | 描述文本（未提供默认插槽时渲染）                                       | `string`                                                                                          | `''`                 |
-| `variant`                | 语义变体（在 `PlToaster` 内可继承）                                    | `'default' \| 'secondary' \| 'primary' \| 'success' \| 'warning' \| 'destructive' \| 'info'`      | `'default'`          |
-| `size`                   | 尺寸（在 `PlToaster` 内可继承）                                        | `'xs' \| 'small' \| 'default' \| 'large'`                                                         | `'default'`          |
-| `placement`              | 独立浮层模式下的停靠位置                                               | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'top-right'`        |
-| `duration`               | 自动关闭延时（毫秒），`0` 表示常驻                                     | `number`                                                                                          | `4500`               |
-| `persistent`             | 是否常驻不自动关闭（优先级高于 `duration`）                            | `boolean`                                                                                         | `false`              |
-| `closable`               | 是否显示关闭按钮                                                       | `boolean`                                                                                         | `true`               |
-| `closeLabel`             | 关闭按钮的无障碍标签（`aria-label`）                                   | `string`                                                                                          | `'关闭通知'`         |
-| `showIcon`               | 是否显示状态图标                                                       | `boolean`                                                                                         | `true`               |
-| `icon`                   | 自定义 `PlIcon` 图标名（未传时按 `variant` 匹配）                      | `string`                                                                                          | `undefined`          |
-| `showProgress`           | 是否显示自动关闭倒计时进度条                                           | `boolean`                                                                                         | `false`              |
-| `pauseOnHover`           | 鼠标悬停时是否暂停自动关闭                                             | `boolean`                                                                                         | `true`               |
-| `pauseOnFocus`           | 焦点在通知内部控件时是否暂停自动关闭                                   | `boolean`                                                                                         | `true`               |
-| `closeOnEscape`          | 焦点在通知内部时按 `Escape` 键是否关闭                                 | `boolean`                                                                                         | `true`               |
-| `loading`                | 是否加载中（展示 spinner、`aria-busy="true"`、暂停自动关闭并阻止误触） | `boolean`                                                                                         | `false`              |
-| `disabled`               | 是否禁用交互并设置 `aria-disabled="true"`                              | `boolean`                                                                                         | `false`              |
-| `block`                  | 是否占满容器宽度                                                       | `boolean`                                                                                         | `false`              |
-| `inline`                 | 内嵌静态渲染模式（不启用 Top Layer `popover="manual"`）                | `boolean`                                                                                         | `false`              |
-| `priority`               | 屏幕阅读器播报优先级                                                   | `'polite' \| 'assertive'`                                                                         | `'polite'`           |
-| `action`                 | 内置快捷操作按钮配置                                                   | `ToastAction`                                                                                     | `undefined`          |
-| `as`                     | 根元素渲染标签或组件                                                   | `string \| Component`                                                                             | `'div'`              |
-| `asChild`                | 移除 `#trigger` 包裹层，直接合并属性与事件到唯一子元素                 | `boolean`                                                                                         | `false`              |
-| `href`                   | 快捷跳转链接（未配置 `action` 时生效）                                 | `string`                                                                                          | `undefined`          |
-| `target`                 | 快捷链接打开方式（`_blank` 自动补充 `rel="noopener noreferrer"`）      | `string`                                                                                          | `undefined`          |
-| `rel`                    | 快捷链接关系属性                                                       | `string`                                                                                          | `undefined`          |
-| `actionAnnouncement`     | 存在操作按钮时追加到读屏播报末尾的提示文案                             | `string`                                                                                          | `'，包含可执行操作'` |
+| 属性                     | 说明                                                                   | 类型                                                                                                       | 默认值               |
+| ------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
+| `modelValue` / `v-model` | 是否显示（未传时为非受控模式）                                         | `boolean`                                                                                                  | `undefined`          |
+| `defaultOpen`            | 非受控模式下的初始显示状态                                             | `boolean`                                                                                                  | `false`              |
+| `title`                  | 标题文本                                                               | `string`                                                                                                   | `''`                 |
+| `description`            | 描述文本（未提供默认插槽时渲染）                                       | `string`                                                                                                   | `''`                 |
+| `variant`                | 语义变体（在 `PlToaster` 内可继承）                                    | `'default' \| 'secondary' \| 'inverted' \| 'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'default'`          |
+| `size`                   | 尺寸（在 `PlToaster` 内可继承）                                        | `'xs' \| 'small' \| 'default' \| 'large'`                                                                  | `'default'`          |
+| `placement`              | 独立浮层模式下的停靠位置                                               | `'top-start' \| 'top' \| 'top-end' \| 'bottom-start' \| 'bottom' \| 'bottom-end'`                          | `'top-end'`          |
+| `duration`               | 自动关闭延时（毫秒），`0` 表示常驻                                     | `number`                                                                                                   | `4500`               |
+| `persistent`             | 是否常驻不自动关闭（优先级高于 `duration`）                            | `boolean`                                                                                                  | `false`              |
+| `closable`               | 是否显示关闭按钮                                                       | `boolean`                                                                                                  | `true`               |
+| `closeLabel`             | 关闭按钮的无障碍标签（`aria-label`）                                   | `string`                                                                                                   | `'关闭通知'`         |
+| `showIcon`               | 是否显示状态图标                                                       | `boolean`                                                                                                  | `true`               |
+| `icon`                   | 自定义 `PlIcon` 图标名（未传时按 `variant` 匹配）                      | `string`                                                                                                   | `undefined`          |
+| `showProgress`           | 是否显示自动关闭倒计时进度条                                           | `boolean`                                                                                                  | `false`              |
+| `pauseOnHover`           | 鼠标悬停时是否暂停自动关闭                                             | `boolean`                                                                                                  | `true`               |
+| `pauseOnFocus`           | 焦点在通知内部控件时是否暂停自动关闭                                   | `boolean`                                                                                                  | `true`               |
+| `closeOnEscape`          | 焦点在通知内部时按 `Escape` 键是否关闭                                 | `boolean`                                                                                                  | `true`               |
+| `loading`                | 是否加载中（展示 spinner、`aria-busy="true"`、暂停自动关闭并阻止误触） | `boolean`                                                                                                  | `false`              |
+| `disabled`               | 是否禁用交互并设置 `aria-disabled="true"`                              | `boolean`                                                                                                  | `false`              |
+| `block`                  | 是否占满容器宽度                                                       | `boolean`                                                                                                  | `false`              |
+| `inline`                 | 内嵌静态渲染模式（不启用 Top Layer `popover="manual"`）                | `boolean`                                                                                                  | `false`              |
+| `priority`               | 屏幕阅读器播报优先级                                                   | `'polite' \| 'assertive'`                                                                                  | `'polite'`           |
+| `action`                 | 内置快捷操作按钮配置                                                   | `ToastAction`                                                                                              | `undefined`          |
+| `as`                     | 根元素渲染标签或组件                                                   | `string \| Component`                                                                                      | `'div'`              |
+| `asChild`                | 移除 `#trigger` 包裹层，直接合并属性与事件到唯一子元素                 | `boolean`                                                                                                  | `false`              |
+| `href`                   | 快捷跳转链接（未配置 `action` 时生效）                                 | `string`                                                                                                   | `undefined`          |
+| `target`                 | 快捷链接打开方式（`_blank` 自动补充 `rel="noopener noreferrer"`）      | `string`                                                                                                   | `undefined`          |
+| `rel`                    | 快捷链接关系属性                                                       | `string`                                                                                                   | `undefined`          |
+| `actionAnnouncement`     | 存在操作按钮时追加到读屏播报末尾的提示文案                             | `string`                                                                                                   | `'，包含可执行操作'` |
 
 ### PlToast Events
 
@@ -160,7 +160,7 @@
 | 属性                                                                                                                                                                                | 说明                                                 | 类型                  | 默认值                 |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------- | ---------------------- |
 | `toasterId`                                                                                                                                                                         | 命令式通知作用域 ID                                  | `string`              | `'default'`            |
-| `placement`                                                                                                                                                                         | 通知堆叠停靠位置                                     | `ToastPlacement`      | `'top-right'`          |
+| `placement`                                                                                                                                                                         | 通知堆叠停靠位置                                     | `ToastPlacement`      | `'top-end'`            |
 | `max`                                                                                                                                                                               | 同时展示的最大数量（超出时优先移出最早的非加载通知） | `number`              | `5`                    |
 | `label`                                                                                                                                                                             | `role="region"` 区域的无障碍标签（`aria-label`）     | `string`              | `'通知消息'`           |
 | `announcementContext`                                                                                                                                                               | 降级 ARIA live region 的上下文说明文本（仅读屏可见） | `string`              | `'屏幕阅读器通知播报'` |

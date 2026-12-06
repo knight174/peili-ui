@@ -7,21 +7,22 @@ import type PlToaster from './toaster.vue';
 export type ToastVariant =
   | 'default'
   | 'secondary'
+  | 'inverted'
   | 'primary'
+  | 'destructive'
   | 'success'
   | 'warning'
-  | 'destructive'
   | 'info';
 
 export type ToastSize = 'xs' | 'small' | 'default' | 'large';
 
 export type ToastPlacement =
-  | 'top-left'
-  | 'top-center'
-  | 'top-right'
-  | 'bottom-left'
-  | 'bottom-center'
-  | 'bottom-right';
+  | 'top-start'
+  | 'top'
+  | 'top-end'
+  | 'bottom-start'
+  | 'bottom'
+  | 'bottom-end';
 
 export type ToastCloseReason = 'close-button' | 'timeout' | 'escape' | 'action' | 'programmatic';
 
@@ -100,7 +101,7 @@ export interface ToastProps {
 
   /**
    * 独立浮层模式下的停靠位置（在 PlToaster 内时由 PlToaster.placement 统一控制）
-   * @default 'top-right'
+   * @default 'top-end'
    */
   placement?: ToastPlacement;
 
@@ -241,7 +242,7 @@ export function defaultToastProps() {
     description: '',
     variant: undefined as ToastVariant | undefined,
     size: undefined as ToastSize | undefined,
-    placement: 'top-right' as ToastPlacement,
+    placement: 'top-end' as ToastPlacement,
     duration: undefined as number | undefined,
     persistent: undefined as boolean | undefined,
     closable: undefined as boolean | undefined,
@@ -327,7 +328,7 @@ export interface ToasterProps {
 
   /**
    * 通知堆叠停靠位置
-   * @default 'top-right'
+   * @default 'top-end'
    */
   placement?: ToastPlacement;
 
@@ -441,7 +442,7 @@ export interface ToasterProps {
 export function defaultToasterProps() {
   return {
     toasterId: 'default',
-    placement: 'top-right' as ToastPlacement,
+    placement: 'top-end' as ToastPlacement,
     max: 5,
     label: '通知消息',
     announcementContext: '屏幕阅读器通知播报',

@@ -5,13 +5,14 @@ import type { ToastVariant } from 'peili-ui';
 const { toast } = useToast('demo-variants');
 
 const items: { variant: ToastVariant; label: string; title: string; desc: string }[] = [
-  { variant: 'default', label: '默认', title: '默认通知', desc: '用于常规操作结果反馈。' },
-  { variant: 'secondary', label: '次要', title: '次要提醒', desc: '柔和浅底样式，用于低干扰提示。' },
-  { variant: 'primary', label: '主要', title: '新消息提醒', desc: '您有一条新的协作评论待查看。' },
-  { variant: 'success', label: '成功', title: '发布成功', desc: '版本 v2.4.0 已部署至生产环境。' },
-  { variant: 'warning', label: '警告', title: '配额即将用尽', desc: '当前存储空间使用率已达 90%。' },
-  { variant: 'destructive', label: '危险', title: '保存失败', desc: '网络连接超时，请检查后重试。' },
-  { variant: 'info', label: '信息', title: '同步完成', desc: '已从远端拉取最新配置数据。' },
+  { variant: 'default', label: 'Default', title: '默认通知', desc: '默认背景与描边，用于常规操作结果反馈。' },
+  { variant: 'secondary', label: 'Secondary', title: '次要样式', desc: '柔和浅底样式，用于低干扰辅助提醒。' },
+  { variant: 'inverted', label: 'Inverted', title: '深色反色', desc: '高对比深色反色样式，在明暗主题下均自动反转。' },
+  { variant: 'primary', label: 'Primary', title: '新消息提醒', desc: '品牌主色描边与图标强调。' },
+  { variant: 'destructive', label: 'Destructive', title: '保存失败', desc: '网络连接超时，请检查后重试。' },
+  { variant: 'success', label: 'Success', title: '发布成功', desc: '版本 v2.4.0 已部署至生产环境。' },
+  { variant: 'warning', label: 'Warning', title: '配额即将用尽', desc: '当前存储空间使用率已达 90%。' },
+  { variant: 'info', label: 'Info', title: '同步完成', desc: '已从远端拉取最新配置数据。' },
 ];
 
 function trigger(item: (typeof items)[number]) {

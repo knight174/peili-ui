@@ -18,7 +18,7 @@ function onClose(reason: string) {
         as="article"
         as-child
         variant="success"
-        placement="bottom-right"
+        placement="bottom-end"
         :duration="5000"
         show-progress
         @close="onClose"
