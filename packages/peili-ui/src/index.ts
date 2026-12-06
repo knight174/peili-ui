@@ -2,6 +2,7 @@ export * from '@peili-ui/button';
 export * from '@peili-ui/icon';
 export * from '@peili-ui/input';
 export * from '@peili-ui/select';
+export * from '@peili-ui/switch';
 export * from '@peili-ui/popup';
 export * from '@peili-ui/overlay';
 export * from '@peili-ui/dropdown';

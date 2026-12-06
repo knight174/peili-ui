@@ -26,6 +26,7 @@ const groups = [
     items: [
       { name: 'Input 输入框', desc: '文本输入，支持清空、尺寸、只读与前后缀插槽', link: '/components/input' },
       { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持单选、多选、分组、搜索与校验状态', link: '/components/select' },
+      { name: 'Switch 开关', desc: '原生语义的二元状态开关，支持多语义变体、四档尺寸、加载拦截、自定义值与开关组', link: '/components/switch' },
     ],
   },
   {

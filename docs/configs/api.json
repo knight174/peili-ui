@@ -200,6 +200,41 @@
             "link": "/api/Select/interfaces/SelectSlots"
           }
         ]
+      },
+      {
+        "text": "Switch 开关",
+        "link": "/api/Switch/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "SwitchEmits",
+            "link": "/api/Switch/interfaces/SwitchEmits"
+          },
+          {
+            "text": "SwitchExpose",
+            "link": "/api/Switch/interfaces/SwitchExpose"
+          },
+          {
+            "text": "SwitchGroupEmits",
+            "link": "/api/Switch/interfaces/SwitchGroupEmits"
+          },
+          {
+            "text": "SwitchGroupProps",
+            "link": "/api/Switch/interfaces/SwitchGroupProps"
+          },
+          {
+            "text": "SwitchGroupSlots",
+            "link": "/api/Switch/interfaces/SwitchGroupSlots"
+          },
+          {
+            "text": "SwitchProps",
+            "link": "/api/Switch/interfaces/SwitchProps"
+          },
+          {
+            "text": "SwitchSlots",
+            "link": "/api/Switch/interfaces/SwitchSlots"
+          }
+        ]
       }
     ]
   },

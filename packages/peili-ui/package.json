@@ -61,6 +61,7 @@
     "@peili-ui/select": "workspace:^",
     "@peili-ui/shared": "workspace:^",
     "@peili-ui/styles": "workspace:^",
+    "@peili-ui/switch": "workspace:^",
     "@peili-ui/tooltip": "workspace:^"
   }
 }
