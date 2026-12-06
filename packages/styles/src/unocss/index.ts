@@ -10,3 +10,4 @@ export * from './tooltip';
 export * from './popover';
 export * from './overlay';
 export * from './dialog';
+export * from './drawer';

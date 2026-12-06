@@ -13,6 +13,7 @@ import {
   popoverConfig,
   overlayConfig,
   dialogConfig,
+  drawerConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -28,6 +29,7 @@ const configMaps = {
   popover: popoverConfig,
   overlay: overlayConfig,
   dialog: dialogConfig,
+  drawer: drawerConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

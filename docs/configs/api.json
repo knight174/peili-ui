@@ -348,8 +348,24 @@
             "link": "/api/Drawer/interfaces/DrawerExpose"
           },
           {
+            "text": "DrawerGroupProps",
+            "link": "/api/Drawer/interfaces/DrawerGroupProps"
+          },
+          {
+            "text": "DrawerGroupSlots",
+            "link": "/api/Drawer/interfaces/DrawerGroupSlots"
+          },
+          {
+            "text": "DrawerHeaderSlotScope",
+            "link": "/api/Drawer/interfaces/DrawerHeaderSlotScope"
+          },
+          {
             "text": "DrawerProps",
             "link": "/api/Drawer/interfaces/DrawerProps"
+          },
+          {
+            "text": "DrawerSlotScope",
+            "link": "/api/Drawer/interfaces/DrawerSlotScope"
           },
           {
             "text": "DrawerSlots",
