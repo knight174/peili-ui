@@ -50,6 +50,7 @@
   "dependencies": {
     "@peili-ui/alert": "workspace:^",
     "@peili-ui/button": "workspace:^",
+    "@peili-ui/checkbox": "workspace:^",
     "@peili-ui/config-provider": "workspace:^",
     "@peili-ui/dialog": "workspace:^",
     "@peili-ui/drawer": "workspace:^",
@@ -59,10 +60,12 @@
     "@peili-ui/overlay": "workspace:^",
     "@peili-ui/popover": "workspace:^",
     "@peili-ui/popup": "workspace:^",
+    "@peili-ui/radio": "workspace:^",
     "@peili-ui/select": "workspace:^",
     "@peili-ui/shared": "workspace:^",
     "@peili-ui/styles": "workspace:^",
     "@peili-ui/switch": "workspace:^",
+    "@peili-ui/textarea": "workspace:^",
     "@peili-ui/toast": "workspace:^",
     "@peili-ui/tooltip": "workspace:^"
   }

@@ -12,5 +12,8 @@ export * from './overlay';
 export * from './dialog';
 export * from './drawer';
 export * from './switch';
+export * from './checkbox';
+export * from './radio';
+export * from './textarea';
 export * from './toast';
 export * from './alert';

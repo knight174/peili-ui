@@ -25,6 +25,9 @@ const groups = [
     title: '表单组件',
     items: [
       { name: 'Input 输入框', desc: '文本输入，支持清空、尺寸、只读与前后缀插槽', link: '/components/input' },
+      { name: 'Textarea 文本域', desc: '多行文本输入，支持自适应高度、字数统计、可清空、校验状态与输入法安全回车提交', link: '/components/textarea' },
+      { name: 'Checkbox 复选框', desc: '多选与二元勾选控件，支持半选联动、多语义变体、四档尺寸、异步拦截与数量受限复选框组', link: '/components/checkbox' },
+      { name: 'Radio 单选框', desc: '互斥单选控件，自动同步组级字段名以支持原生方向键导航，支持多语义变体、异步拦截与单选框组', link: '/components/radio' },
       { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持单选、多选、分组、搜索与校验状态', link: '/components/select' },
       { name: 'Switch 开关', desc: '原生语义的二元状态开关，支持多语义变体、四档尺寸、加载拦截、自定义值与开关组', link: '/components/switch' },
     ],

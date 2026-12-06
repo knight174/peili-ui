@@ -11,6 +11,9 @@ import type { OverlayCssVarsConfig } from './component/overlay';
 import type { DialogCssVarsConfig } from './component/dialog';
 import type { DrawerCssVarsConfig } from './component/drawer';
 import type { SwitchCssVarsConfig } from './component/switch';
+import type { CheckboxCssVarsConfig } from './component/checkbox';
+import type { RadioCssVarsConfig } from './component/radio';
+import type { TextareaCssVarsConfig } from './component/textarea';
 import type { ToastCssVarsConfig } from './component/toast';
 import type { AlertCssVarsConfig } from './component/alert';
 
@@ -30,6 +33,9 @@ export interface PeiliuiCssVarsConfig
   DialogCssVarsConfig,
   DrawerCssVarsConfig,
   SwitchCssVarsConfig,
+  CheckboxCssVarsConfig,
+  RadioCssVarsConfig,
+  TextareaCssVarsConfig,
   ToastCssVarsConfig,
   AlertCssVarsConfig {
   [key: string]: string | undefined;

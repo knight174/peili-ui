@@ -1,0 +1,372 @@
+.pl-radio {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--pl-radio-gap);
+  align-items: center;
+  font-family: inherit;
+  font-size: var(--pl-radio-font-size);
+  line-height: var(--pl-line-height-normal);
+  color: var(--pl-radio-label-color);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+
+  @media (pointer: coarse) {
+    min-block-size: 44px;
+  }
+
+  /* Visually hidden native <input type="radio"> kept in a11y tree & Tab order */
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+    accent-color: var(--pl-radio-accent-color);
+  }
+
+  &__control {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--pl-spacing-xs);
+    align-items: center;
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    font-size: var(--pl-radio-font-size);
+    color: rgb(var(--pl-muted-foreground));
+    transition: color 150ms ease-out;
+  }
+
+  &__circle {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    inline-size: var(--pl-radio-size);
+    block-size: var(--pl-radio-size);
+    background-color: var(--pl-radio-bg-color);
+    border: 1.5px solid var(--pl-radio-border-color);
+    border-radius: var(--pl-radio-radius);
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      opacity 150ms ease-out;
+  }
+
+  &__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--pl-radio-dot-size);
+    block-size: var(--pl-radio-dot-size);
+    background-color: var(--pl-radio-checked-dot-color);
+    border-radius: var(--pl-radius-full);
+    transform: scale(0);
+    opacity: 0;
+    transition:
+      transform 150ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 120ms ease-out;
+  }
+
+  &__loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--pl-radio-size) * 0.65);
+    color: var(--pl-radio-checked-bg-color);
+  }
+
+  &__spinner {
+    width: 1em;
+    height: 1em;
+  }
+
+  &__content {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  &__label {
+    min-inline-size: 0;
+    color: var(--pl-radio-label-color);
+  }
+
+  &__description {
+    min-inline-size: 0;
+    font-size: var(--pl-font-size-xs);
+    line-height: var(--pl-line-height-normal);
+    color: var(--pl-radio-description-color);
+  }
+
+  &--with-description {
+    align-items: flex-start;
+
+    .pl-radio__control {
+      margin-block-start: 2px;
+    }
+  }
+
+  /* Focus ring on circle when native input is focus-visible */
+  &:has(.pl-radio__input:focus-visible) .pl-radio__circle,
+  &__input:focus-visible ~ .pl-radio__control .pl-radio__circle {
+    outline: 2px solid var(--pl-radio-focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    &:has(.pl-radio__input:focus-visible) .pl-radio__circle,
+    &__input:focus-visible ~ .pl-radio__control .pl-radio__circle {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    &.pl-radio--checked .pl-radio__circle {
+      background-color: Highlight;
+      border-color: Highlight;
+    }
+
+    &.pl-radio--checked .pl-radio__dot {
+      background-color: HighlightText;
+    }
+  }
+
+  /* Hover */
+  &:hover:not(.pl-radio--disabled, .pl-radio--readonly, .pl-radio--loading) {
+    .pl-radio__circle {
+      background-color: var(--pl-radio-hover-bg-color);
+      border-color: var(--pl-radio-hover-border-color);
+    }
+
+    &.pl-radio--checked .pl-radio__circle {
+      background-color: var(--pl-radio-checked-hover-bg-color);
+      border-color: var(--pl-radio-checked-hover-bg-color);
+    }
+  }
+
+  /* Checked state */
+  &.pl-radio--checked {
+    .pl-radio__circle {
+      background-color: var(--pl-radio-checked-bg-color);
+      border-color: var(--pl-radio-checked-border-color);
+    }
+
+    .pl-radio__dot {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .pl-radio__loading {
+      color: var(--pl-radio-checked-dot-color);
+    }
+  }
+
+  /* Sizes */
+  &.pl-radio--xs {
+    --pl-radio-size: 14px;
+    --pl-radio-dot-size: 6px;
+    --pl-radio-gap: var(--pl-spacing-xxs);
+    --pl-radio-font-size: var(--pl-font-size-xs);
+  }
+
+  &.pl-radio--small {
+    --pl-radio-size: 16px;
+    --pl-radio-dot-size: 7px;
+    --pl-radio-gap: var(--pl-spacing-xs);
+    --pl-radio-font-size: var(--pl-font-size-xs);
+  }
+
+  &.pl-radio--large {
+    --pl-radio-size: 20px;
+    --pl-radio-dot-size: 9px;
+    --pl-radio-gap: var(--pl-spacing-sm);
+    --pl-radio-font-size: var(--pl-font-size-md);
+  }
+
+  /* Variants */
+  &.pl-radio--success {
+    --pl-radio-hover-border-color: rgb(var(--pl-success));
+    --pl-radio-checked-bg-color: rgb(var(--pl-success));
+    --pl-radio-checked-hover-bg-color: color-mix(
+      in srgb,
+      rgb(var(--pl-success)) 88%,
+      rgb(var(--pl-foreground))
+    );
+    --pl-radio-checked-border-color: rgb(var(--pl-success));
+    --pl-radio-checked-dot-color: rgb(var(--pl-success-foreground));
+    --pl-radio-disabled-checked-bg-color: rgb(var(--pl-success) / 0.45);
+    --pl-radio-focus-ring-color: rgb(var(--pl-success));
+    --pl-radio-accent-color: rgb(var(--pl-success));
+  }
+
+  &.pl-radio--warning {
+    --pl-radio-hover-border-color: rgb(var(--pl-warning));
+    --pl-radio-checked-bg-color: rgb(var(--pl-warning));
+    --pl-radio-checked-hover-bg-color: color-mix(
+      in srgb,
+      rgb(var(--pl-warning)) 88%,
+      rgb(var(--pl-foreground))
+    );
+    --pl-radio-checked-border-color: rgb(var(--pl-warning));
+    --pl-radio-checked-dot-color: rgb(var(--pl-warning-foreground));
+    --pl-radio-disabled-checked-bg-color: rgb(var(--pl-warning) / 0.45);
+    --pl-radio-focus-ring-color: rgb(var(--pl-warning));
+    --pl-radio-accent-color: rgb(var(--pl-warning));
+  }
+
+  &.pl-radio--destructive {
+    --pl-radio-hover-border-color: rgb(var(--pl-destructive));
+    --pl-radio-checked-bg-color: rgb(var(--pl-destructive));
+    --pl-radio-checked-hover-bg-color: rgb(var(--pl-destructive-hover));
+    --pl-radio-checked-border-color: rgb(var(--pl-destructive));
+    --pl-radio-checked-dot-color: rgb(var(--pl-destructive-foreground));
+    --pl-radio-disabled-checked-bg-color: rgb(var(--pl-destructive) / 0.45);
+    --pl-radio-focus-ring-color: rgb(var(--pl-destructive));
+    --pl-radio-accent-color: rgb(var(--pl-destructive));
+  }
+
+  &.pl-radio--outline {
+    --pl-radio-bg-color: transparent;
+    --pl-radio-hover-bg-color: rgb(var(--pl-primary) / 0.08);
+    --pl-radio-checked-bg-color: transparent;
+    --pl-radio-checked-hover-bg-color: rgb(var(--pl-primary) / 0.12);
+    --pl-radio-checked-border-color: rgb(var(--pl-primary));
+    --pl-radio-checked-dot-color: rgb(var(--pl-primary));
+
+    &:hover:not(.pl-radio--disabled, .pl-radio--readonly, .pl-radio--loading) {
+      &.pl-radio--checked .pl-radio__circle {
+        border-color: var(--pl-radio-checked-border-color);
+      }
+    }
+  }
+
+  /* Validation statuses */
+  &.pl-radio--status-error,
+  &:has(.pl-radio__input:user-invalid):not(.pl-radio--disabled) {
+    --pl-radio-border-color: rgb(var(--pl-destructive));
+    --pl-radio-hover-border-color: rgb(var(--pl-destructive));
+    --pl-radio-checked-border-color: rgb(var(--pl-destructive));
+    --pl-radio-focus-ring-color: rgb(var(--pl-destructive));
+
+    .pl-radio__circle {
+      box-shadow: 0 0 0 2px rgb(var(--pl-destructive) / 0.18);
+    }
+  }
+
+  &.pl-radio--status-warning {
+    --pl-radio-border-color: rgb(var(--pl-warning));
+    --pl-radio-hover-border-color: rgb(var(--pl-warning));
+    --pl-radio-checked-border-color: rgb(var(--pl-warning));
+    --pl-radio-focus-ring-color: rgb(var(--pl-warning));
+
+    .pl-radio__circle {
+      box-shadow: 0 0 0 2px rgb(var(--pl-warning) / 0.18);
+    }
+  }
+
+  &.pl-radio--status-success {
+    --pl-radio-border-color: rgb(var(--pl-success));
+    --pl-radio-hover-border-color: rgb(var(--pl-success));
+    --pl-radio-checked-border-color: rgb(var(--pl-success));
+    --pl-radio-focus-ring-color: rgb(var(--pl-success));
+
+    .pl-radio__circle {
+      box-shadow: 0 0 0 2px rgb(var(--pl-success) / 0.18);
+    }
+  }
+
+  /* Layout */
+  &.pl-radio--block {
+    display: flex;
+    inline-size: 100%;
+
+    &.pl-radio--label-start {
+      justify-content: space-between;
+    }
+  }
+
+  /* States */
+  &.pl-radio--readonly:not(.pl-radio--disabled) {
+    cursor: default;
+  }
+
+  &.pl-radio--loading:not(.pl-radio--disabled) {
+    cursor: wait;
+
+    .pl-radio__circle {
+      opacity: 0.78;
+    }
+  }
+
+  &.pl-radio--disabled {
+    color: var(--pl-radio-disabled-color);
+    cursor: not-allowed;
+
+    .pl-radio__label,
+    .pl-radio__description,
+    .pl-radio__prefix,
+    .pl-radio__suffix {
+      color: var(--pl-radio-disabled-color);
+    }
+
+    .pl-radio__circle {
+      background-color: var(--pl-radio-disabled-bg-color);
+      border-color: var(--pl-radio-disabled-border-color);
+      box-shadow: none;
+    }
+
+    &.pl-radio--checked .pl-radio__circle {
+      background-color: var(--pl-radio-disabled-checked-bg-color);
+      border-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-radio__circle,
+    .pl-radio__dot,
+    .pl-radio__prefix,
+    .pl-radio__suffix {
+      transition: none;
+    }
+  }
+}
+
+.pl-radio-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--pl-spacing-sm) var(--pl-spacing-base);
+  align-items: center;
+  vertical-align: middle;
+
+  &--horizontal {
+    flex-direction: row;
+  }
+
+  &--vertical {
+    flex-direction: column;
+    gap: var(--pl-spacing-sm);
+    align-items: flex-start;
+  }
+
+  &--block {
+    display: flex;
+    inline-size: 100%;
+
+    &.pl-radio-group--vertical {
+      align-items: stretch;
+    }
+  }
+}

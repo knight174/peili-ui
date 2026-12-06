@@ -15,6 +15,9 @@ import {
   dialogConfig,
   drawerConfig,
   switchConfig,
+  checkboxConfig,
+  radioConfig,
+  textareaConfig,
   toastConfig,
   alertConfig,
 } from './unocss';
@@ -34,6 +37,9 @@ const configMaps = {
   dialog: dialogConfig,
   drawer: drawerConfig,
   switch: switchConfig,
+  checkbox: checkboxConfig,
+  radio: radioConfig,
+  textarea: textareaConfig,
   toast: toastConfig,
   alert: alertConfig,
 } satisfies Record<string, UserConfig<Theme>>;

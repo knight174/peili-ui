@@ -171,6 +171,103 @@
         ]
       },
       {
+        "text": "Textarea 文本域",
+        "link": "/api/Textarea/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "TextareaAutosizeConfig",
+            "link": "/api/Textarea/interfaces/TextareaAutosizeConfig"
+          },
+          {
+            "text": "TextareaEmits",
+            "link": "/api/Textarea/interfaces/TextareaEmits"
+          },
+          {
+            "text": "TextareaExpose",
+            "link": "/api/Textarea/interfaces/TextareaExpose"
+          },
+          {
+            "text": "TextareaProps",
+            "link": "/api/Textarea/interfaces/TextareaProps"
+          },
+          {
+            "text": "TextareaSlots",
+            "link": "/api/Textarea/interfaces/TextareaSlots"
+          }
+        ]
+      },
+      {
+        "text": "Checkbox 复选框",
+        "link": "/api/Checkbox/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "CheckboxEmits",
+            "link": "/api/Checkbox/interfaces/CheckboxEmits"
+          },
+          {
+            "text": "CheckboxExpose",
+            "link": "/api/Checkbox/interfaces/CheckboxExpose"
+          },
+          {
+            "text": "CheckboxGroupEmits",
+            "link": "/api/Checkbox/interfaces/CheckboxGroupEmits"
+          },
+          {
+            "text": "CheckboxGroupProps",
+            "link": "/api/Checkbox/interfaces/CheckboxGroupProps"
+          },
+          {
+            "text": "CheckboxGroupSlots",
+            "link": "/api/Checkbox/interfaces/CheckboxGroupSlots"
+          },
+          {
+            "text": "CheckboxProps",
+            "link": "/api/Checkbox/interfaces/CheckboxProps"
+          },
+          {
+            "text": "CheckboxSlots",
+            "link": "/api/Checkbox/interfaces/CheckboxSlots"
+          }
+        ]
+      },
+      {
+        "text": "Radio 单选框",
+        "link": "/api/Radio/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "RadioEmits",
+            "link": "/api/Radio/interfaces/RadioEmits"
+          },
+          {
+            "text": "RadioExpose",
+            "link": "/api/Radio/interfaces/RadioExpose"
+          },
+          {
+            "text": "RadioGroupEmits",
+            "link": "/api/Radio/interfaces/RadioGroupEmits"
+          },
+          {
+            "text": "RadioGroupProps",
+            "link": "/api/Radio/interfaces/RadioGroupProps"
+          },
+          {
+            "text": "RadioGroupSlots",
+            "link": "/api/Radio/interfaces/RadioGroupSlots"
+          },
+          {
+            "text": "RadioProps",
+            "link": "/api/Radio/interfaces/RadioProps"
+          },
+          {
+            "text": "RadioSlots",
+            "link": "/api/Radio/interfaces/RadioSlots"
+          }
+        ]
+      },
+      {
         "text": "Select 选择器",
         "link": "/api/Select/README",
         "collapsed": true,
