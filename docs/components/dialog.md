@@ -1,6 +1,6 @@
 # Dialog 对话框
 
-基于 [Overlay](./overlay.md) 的对话框组件，支持多语义变体、四档尺寸与全屏/滚动布局、富插槽、加载态与关闭前拦截、无障碍焦点管理、`#trigger` / `asChild` 透传、非模态模式及 `PlDialogGroup` 对话框组。
+基于 [Overlay](./overlay.md) 的对话框组件，支持多语义变体、四档尺寸与全屏/滚动布局、多插槽扩展、加载态与关闭前拦截、无障碍焦点管理、`#trigger` / `asChild` 透传、非模态模式及 `PlDialogGroup` 对话框组。
 
 外观由语义 token 驱动，主题定制见 [Design Tokens](../guide/design-tokens.md) 与 [ConfigProvider](./config-provider.md)。
 
@@ -14,9 +14,9 @@
 
 :::
 
-## 外观变体与破坏性确认
+## 外观变体与危险操作确认
 
-通过 `variant` 切换语义外观：`default`、`secondary`、`primary`、`destructive`、`success`、`warning`、`info`，可搭配 `#prefix` 放置语义图标；破坏性确认弹窗建议设置 `role="alertdialog"` 并在安全操作按钮上添加 `autofocus`。
+通过 `variant` 切换语义外观：`default`、`secondary`、`primary`、`destructive`、`success`、`warning`、`info`，可搭配 `#prefix` 放置语义图标；危险操作确认弹窗建议设置 `role="alertdialog"` 并在安全操作按钮上添加 `autofocus`。
 
 :::demo
 
@@ -103,13 +103,13 @@
 | `loading`                | 加载中状态（展示加载指示器、`aria-busy="true"` 并阻止误关）            | `boolean`                                                                                    | `false`     |
 | `disabled`               | 是否禁用触发打开（配合 `#trigger` 使用；组内可继承）                   | `boolean`                                                                                    | `false`     |
 | `beforeClose`            | 关闭前拦截钩子，返回 `false` 或 `Promise<false>` 可阻止关闭            | `(reason: DialogCloseReason) => boolean \| void \| Promise<boolean \| void>`                 | —           |
-| `role`                   | 面板 ARIA 角色（破坏性确认推荐 `'alertdialog'`）                       | `'dialog' \| 'alertdialog'`                                                                  | `'dialog'`  |
+| `role`                   | 面板 ARIA 角色（危险操作确认推荐 `'alertdialog'`）                     | `'dialog' \| 'alertdialog'`                                                                  | `'dialog'`  |
 | `ariaLabel`              | 无可见标题时的无障碍名称                                               | `string`                                                                                     | —           |
 | `autoFocus`              | 打开时是否自动聚焦内部元素（优先 `[autofocus]` 与主体首个控件）        | `boolean`                                                                                    | `true`      |
 | `returnFocus`            | 关闭时是否将焦点归还至打开前的触发元素                                 | `boolean`                                                                                    | `true`      |
 | `as`                     | 面板渲染的标签名或组件（如 `'div'`、`'form'`、`'section'`）            | `string \| Component`                                                                        | `'div'`     |
 | `asChild`                | 移除 `#trigger` 外层包裹，将点击与 ARIA 属性直接合并到唯一子元素       | `boolean`                                                                                    | `false`     |
-| `zIndex`                 | 自定义层级；未传时按 overlay 语义底自动递增                            | `number`                                                                                     | —           |
+| `zIndex`                 | 自定义层级；未传时按遮罩默认层级自动递增                               | `number`                                                                                     | —           |
 
 ### Events
 

@@ -32,8 +32,8 @@ const groups = [
     title: '反馈组件',
     items: [
       { name: 'Dropdown 下拉菜单', desc: '操作指令菜单，支持分割线与禁用项', link: '/components/dropdown' },
-      { name: 'Tooltip 文字提示', desc: '轻量文字提示，支持多语义变体、尺寸、asChild 透传与提示组快切', link: '/components/tooltip' },
-      { name: 'Popover 气泡卡片', desc: '可交互气泡卡片，支持多语义变体、尺寸、富插槽、加载态、asChild 与互斥卡片组', link: '/components/popover' },
+      { name: 'Tooltip 文字提示', desc: '轻量文字提示，支持多语义变体、尺寸、asChild 透传与提示组快速切换', link: '/components/tooltip' },
+      { name: 'Popover 气泡卡片', desc: '可交互气泡卡片，支持多语义变体、尺寸、多插槽扩展、加载态、asChild 与互斥卡片组', link: '/components/popover' },
       { name: 'Dialog 对话框', desc: '模态与非模态对话框，支持多语义变体、尺寸布局、加载拦截、asChild 触发与对话框组', link: '/components/dialog' },
       { name: 'Drawer 抽屉', desc: '四方向滑出的模态与非模态抽屉，支持多语义变体、预设尺寸、加载拦截、asChild 触发与抽屉组', link: '/components/drawer' },
     ],

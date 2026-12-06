@@ -26,7 +26,7 @@
 
 ## 外观变体
 
-通过 `variant` 切换语义外观：`default`（标准浮层表面）、`secondary`（柔和次要表面）、`inverted`（高对比反色引导）、`primary`、`destructive`、`success`、`warning`、`info`。
+通过 `variant` 切换语义外观：`default`（默认卡片样式）、`secondary`（次要浅底）、`inverted`（深色反色）、`primary`、`destructive`、`success`、`warning`、`info`。
 
 :::demo
 
@@ -46,7 +46,7 @@
 
 ## 自定义插槽与关闭操作
 
-提供 `#prefix`、`#title`、`#suffix`、`#content`、`#footer` 插槽自由组装富内容卡片；`#title`、`#suffix`、`#content`、`#footer` 均透传 `{ close }` 作用域方法以便内联关闭，也可通过 `show-close` 显示右上角关闭按钮（关闭后自动将焦点归还触发器）。
+提供 `#prefix`、`#title`、`#suffix`、`#content`、`#footer` 插槽自由组装自定义内容；`#title`、`#suffix`、`#content`、`#footer` 均透传 `{ close }` 作用域方法以便内联关闭，也可通过 `show-close` 显示右上角关闭按钮（关闭后自动将焦点归还触发器）。
 
 :::demo
 
@@ -128,7 +128,7 @@
 | `role`                        | 面板 ARIA 角色；为 `'dialog'` 时同步触发器 `aria-haspopup="dialog"`       | `'dialog' \| 'region' \| 'none'`                                                                           | `'dialog'`  |
 | `ariaLabel`                   | 面板无障碍名称（无标题时推荐提供）                                        | `string`                                                                                                   | —           |
 | `asChild`                     | 移除触发器外层包裹元素，将交互与无障碍属性直接合并到唯一子元素上          | `boolean`                                                                                                  | `false`     |
-| `zIndex`                      | 自定义层级；未传时按 popup 语义底自动递增                                 | `number`                                                                                                   | —           |
+| `zIndex`                      | 自定义层级；未传时按浮层默认层级自动递增                                  | `number`                                                                                                   | —           |
 
 ### Events
 

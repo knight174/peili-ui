@@ -46,7 +46,7 @@ function discardAndClose(close: () => void) {
       异步加载抽屉
     </PlButton>
     <PlButton variant="outline" @click="openGuardDrawer">
-      脏表单关闭拦截（beforeClose）
+      未保存表单关闭拦截（beforeClose）
     </PlButton>
 
     <PlDrawer

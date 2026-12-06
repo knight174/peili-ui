@@ -6,7 +6,7 @@
 
 ## 基础用法
 
-通过 `v-model` 与 `options` 绑定数据，单个选项可设置 `disabled: true` 禁用。透传的 `id` 与 `aria-*` 属性会直接绑定到内部组合框元素，可与原生 `<label for="...">` 建立无障碍关联；支持 `ArrowUp` / `ArrowDown` / `Home` / `End` / `Enter` / `Space` / `Esc` 及首字母键入导航。
+通过 `v-model` 与 `options` 绑定数据，单个选项可设置 `disabled: true` 禁用。透传的 `id` 与 `aria-*` 属性会直接绑定到内部下拉触发控件（`combobox`），可与原生 `<label for="...">` 建立无障碍关联；支持 `ArrowUp` / `ArrowDown` / `Home` / `End` / `Enter` / `Space` / `Esc` 及首字母键入导航。
 
 :::demo
 
@@ -132,7 +132,7 @@
 | `teleported`             | 下拉面板是否传送到 `body`                                               | `boolean`                                          | `true`           |
 | `placement`              | 下拉面板弹出位置                                                        | `PopupPlacement`                                   | `'bottom-start'` |
 
-> 除 `class` 与 `style` 作用在根容器外，其余属性（`id`、`aria-label`、`aria-labelledby`、`aria-describedby`、`aria-required` 等）均透传至内部组合框元素。
+> 除 `class` 与 `style` 作用在根容器外，其余属性（`id`、`aria-label`、`aria-labelledby`、`aria-describedby`、`aria-required` 等）均透传至内部下拉触发控件（`combobox`）。
 
 ### SelectOption
 

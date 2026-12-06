@@ -1,6 +1,6 @@
 # Tooltip 文字提示
 
-基于 [Popup](./popup.md) 的轻量文字提示，支持悬停、聚焦、点击与受控模式，提供多档语义变体、尺寸、前后缀插槽、`asChild` 无包裹透传与 `PlTooltipGroup` 工具栏快切。
+基于 [Popup](./popup.md) 的轻量文字提示，支持悬停、聚焦、点击与受控模式，提供多档语义变体、尺寸、前后缀插槽、`asChild` 无包裹透传与 `PlTooltipGroup` 组内无延迟切换。
 
 外观由语义 token 驱动，主题定制见 [Design Tokens](../guide/design-tokens.md) 与 [ConfigProvider](./config-provider.md)。
 
@@ -16,7 +16,7 @@
 
 ## 外观变体
 
-通过 `variant` 切换语义外观：`default`（高对比反色）、`outline`（描边浮层表面）、`primary`、`destructive`、`success`、`warning`、`info`。
+通过 `variant` 切换语义外观：`default`（深色反色）、`outline`（描边样式）、`primary`、`destructive`、`success`、`warning`、`info`。
 
 :::demo
 
@@ -74,7 +74,7 @@
 
 :::
 
-## 提示组与工具栏快切
+## 提示组与快速切换
 
 使用 `PlTooltipGroup` 可为组内多个提示统一配置 `variant`、`size`、`placement`、`open-delay` 等属性（子提示显式传值时优先生效）。当组内已有提示展开或在 `skip-delay-duration` 时间窗内刚关闭时，切换到同组其他提示会跳过 `open-delay` 立即展开，并自动关闭上一个提示。
 
@@ -107,7 +107,7 @@
 | `interactive`                 | 指针移入提示区时是否保持展开（在 `PlTooltipGroup` 内可继承）              | `boolean`                                                                                  | `true`               |
 | `maxWidth`                    | 提示框最大宽度（数字为 px，字符串原样透传；在 `PlTooltipGroup` 内可继承） | `number \| string`                                                                         | `'280px'`            |
 | `asChild`                     | 移除外层触发包裹元素，将交互与无障碍属性直接合并到唯一子元素上            | `boolean`                                                                                  | `false`              |
-| `zIndex`                      | 自定义层级；未传时按 tooltip 语义底自动递增                               | `number`                                                                                   | —                    |
+| `zIndex`                      | 自定义层级；未传时按提示层默认层级自动递增                                | `number`                                                                                   | —                    |
 
 ### Events
 

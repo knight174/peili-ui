@@ -2,9 +2,9 @@
 import { PlButton, PlPopover, type PopoverVariant } from 'peili-ui';
 
 const items: Array<{ variant: PopoverVariant; label: string; title: string; content: string }> = [
-  { variant: 'default', label: 'Default', title: '默认卡片', content: '标准浮层表面与描边，适合通用详情与操作面板。' },
-  { variant: 'secondary', label: 'Secondary', title: '次要表面', content: '低视觉权重柔和背景，适合轻量辅助说明。' },
-  { variant: 'inverted', label: 'Inverted', title: '高对比引导', content: '反色高对比卡片，适合新功能引导与重点提示。' },
+  { variant: 'default', label: 'Default', title: '默认卡片', content: '默认背景与描边，适合通用详情与操作面板。' },
+  { variant: 'secondary', label: 'Secondary', title: '次要样式', content: '柔和浅色背景，适合轻量辅助说明。' },
+  { variant: 'inverted', label: 'Inverted', title: '深色反色', content: '高对比深色卡片，适合新功能引导与重点提示。' },
   { variant: 'primary', label: 'Primary', title: '主色强调', content: '突出主流程操作或推荐选项的语义卡片。' },
   { variant: 'destructive', label: 'Destructive', title: '危险警告', content: '用于删除、清空等不可逆操作的二次确认。' },
   { variant: 'success', label: 'Success', title: '成功反馈', content: '展示校验通过或任务完成后的补充详情。' },

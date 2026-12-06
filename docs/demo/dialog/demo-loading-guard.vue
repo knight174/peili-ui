@@ -46,7 +46,7 @@ function discardAndClose(close: () => void) {
       异步加载对话框
     </PlButton>
     <PlButton variant="outline" @click="openGuardDialog">
-      脏表单关闭拦截（beforeClose）
+      未保存表单关闭拦截（beforeClose）
     </PlButton>
 
     <PlDialog
