@@ -28,6 +28,7 @@
       { "text": "Popover 气泡卡片", "link": "/components/popover" },
       { "text": "Dialog 对话框", "link": "/components/dialog" },
       { "text": "Drawer 抽屉", "link": "/components/drawer" },
+      { "text": "Alert 警告提示", "link": "/components/alert" },
       { "text": "Toast 轻提示", "link": "/components/toast" }
     ]
   }

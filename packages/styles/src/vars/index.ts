@@ -12,6 +12,7 @@ import type { DialogCssVarsConfig } from './component/dialog';
 import type { DrawerCssVarsConfig } from './component/drawer';
 import type { SwitchCssVarsConfig } from './component/switch';
 import type { ToastCssVarsConfig } from './component/toast';
+import type { AlertCssVarsConfig } from './component/alert';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -29,7 +30,8 @@ export interface PeiliuiCssVarsConfig
   DialogCssVarsConfig,
   DrawerCssVarsConfig,
   SwitchCssVarsConfig,
-  ToastCssVarsConfig {
+  ToastCssVarsConfig,
+  AlertCssVarsConfig {
   [key: string]: string | undefined;
 }
 

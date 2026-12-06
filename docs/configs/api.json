@@ -409,6 +409,41 @@
         ]
       },
       {
+        "text": "Alert 警告提示",
+        "link": "/api/Alert/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "AlertAction",
+            "link": "/api/Alert/interfaces/AlertAction"
+          },
+          {
+            "text": "AlertEmits",
+            "link": "/api/Alert/interfaces/AlertEmits"
+          },
+          {
+            "text": "AlertExpose",
+            "link": "/api/Alert/interfaces/AlertExpose"
+          },
+          {
+            "text": "AlertGroupProps",
+            "link": "/api/Alert/interfaces/AlertGroupProps"
+          },
+          {
+            "text": "AlertProps",
+            "link": "/api/Alert/interfaces/AlertProps"
+          },
+          {
+            "text": "AlertSlotScope",
+            "link": "/api/Alert/interfaces/AlertSlotScope"
+          },
+          {
+            "text": "AlertSlots",
+            "link": "/api/Alert/interfaces/AlertSlots"
+          }
+        ]
+      },
+      {
         "text": "Toast 轻提示",
         "link": "/api/Toast/README",
         "collapsed": true,

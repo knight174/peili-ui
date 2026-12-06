@@ -48,6 +48,7 @@
     "vue": ">=3.0.0"
   },
   "dependencies": {
+    "@peili-ui/alert": "workspace:^",
     "@peili-ui/button": "workspace:^",
     "@peili-ui/config-provider": "workspace:^",
     "@peili-ui/dialog": "workspace:^",

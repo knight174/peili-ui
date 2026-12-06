@@ -11,3 +11,4 @@ export * from './dialog';
 export * from './drawer';
 export * from './switch';
 export * from './toast';
+export * from './alert';

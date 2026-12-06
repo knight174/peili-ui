@@ -37,6 +37,7 @@ const groups = [
       { name: 'Popover 气泡卡片', desc: '可交互气泡卡片，支持多语义变体、尺寸、多插槽扩展、加载态、asChild 与互斥卡片组', link: '/components/popover' },
       { name: 'Dialog 对话框', desc: '模态与非模态对话框，支持多语义变体、尺寸布局、加载拦截、asChild 触发与对话框组', link: '/components/dialog' },
       { name: 'Drawer 抽屉', desc: '四方向滑出的模态与非模态抽屉，支持多语义变体、预设尺寸、加载拦截、asChild 触发与抽屉组', link: '/components/drawer' },
+      { name: 'Alert 警告提示', desc: '页内常驻状态提示与公告横幅，支持多语义变体、四种视觉风格、异步关闭拦截、多态与提示组', link: '/components/alert' },
       { name: 'Toast 轻提示', desc: '基于 Top Layer 的非阻塞状态通知，支持命令式与声明式用法、多语义变体尺寸、Promise 流转与容器作用域', link: '/components/toast' },
     ],
   },

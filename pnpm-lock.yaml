@@ -119,6 +119,28 @@ importers:
         specifier: ^1.3.1
         version: 1.3.1(@algolia/client-search@4.24.0)(@types/node@20.14.13)(@types/react@18.3.3)(postcss@8.4.40)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.77.8)(search-insights@2.15.0)(typescript@5.5.4)
 
+  packages/alert:
+    dependencies:
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
+
   packages/build:
     dependencies:
       '@rollup/plugin-replace':
@@ -303,6 +325,9 @@ importers:
 
   packages/peili-ui:
     dependencies:
+      '@peili-ui/alert':
+        specifier: workspace:^
+        version: link:../alert
       '@peili-ui/button':
         specifier: workspace:^
         version: link:../button

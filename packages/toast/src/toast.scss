@@ -200,21 +200,21 @@
   &.pl-toast--inverted {
     --pl-toast-color: rgb(var(--pl-background));
     --pl-toast-title-color: rgb(var(--pl-background));
-    --pl-toast-description-color: rgb(var(--pl-background) / 0.82);
+    --pl-toast-description-color: rgba(var(--pl-background), 0.82);
     --pl-toast-bg-color: rgb(var(--pl-foreground));
     --pl-toast-border-color: rgb(var(--pl-foreground));
     --pl-toast-accent-color: rgb(var(--pl-background));
     --pl-toast-icon-color: rgb(var(--pl-background));
-    --pl-toast-close-hover-bg: rgb(var(--pl-background) / 0.16);
+    --pl-toast-close-hover-bg: rgba(var(--pl-background), 0.16);
     --pl-toast-close-hover-color: rgb(var(--pl-background));
-    --pl-toast-progress-bg: rgb(var(--pl-background) / 0.22);
+    --pl-toast-progress-bg: rgba(var(--pl-background), 0.22);
 
     .pl-toast__action--default {
-      border-color: rgb(var(--pl-background) / 0.32);
+      border-color: rgba(var(--pl-background), 0.32);
       color: rgb(var(--pl-background));
 
       &:hover:not(:disabled):not(.pl-toast__action--disabled) {
-        background-color: rgb(var(--pl-background) / 0.16);
+        background-color: rgba(var(--pl-background), 0.16);
         color: rgb(var(--pl-background));
       }
     }
@@ -224,35 +224,35 @@
     --pl-toast-border-color: rgb(var(--pl-primary));
     --pl-toast-accent-color: rgb(var(--pl-primary));
     --pl-toast-icon-color: rgb(var(--pl-primary));
-    --pl-toast-shadow: 0 0 0 1px rgb(var(--pl-primary) / 0.16), var(--pl-shadow-lg);
+    --pl-toast-shadow: 0 0 0 1px rgba(var(--pl-primary), 0.16), var(--pl-shadow-lg);
   }
 
   &.pl-toast--success {
     --pl-toast-border-color: rgb(var(--pl-success));
     --pl-toast-accent-color: rgb(var(--pl-success));
     --pl-toast-icon-color: rgb(var(--pl-success));
-    --pl-toast-shadow: 0 0 0 1px rgb(var(--pl-success) / 0.16), var(--pl-shadow-lg);
+    --pl-toast-shadow: 0 0 0 1px rgba(var(--pl-success), 0.16), var(--pl-shadow-lg);
   }
 
   &.pl-toast--warning {
     --pl-toast-border-color: rgb(var(--pl-warning));
     --pl-toast-accent-color: rgb(var(--pl-warning));
     --pl-toast-icon-color: rgb(var(--pl-warning));
-    --pl-toast-shadow: 0 0 0 1px rgb(var(--pl-warning) / 0.16), var(--pl-shadow-lg);
+    --pl-toast-shadow: 0 0 0 1px rgba(var(--pl-warning), 0.16), var(--pl-shadow-lg);
   }
 
   &.pl-toast--destructive {
     --pl-toast-border-color: rgb(var(--pl-destructive));
     --pl-toast-accent-color: rgb(var(--pl-destructive));
     --pl-toast-icon-color: rgb(var(--pl-destructive));
-    --pl-toast-shadow: 0 0 0 1px rgb(var(--pl-destructive) / 0.16), var(--pl-shadow-lg);
+    --pl-toast-shadow: 0 0 0 1px rgba(var(--pl-destructive), 0.16), var(--pl-shadow-lg);
   }
 
   &.pl-toast--info {
     --pl-toast-border-color: rgb(var(--pl-info));
     --pl-toast-accent-color: rgb(var(--pl-info));
     --pl-toast-icon-color: rgb(var(--pl-info));
-    --pl-toast-shadow: 0 0 0 1px rgb(var(--pl-info) / 0.16), var(--pl-shadow-lg);
+    --pl-toast-shadow: 0 0 0 1px rgba(var(--pl-info), 0.16), var(--pl-shadow-lg);
   }
 
   /* Sizes */
