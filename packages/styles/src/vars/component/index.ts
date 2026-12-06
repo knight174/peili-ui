@@ -21,3 +21,5 @@ export * from './separator';
 export * from './card';
 export * from './avatar';
 export * from './empty';
+export * from './progress';
+export * from './skeleton';

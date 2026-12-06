@@ -1,0 +1,434 @@
+@property --pl-progress-value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Physical: left to right regardless of direction (reversed under :dir(rtl) to mirror). */
+@keyframes pl-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--pl-progress-indeterminate-size);
+    margin-right: auto;
+  }
+
+  from {
+    translate: -100%;
+  }
+
+  to {
+    translate: 100cqi;
+  }
+}
+
+@keyframes pl-progress-stripe-flow {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 28px 0;
+  }
+}
+
+@keyframes pl-progress-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pl-progress {
+  --pl-progress-fill-bg: var(--pl-progress-fill-color);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-xxs);
+  color: var(--pl-progress-text-color);
+
+  &.pl-progress--block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  &.pl-progress--circle.pl-progress--block,
+  &.pl-progress--dashboard.pl-progress--block {
+    align-items: center;
+  }
+
+  /* Semantic variants */
+  &.pl-progress--default,
+  &.pl-progress--primary {
+    --pl-progress-fill-color: rgb(var(--pl-primary));
+    --pl-progress-inside-text-color: rgb(var(--pl-primary-foreground));
+  }
+
+  &.pl-progress--secondary {
+    --pl-progress-fill-color: rgb(var(--pl-secondary-foreground));
+    --pl-progress-inside-text-color: rgb(var(--pl-background));
+  }
+
+  &.pl-progress--success {
+    --pl-progress-fill-color: rgb(var(--pl-success));
+    --pl-progress-inside-text-color: rgb(var(--pl-success-foreground));
+  }
+
+  &.pl-progress--warning {
+    --pl-progress-fill-color: rgb(var(--pl-warning));
+    --pl-progress-inside-text-color: rgb(var(--pl-warning-foreground));
+  }
+
+  &.pl-progress--destructive {
+    --pl-progress-fill-color: rgb(var(--pl-destructive));
+    --pl-progress-inside-text-color: rgb(var(--pl-destructive-foreground));
+  }
+
+  &.pl-progress--info {
+    --pl-progress-fill-color: rgb(var(--pl-info));
+    --pl-progress-inside-text-color: rgb(var(--pl-info-foreground));
+  }
+
+  /* Sizes */
+  &.pl-progress--xs {
+    --pl-progress-height: 4px;
+    --pl-progress-font-size: var(--pl-font-size-xs);
+    --pl-progress-ring-size: 56px;
+    --pl-progress-ring-thickness: 4px;
+    --pl-progress-ring-font-size: var(--pl-font-size-xs);
+  }
+
+  &.pl-progress--small {
+    --pl-progress-height: 6px;
+    --pl-progress-font-size: var(--pl-font-size-xs);
+    --pl-progress-ring-size: 80px;
+    --pl-progress-ring-thickness: 6px;
+    --pl-progress-ring-font-size: var(--pl-font-size-sm);
+  }
+
+  &.pl-progress--large {
+    --pl-progress-height: 12px;
+    --pl-progress-font-size: var(--pl-font-size-sm);
+    --pl-progress-ring-size: 140px;
+    --pl-progress-ring-thickness: 10px;
+    --pl-progress-ring-font-size: var(--pl-font-size-xl);
+  }
+
+  /* Text inside enlarges minimum bar thickness so label stays legible */
+  &.pl-progress--text-inside {
+    --pl-progress-height: 20px;
+
+    &.pl-progress--xs {
+      --pl-progress-height: 16px;
+    }
+
+    &.pl-progress--small {
+      --pl-progress-height: 18px;
+    }
+
+    &.pl-progress--large {
+      --pl-progress-height: 24px;
+    }
+  }
+
+  /* Striped linear fill */
+  &.pl-progress--striped {
+    --pl-progress-fill-bg: linear-gradient(
+      45deg,
+      rgba(var(--pl-primary-foreground), 0.22) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(var(--pl-primary-foreground), 0.22) 50%,
+      rgba(var(--pl-primary-foreground), 0.22) 75%,
+      transparent 75%,
+      transparent
+    ),
+      var(--pl-progress-fill-color);
+  }
+
+  &.pl-progress--striped-flow {
+    @media (prefers-reduced-motion: no-preference) {
+      --pl-progress-bar-animation: pl-progress-stripe-flow 1.2s linear infinite;
+    }
+  }
+
+  /* Status text color alignment when status icon is displayed */
+  &.pl-progress--success .pl-progress__text .pl-progress__status-icon,
+  &.pl-progress--success .pl-progress__ring-status-icon,
+  &.pl-progress--warning .pl-progress__text .pl-progress__status-icon,
+  &.pl-progress--warning .pl-progress__ring-status-icon,
+  &.pl-progress--destructive .pl-progress__text .pl-progress__status-icon,
+  &.pl-progress--destructive .pl-progress__ring-status-icon {
+    color: var(--pl-progress-fill-color);
+  }
+}
+
+.pl-progress__label {
+  color: var(--pl-progress-label-color);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  line-height: var(--pl-line-height-tight);
+}
+
+.pl-progress__line-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-progress-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.pl-progress__ring-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-progress-gap);
+}
+
+.pl-progress__prefix,
+.pl-progress__suffix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: var(--pl-progress-font-size);
+  color: rgb(var(--pl-muted-foreground));
+}
+
+/* Linear progress bar */
+.pl-progress__bar-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+progress.pl-progress__bar {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--pl-progress-height);
+  border-radius: var(--pl-progress-radius);
+  background: var(--pl-progress-track-color);
+  container-type: inline-size;
+
+  @media (prefers-reduced-motion: reduce) {
+    --pl-progress-indeterminate-duration: 10s;
+  }
+
+  &:dir(rtl) {
+    --pl-progress-indeterminate-animation: pl-progress-indeterminate
+      var(--pl-progress-indeterminate-duration) infinite linear reverse;
+  }
+
+  &:indeterminate {
+    --pl-progress-bar-animation: var(
+      --pl-progress-indeterminate-animation,
+      pl-progress-indeterminate var(--pl-progress-indeterminate-duration) infinite linear
+    );
+  }
+}
+
+.pl-progress--stepped progress.pl-progress__bar {
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0,
+    black calc(100% / var(--pl-progress-steps, 5) - 3px),
+    transparent calc(100% / var(--pl-progress-steps, 5) - 3px),
+    transparent calc(100% / var(--pl-progress-steps, 5))
+  );
+}
+
+/* Let <progress> track styling show through */
+progress.pl-progress__bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+/* WebKit / Chromium — MUST remain separate from ::-moz-progress-bar */
+progress.pl-progress__bar::-webkit-progress-value {
+  background: var(--pl-progress-fill-bg);
+  background-size: 28px 28px;
+  border-radius: var(--pl-progress-radius);
+  animation: var(--pl-progress-bar-animation, revert-rule);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inline-size var(--pl-progress-transition-duration) ease;
+  }
+}
+
+/* Firefox — MUST remain separate from ::-webkit-progress-value */
+progress.pl-progress__bar::-moz-progress-bar {
+  background: var(--pl-progress-fill-bg);
+  background-size: 28px 28px;
+  border-radius: var(--pl-progress-radius);
+  animation: var(--pl-progress-bar-animation, revert-rule);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inline-size var(--pl-progress-transition-duration) ease;
+  }
+}
+
+.pl-progress__inside-text {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  inline-size: max(calc(var(--pl-progress-value, 0) * 1%), 2.75em);
+  max-inline-size: 100%;
+  padding-inline: 6px;
+  color: var(--pl-progress-inside-text-color);
+  font-size: var(--pl-progress-font-size);
+  font-weight: var(--pl-progress-font-weight);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inline-size var(--pl-progress-transition-duration) ease;
+  }
+
+  &.pl-progress__inside-text--low {
+    color: var(--pl-progress-text-color);
+  }
+}
+
+.pl-progress__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  min-inline-size: 3ch;
+  color: var(--pl-progress-text-color);
+  font-size: var(--pl-progress-font-size);
+  font-weight: var(--pl-progress-font-weight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-progress__status-icon {
+  display: block;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+/* Circular & Dashboard progress ring */
+.pl-progress__ring-wrapper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--pl-progress-ring-size);
+  block-size: var(--pl-progress-ring-size);
+  flex-shrink: 0;
+}
+
+/* Hide native progress bars on ring variant (each pseudo-element kept separate) */
+progress.pl-progress__ring::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.pl-progress__ring::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.pl-progress__ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.pl-progress__ring::slider-fill {
+  display: none;
+  background: none;
+}
+
+progress.pl-progress__ring {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--pl-progress-ring-size);
+  block-size: var(--pl-progress-ring-size);
+  border-radius: 50%;
+  border: var(--pl-progress-ring-thickness) solid transparent;
+  background: conic-gradient(
+    var(--pl-progress-fill-color) calc(var(--pl-progress-value) * 1%),
+    var(--pl-progress-track-color) 0
+  );
+  background-origin: border-box;
+  background-clip: border-area;
+  transition: --pl-progress-value 0s ease-in-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: var(--pl-progress-transition-duration);
+  }
+
+  &.pl-progress__ring--dashboard {
+    background: conic-gradient(
+      from 225deg,
+      var(--pl-progress-fill-color) calc(var(--pl-progress-value) * 0.75%),
+      var(--pl-progress-track-color) 0 75%,
+      transparent 0
+    );
+    background-origin: border-box;
+    background-clip: border-area;
+  }
+
+  &:indeterminate {
+    background: conic-gradient(
+      var(--pl-progress-fill-color) 0 28%,
+      var(--pl-progress-track-color) 0
+    );
+    background-origin: border-box;
+    background-clip: border-area;
+    animation: pl-progress-ring-spin var(--pl-progress-indeterminate-duration) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 8s;
+    }
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --pl-progress-fill-color: CanvasText;
+    --pl-progress-track-color: Canvas;
+  }
+}
+
+/* Fallback for browsers without background-clip: border-area (e.g. Firefox) */
+@supports not (background-clip: border-area) {
+  progress.pl-progress__ring {
+    mask-image: radial-gradient(
+      transparent calc(50% - var(--pl-progress-ring-thickness)),
+      black calc(50% - var(--pl-progress-ring-thickness) + 0.5px)
+    );
+    border: 0;
+  }
+}
+
+.pl-progress__ring-content {
+  position: absolute;
+  inset: calc(var(--pl-progress-ring-thickness) + 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--pl-progress-text-color);
+  font-size: var(--pl-progress-ring-font-size);
+  font-weight: var(--pl-font-weight-semibold);
+  line-height: var(--pl-line-height-tight);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.pl-progress__ring-status-icon {
+  display: block;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}

@@ -490,6 +490,9 @@ importers:
       '@peili-ui/popup':
         specifier: workspace:^
         version: link:../popup
+      '@peili-ui/progress':
+        specifier: workspace:^
+        version: link:../progress
       '@peili-ui/radio':
         specifier: workspace:^
         version: link:../radio
@@ -502,6 +505,9 @@ importers:
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
+      '@peili-ui/skeleton':
+        specifier: workspace:^
+        version: link:../skeleton
       '@peili-ui/styles':
         specifier: workspace:^
         version: link:../styles
@@ -557,6 +563,25 @@ importers:
       vue:
         specifier: '>=3.0.0'
         version: 3.4.34(typescript@5.5.4)
+
+  packages/progress:
+    dependencies:
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
   packages/radio:
     dependencies:
@@ -632,6 +657,25 @@ importers:
       lodash:
         specifier: ^4.17.21
         version: 4.17.21
+
+  packages/skeleton:
+    dependencies:
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)
 
   packages/styles:
     dependencies:
@@ -8079,7 +8123,7 @@ snapshots:
   '@unocss/rule-utils@0.61.8':
     dependencies:
       '@unocss/core': 0.61.8
-      magic-string: 0.30.11
+      magic-string: 0.30.21
 
   '@unocss/scope@0.61.7': {}
 

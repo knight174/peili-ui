@@ -43,7 +43,9 @@
       { "text": "Dialog 对话框", "link": "/components/dialog" },
       { "text": "Drawer 抽屉", "link": "/components/drawer" },
       { "text": "Alert 警告提示", "link": "/components/alert" },
-      { "text": "Toast 轻提示", "link": "/components/toast" }
+      { "text": "Toast 轻提示", "link": "/components/toast" },
+      { "text": "Progress 进度条", "link": "/components/progress" },
+      { "text": "Skeleton 骨架屏", "link": "/components/skeleton" }
     ]
   }
 ]

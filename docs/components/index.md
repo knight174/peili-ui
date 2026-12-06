@@ -53,6 +53,8 @@ const groups = [
       { name: 'Drawer 抽屉', desc: '四方向滑出的模态与非模态抽屉，支持多语义变体、预设尺寸、加载拦截、asChild 触发与抽屉组', link: '/components/drawer' },
       { name: 'Alert 警告提示', desc: '页内常驻状态提示与公告横幅，支持多语义变体、四种视觉风格、异步关闭拦截、多态与提示组', link: '/components/alert' },
       { name: 'Toast 轻提示', desc: '基于 Top Layer 的非阻塞状态通知，支持命令式与声明式用法、多语义变体尺寸、Promise 流转与容器作用域', link: '/components/toast' },
+      { name: 'Progress 进度条', desc: '基于原生 progress 的线形、环形与仪表盘进度指示器，支持语义状态图标、分段刻度、斜纹流动与不确定态', link: '/components/progress' },
+      { name: 'Skeleton 骨架屏', desc: '异步加载内容占位轮廓，支持预设排版、自定义原子模板、合成层动画与防闪烁延迟', link: '/components/skeleton' },
     ],
   },
 ];

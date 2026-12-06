@@ -789,6 +789,56 @@
             "link": "/api/Toast/interfaces/ToasterProps"
           }
         ]
+      },
+      {
+        "text": "Progress 进度条",
+        "link": "/api/Progress/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "ProgressExpose",
+            "link": "/api/Progress/interfaces/ProgressExpose"
+          },
+          {
+            "text": "ProgressProps",
+            "link": "/api/Progress/interfaces/ProgressProps"
+          },
+          {
+            "text": "ProgressSlotScope",
+            "link": "/api/Progress/interfaces/ProgressSlotScope"
+          },
+          {
+            "text": "ProgressSlots",
+            "link": "/api/Progress/interfaces/ProgressSlots"
+          }
+        ]
+      },
+      {
+        "text": "Skeleton 骨架屏",
+        "link": "/api/Skeleton/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "SkeletonExpose",
+            "link": "/api/Skeleton/interfaces/SkeletonExpose"
+          },
+          {
+            "text": "SkeletonItemProps",
+            "link": "/api/Skeleton/interfaces/SkeletonItemProps"
+          },
+          {
+            "text": "SkeletonProps",
+            "link": "/api/Skeleton/interfaces/SkeletonProps"
+          },
+          {
+            "text": "SkeletonSlots",
+            "link": "/api/Skeleton/interfaces/SkeletonSlots"
+          },
+          {
+            "text": "SkeletonTemplateSlotScope",
+            "link": "/api/Skeleton/interfaces/SkeletonTemplateSlotScope"
+          }
+        ]
       }
     ]
   }

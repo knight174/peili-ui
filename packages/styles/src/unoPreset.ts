@@ -26,6 +26,8 @@ import {
   cardConfig,
   avatarConfig,
   emptyConfig,
+  progressConfig,
+  skeletonConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -54,6 +56,8 @@ const configMaps = {
   card: cardConfig,
   avatar: avatarConfig,
   empty: emptyConfig,
+  progress: progressConfig,
+  skeleton: skeletonConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

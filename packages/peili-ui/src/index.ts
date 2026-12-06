@@ -21,6 +21,8 @@ export * from '@peili-ui/separator';
 export * from '@peili-ui/card';
 export * from '@peili-ui/avatar';
 export * from '@peili-ui/empty';
+export * from '@peili-ui/progress';
+export * from '@peili-ui/skeleton';
 export * from '@peili-ui/shared';
 export * from '@peili-ui/styles';
 export * from '@peili-ui/config-provider';

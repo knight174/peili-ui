@@ -22,6 +22,8 @@ import type { SeparatorCssVarsConfig } from './component/separator';
 import type { CardCssVarsConfig } from './component/card';
 import type { AvatarCssVarsConfig } from './component/avatar';
 import type { EmptyCssVarsConfig } from './component/empty';
+import type { ProgressCssVarsConfig } from './component/progress';
+import type { SkeletonCssVarsConfig } from './component/skeleton';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -49,7 +51,9 @@ export interface PeiliuiCssVarsConfig
   SeparatorCssVarsConfig,
   CardCssVarsConfig,
   AvatarCssVarsConfig,
-  EmptyCssVarsConfig {
+  EmptyCssVarsConfig,
+  ProgressCssVarsConfig,
+  SkeletonCssVarsConfig {
   [key: string]: string | undefined;
 }
 
