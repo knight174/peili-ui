@@ -251,12 +251,36 @@
             "link": "/api/Dropdown/interfaces/DropdownEmits"
           },
           {
+            "text": "DropdownExpose",
+            "link": "/api/Dropdown/interfaces/DropdownExpose"
+          },
+          {
+            "text": "DropdownGroupProps",
+            "link": "/api/Dropdown/interfaces/DropdownGroupProps"
+          },
+          {
+            "text": "DropdownGroupSlots",
+            "link": "/api/Dropdown/interfaces/DropdownGroupSlots"
+          },
+          {
+            "text": "DropdownItemSlotScope",
+            "link": "/api/Dropdown/interfaces/DropdownItemSlotScope"
+          },
+          {
             "text": "DropdownOption",
             "link": "/api/Dropdown/interfaces/DropdownOption"
           },
           {
+            "text": "DropdownOptionGroup",
+            "link": "/api/Dropdown/interfaces/DropdownOptionGroup"
+          },
+          {
             "text": "DropdownProps",
             "link": "/api/Dropdown/interfaces/DropdownProps"
+          },
+          {
+            "text": "DropdownSlotScope",
+            "link": "/api/Dropdown/interfaces/DropdownSlotScope"
           },
           {
             "text": "DropdownSlots",

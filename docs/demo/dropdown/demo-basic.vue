@@ -1,14 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { PlButton, PlDropdown, type DropdownOption } from 'peili-ui';
+import { PlButton, PlDropdown, PlIcon, type DropdownOption } from 'peili-ui';
 
 const lastCommand = ref<string | number | null>(null);
 
 const options: DropdownOption[] = [
-  { label: '编辑', value: 'edit' },
-  { label: '复制', value: 'copy' },
-  { label: '归档（禁用）', value: 'archive', disabled: true },
-  { label: '删除', value: 'delete', divided: true },
+  { label: '编辑', value: 'edit', icon: 'edit', shortcut: '⌘E' },
+  { label: '复制副本', value: 'copy', icon: 'copy', shortcut: '⌘D' },
+  { label: '归档（禁用）', value: 'archive', icon: 'lock', disabled: true },
+  {
+    label: '删除',
+    value: 'delete',
+    icon: 'trash',
+    shortcut: '⌫',
+    variant: 'destructive',
+    divided: true,
+  },
 ];
 
 function onCommand(value: string | number) {
@@ -21,6 +28,9 @@ function onCommand(value: string | number) {
     <PlDropdown :options="options" @command="onCommand">
       <PlButton>
         更多操作
+        <template #suffix>
+          <PlIcon name="chevron-down" :size="14" />
+        </template>
       </PlButton>
     </PlDropdown>
     <span class="demo-hint">

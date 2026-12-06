@@ -2,9 +2,9 @@
 import { PlButton, PlDropdown, type DropdownOption } from 'peili-ui';
 
 const options: DropdownOption[] = [
-  { label: '新建文档', value: 'new-doc' },
-  { label: '导入文件', value: 'import' },
-  { label: '导出 PDF', value: 'export' },
+  { label: '新建文档', value: 'new-doc', icon: 'plus' },
+  { label: '导入文件', value: 'import', icon: 'upload' },
+  { label: '导出 PDF', value: 'export', icon: 'download' },
 ];
 </script>
 
@@ -20,9 +20,14 @@ const options: DropdownOption[] = [
         Hover 触发
       </PlButton>
     </PlDropdown>
-    <PlDropdown :options="options" disabled>
-      <PlButton variant="outline" disabled>
-        禁用菜单
+    <PlDropdown :options="options" placement="top-start" show-arrow>
+      <PlButton variant="outline">
+        上方弹出带箭头
+      </PlButton>
+    </PlDropdown>
+    <PlDropdown :options="options" placement="right-start" show-arrow>
+      <PlButton variant="outline">
+        右侧弹出
       </PlButton>
     </PlDropdown>
   </div>
@@ -33,5 +38,6 @@ const options: DropdownOption[] = [
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  align-items: center;
 }
 </style>
