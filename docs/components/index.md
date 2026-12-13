@@ -48,6 +48,7 @@ const groups = [
     title: '导航组件',
     items: [
       { name: 'Tabs 标签页', desc: '同页内容切换面板，支持四方位布局、键盘方向键导航、自动/手动激活、切换守卫与动态增删', link: '/components/tabs' },
+      { name: 'Pagination 分页器', desc: '复用 Button、Select 与 Input 构建的列表与表格分页栏，支持快跳、每页条数切换、快速跳页与简洁模式', link: '/components/pagination' },
     ],
   },
   {

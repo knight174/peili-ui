@@ -553,6 +553,9 @@ importers:
       '@peili-ui/overlay':
         specifier: workspace:^
         version: link:../overlay
+      '@peili-ui/pagination':
+        specifier: workspace:^
+        version: link:../pagination
       '@peili-ui/popover':
         specifier: workspace:^
         version: link:../popover

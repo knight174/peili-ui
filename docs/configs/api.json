@@ -570,6 +570,29 @@
             "link": "/api/Tabs/interfaces/TabsSlots"
           }
         ]
+      },
+      {
+        "text": "Pagination 分页器",
+        "link": "/api/Pagination/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "PaginationEmits",
+            "link": "/api/Pagination/interfaces/PaginationEmits"
+          },
+          {
+            "text": "PaginationExpose",
+            "link": "/api/Pagination/interfaces/PaginationExpose"
+          },
+          {
+            "text": "PaginationProps",
+            "link": "/api/Pagination/interfaces/PaginationProps"
+          },
+          {
+            "text": "PaginationSlots",
+            "link": "/api/Pagination/interfaces/PaginationSlots"
+          }
+        ]
       }
     ]
   },

@@ -26,6 +26,7 @@ import type { ProgressCssVarsConfig } from './component/progress';
 import type { SkeletonCssVarsConfig } from './component/skeleton';
 import type { TabsCssVarsConfig } from './component/tabs';
 import type { CollapseCssVarsConfig } from './component/collapse';
+import type { PaginationCssVarsConfig } from './component/pagination';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -57,7 +58,8 @@ export interface PeiliuiCssVarsConfig
   ProgressCssVarsConfig,
   SkeletonCssVarsConfig,
   TabsCssVarsConfig,
-  CollapseCssVarsConfig {
+  CollapseCssVarsConfig,
+  PaginationCssVarsConfig {
   [key: string]: string | undefined;
 }
 

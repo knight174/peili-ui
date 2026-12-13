@@ -1,0 +1,254 @@
+.pl-pagination {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--pl-pagination-gap);
+  align-items: center;
+  font-size: var(--pl-pagination-font-size);
+  line-height: var(--pl-line-height-normal);
+  color: var(--pl-pagination-color);
+  vertical-align: middle;
+
+  &--block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  &--align-start {
+    justify-content: flex-start;
+  }
+
+  &--align-center {
+    justify-content: center;
+  }
+
+  &--align-end {
+    justify-content: flex-end;
+  }
+
+  &--disabled,
+  &--loading {
+    .pl-pagination__total,
+    .pl-pagination__jumper-text,
+    .pl-pagination__simple-slash,
+    .pl-pagination__simple-total {
+      color: var(--pl-pagination-muted-color);
+      opacity: 0.65;
+    }
+  }
+
+  /* Plain text labels next to Button / Input / Select — flex optical center */
+  &__total,
+  &__jumper-text,
+  &__simple-slash,
+  &__simple-total {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: stretch;
+    line-height: 1;
+  }
+
+  &__loading {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    line-height: 1;
+    color: var(--pl-pagination-muted-color);
+  }
+
+  &__spinner {
+    display: block;
+    inline-size: 1em;
+    block-size: 1em;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pl-pagination-spin 0.8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: pl-pagination-pulse 1.2s ease-in-out infinite;
+    }
+  }
+
+  &__total {
+    color: var(--pl-pagination-muted-color);
+    white-space: nowrap;
+  }
+
+  &__btn {
+    vertical-align: middle;
+
+    svg {
+      display: block;
+      inline-size: 1em;
+      block-size: 1em;
+    }
+  }
+
+  /*
+   * 用 .pl-pagination .pl-pagination__pager 提高特异度，
+   * 压过文档站 prose（如 VitePress .vp-doc ul / li + li）的列表边距，
+   * 避免非首项页码被 margin-top 顶歪。
+   */
+  & &__pager {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--pl-pagination-pager-gap);
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    > .pl-pagination__pager-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  &__page {
+    min-inline-size: var(--pl-pagination-item-min-width);
+    padding-inline: var(--pl-spacing-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__quick-jump {
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+  }
+
+  /*
+   * Outline 激活态：边框 + 文字主色高亮，背景保持透明，
+   * 避免 --pl-accent 半透明覆写在亮/暗色下发脏。
+   */
+  &--outline {
+    .pl-pagination__page--active {
+      --pl-button-color: rgb(var(--pl-primary));
+      --pl-button-bg-color: transparent;
+      --pl-button-border-color: rgb(var(--pl-primary));
+      --pl-button-hover-color: rgb(var(--pl-primary-hover));
+      --pl-button-hover-bg-color: transparent;
+      --pl-button-hover-border-color: rgb(var(--pl-primary-hover));
+      --pl-button-active-color: rgb(var(--pl-primary-active));
+      --pl-button-active-bg-color: transparent;
+      --pl-button-active-border-color: rgb(var(--pl-primary-active));
+      font-weight: var(--pl-font-weight-semibold);
+    }
+  }
+
+  &__sizes {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 提高特异度，压过 PlSelect 默认 min-inline-size: 120px */
+  &__sizes-select.pl-select {
+    inline-size: max-content;
+    min-inline-size: var(--pl-pagination-sizes-min-width);
+    max-inline-size: 100%;
+  }
+
+  &__jumper {
+    display: inline-flex;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  &__jumper-text {
+    color: var(--pl-pagination-muted-color);
+  }
+
+  &__jumper-input {
+    inline-size: var(--pl-pagination-jumper-width);
+    min-inline-size: var(--pl-pagination-jumper-width);
+
+    input {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__simple-pager {
+    display: inline-flex;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__simple-input {
+    inline-size: var(--pl-pagination-jumper-width);
+    min-inline-size: var(--pl-pagination-jumper-width);
+
+    input {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__simple-slash,
+  &__simple-total {
+    color: var(--pl-pagination-muted-color);
+  }
+
+  &__slot {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Sizes — sync item widths and typography with PlButton / PlSelect / PlInput */
+  &--xs {
+    --pl-pagination-item-min-width: var(--pl-spacing-lg);
+    --pl-pagination-font-size: var(--pl-font-size-xs);
+    --pl-pagination-gap: var(--pl-spacing-xxs);
+    --pl-pagination-jumper-width: 4em;
+    --pl-pagination-sizes-min-width: 7em;
+  }
+
+  &--small {
+    --pl-pagination-item-min-width: var(--pl-spacing-xl);
+    --pl-pagination-font-size: var(--pl-font-size-xs);
+    --pl-pagination-gap: var(--pl-spacing-xxs);
+    --pl-pagination-jumper-width: 4.25em;
+    --pl-pagination-sizes-min-width: 7.25em;
+  }
+
+  &--large {
+    --pl-pagination-item-min-width: calc(var(--pl-spacing-xxl) + var(--pl-spacing-xs));
+    --pl-pagination-font-size: var(--pl-font-size-md);
+    --pl-pagination-gap: var(--pl-spacing-sm);
+    --pl-pagination-jumper-width: 5em;
+    --pl-pagination-sizes-min-width: 8em;
+  }
+
+  @media (forced-colors: active) {
+    .pl-pagination__page[aria-current='page'] {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+@keyframes pl-pagination-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pl-pagination-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

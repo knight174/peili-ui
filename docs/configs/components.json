@@ -37,7 +37,10 @@
   },
   {
     "text": "导航组件",
-    "items": [{ "text": "Tabs 标签页", "link": "/components/tabs" }]
+    "items": [
+      { "text": "Tabs 标签页", "link": "/components/tabs" },
+      { "text": "Pagination 分页器", "link": "/components/pagination" }
+    ]
   },
   {
     "text": "反馈组件",
