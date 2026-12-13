@@ -35,6 +35,10 @@
     ]
   },
   {
+    "text": "导航组件",
+    "items": [{ "text": "Tabs 标签页", "link": "/components/tabs" }]
+  },
+  {
     "text": "反馈组件",
     "items": [
       { "text": "Dropdown 下拉菜单", "link": "/components/dropdown" },

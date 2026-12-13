@@ -28,6 +28,7 @@ import {
   emptyConfig,
   progressConfig,
   skeletonConfig,
+  tabsConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -58,6 +59,7 @@ const configMaps = {
   empty: emptyConfig,
   progress: progressConfig,
   skeleton: skeletonConfig,
+  tabs: tabsConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

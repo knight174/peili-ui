@@ -499,6 +499,42 @@
     ]
   },
   {
+    "text": "导航组件",
+    "items": [
+      {
+        "text": "Tabs 标签页",
+        "link": "/api/Tabs/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "TabPaneProps",
+            "link": "/api/Tabs/interfaces/TabPaneProps"
+          },
+          {
+            "text": "TabPaneSlots",
+            "link": "/api/Tabs/interfaces/TabPaneSlots"
+          },
+          {
+            "text": "TabsEmits",
+            "link": "/api/Tabs/interfaces/TabsEmits"
+          },
+          {
+            "text": "TabsExpose",
+            "link": "/api/Tabs/interfaces/TabsExpose"
+          },
+          {
+            "text": "TabsProps",
+            "link": "/api/Tabs/interfaces/TabsProps"
+          },
+          {
+            "text": "TabsSlots",
+            "link": "/api/Tabs/interfaces/TabsSlots"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "text": "反馈组件",
     "items": [
       {

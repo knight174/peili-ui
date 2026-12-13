@@ -1,6 +1,6 @@
 # 组件总览
 
-PeiliUI 提供基于 Vue 3、TypeScript 与三层语义 Design Token 构建的基础、配置、表单、展示与反馈组件。
+PeiliUI 提供基于 Vue 3、TypeScript 与三层语义 Design Token 构建的基础、配置、表单、展示、导航与反馈组件。
 
 <script setup lang="ts">
 import { withBase } from 'vitepress';
@@ -41,6 +41,12 @@ const groups = [
       { name: 'Card 卡片', desc: '语义化内容容器卡片，支持多变体阴影、容器查询自适应布局、延展链接、选中态与卡片组', link: '/components/card' },
       { name: 'Avatar 头像', desc: '用户或实体头像展示，支持图片降级链、中英文首字母提取、在线状态点、多态与堆叠头像组', link: '/components/avatar' },
       { name: 'Empty 空状态', desc: '无数据、搜索无结果与异常占位引导，内置多套预设主题插画、多种容器外观与加载态', link: '/components/empty' },
+    ],
+  },
+  {
+    title: '导航组件',
+    items: [
+      { name: 'Tabs 标签页', desc: '同页内容切换面板，支持四方位布局、键盘方向键导航、自动/手动激活、切换守卫与动态增删', link: '/components/tabs' },
     ],
   },
   {
