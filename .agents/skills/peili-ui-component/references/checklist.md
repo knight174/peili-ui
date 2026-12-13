@@ -11,10 +11,12 @@
 ## 视觉与布局
 
 - [ ] Variants 完全由 token 驱动（组件 SCSS 中无 hex）
-- [ ] 尺寸修饰符（`xs`、`small`、`default`、`large`）通过 CSS 变量设置高度 / 内边距 / 字号 / 间距
-- [ ] `block` 全宽修饰符
+- [ ] 尺寸修饰符（`xs`、`small`、`default`、`large`）通过 CSS 变量设置高度 / 内边距 / 字号 / 间距，且节奏对齐 Button / Input
+- [ ] 复合控件（如带关闭按钮、extra 插槽）的背景/边框/圆角作用于共同容器，无视觉割裂
+- [ ] 容器默认紧凑包裹内容，仅在 `block` / `stretch` 时全宽撑满；分隔线无双线/断线
 - [ ] 纯图标方形模式（适用时）
 - [ ] prefix / suffix 插槽
+- [ ] 已在浏览器中实看亮/暗色及主要 `variant × 状态` 组合效果
 
 ## 状态与交互
 
@@ -46,15 +48,18 @@
 - [ ] 完整 API 表格（Props、Events、Slots、Expose、Group）
 - [ ] 指引说明（如“纯图标按钮请提供 aria-label”）
 
-## 测试
+## 测试与门禁
 
 - [ ] 单元测试覆盖 prop 渲染、状态类、事件阻止
-- [ ] 多态测试（as、href、asChild）
-- [ ] a11y 属性测试
+- [ ] 多实例共存测试（验证 ID / `name` 等无全局冲突）
+- [ ] 受控边界与异步守卫（`before*` reject 不引发未捕获异常）测试
+- [ ] 多态测试（as、href、asChild）与 a11y / 键盘 / 焦点转移测试
 - [ ] Group 继承测试（如有）
+- [ ] `eslint`、`vue-tsc`、`vitest` 全部 0 error 通过
 
 ## 一致性
 
 - [ ] 命名与 token 使用对齐 Button 参考实现
+- [ ] 复用 `@peili-ui/shared` 通用能力（如 `PlAsChild`），未重复造轮子
 - [ ] 亮/暗色 + ConfigProvider 覆盖正常
 - [ ] 未引入新的硬依赖

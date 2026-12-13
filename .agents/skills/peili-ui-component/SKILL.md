@@ -9,6 +9,13 @@ lifecycle: active
 
 每当开发或完善 PeiliUI 组件时使用本 skill。它把成熟 Button 组件的标准固化成可重复的自我迭代流程，让其他组件也能达到同样完整度，无需反复询问。
 
+## 核心规则（必须遵守）
+
+- **单次只做 1 个组件**：每次只开发或精修 1 个组件，必须通过全部验收（含浏览器视觉验收与命令门禁）后才能开始下一个。若一次涉及多个组件，先拆成串行计划逐个交付，禁止批量并发堆料。
+- **宁简勿糙**：完整度清单是目标而非“盲目打勾”。不要为了凑满变体或炫技而硬塞未验证的特性或实验性 CSS（如 `text-box: trim-both`、无收益的 `animation-timeline`）。
+- **设计节奏对齐**：尺寸高度、留白、圆角与动效节奏对齐 `Button` / `Input`（参考高度：`xs` ~24px / `small` ~32px / `default` ~36px / `large` ~40px），禁止随意拉大导致风格割裂。
+- **视觉整体性与衔接**：复合交互件（如带关闭按钮的 Tab、带 extra 的 Collapse 头部）的背景/边框/圆角必须作用于共同容器，禁止子按钮掉在轮廓外；`line`/`card` 类分隔线需精准压线（无双线/断线）；容器默认紧凑包裹内容，仅在 `block` / `stretch` 时撑满。
+
 ## 完整度清单（交互组件目标）
 
 在宣布组件“完成”前，对照此清单检查。并非每一项都适用于所有组件（纯展示类可跳过 loading 等），但默认尽量覆盖。
@@ -58,15 +65,16 @@ lifecycle: active
    - 每个章节需简短说明 + 实际运行该功能的 Playground 示例。
    - 更新 API 表格（Props、Events、Slots、Expose、Group props 等）。
 
-5. **重新评估**
+5. **视觉与重新评估**
 
-   - 重新阅读更新后的源码与文档。
-   - 再次对照清单打分。若仍有差距，返回步骤 3。
-   - 确认亮/暗色及通过 ConfigProvider 的 token 覆盖仍然正常。
+   - **必须真实视觉检查**：启动文档站（`pnpm run docs`）并在浏览器中查看（或截图验收），禁止仅靠静态脑补 CSS。重点检查：亮/暗色对比度与层次、hover/active/focus-visible 反馈，以及**特性组合场景**（如 `variant × closable`、`variant × disabled/loading`、非 `stretch` 默认宽度、长文本截断）。
+   - 重新阅读更新后的源码与文档，再次对照清单打分；若仍有差距，返回步骤 3。
+   - 确认通过 ConfigProvider 的 token 覆盖仍然正常。
 
-6. **一致性检查**
+6. **一致性与复盘沉淀**
    - 命名、token 使用、模式与参考 Button 实现保持一致。
-   - 若出现可复用模式（如更好的 Slot 辅助），提取到 `packages/shared` 或 styles。
+   - 若出现可复用模式（如 `asChild`），直接复用或提取到 `@peili-ui/shared`（如 `PlAsChild`），禁止复制粘贴 `slot.ts`。
+   - 若本次遇到**值得沉淀的高频工程/视觉坑**（满足下方「常见问题准入标准」），主动向用户提议追加到本 skill，经确认后更新。
 
 ## 参考实现
 
@@ -80,14 +88,24 @@ lifecycle: active
 
 详见 `references/checklist.md`（扩展清单）和 `references/button-patterns.md`（从 Button 提取的具体代码模式）。
 
-## 常见问题
+## 常见问题（高频避坑）
 
-| 问题                        | 解决                                                           |
-| --------------------------- | -------------------------------------------------------------- |
-| asChild 破坏 loading/prefix | 确保 Slot 辅助能接收并在克隆子元素内渲染 loading/prefix 内容。 |
-| 主题切换时 token 不更新     | 确认 CSS 变量设置在组件上或从 ConfigProvider / theme 继承。    |
-| Group 继承被忽略            | 检查 provide/inject 上下文，子组件优先使用自身 prop。          |
-| 文档 playground 过期        | 重新构建文档（先 `build:ui` 再 `pnpm run docs`）或清缓存。     |
+| 问题                              | 解决                                                                                                                                            |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<script setup>` 计数器多实例冲突 | `let uid = 0` 写在 `<script setup>` 中会随每个实例重置，导致 ID 或 `<details name>` 冲突；必须放独立 `<script>` 或外部模块（如 `context.ts`）。 |
+| 异步守卫 reject 引发未捕获异常    | `beforeLeave` / `beforeToggle` 等异步钩子必须 `try/catch`，开发态 `console.warn`，禁止出现 unhandled rejection。                                |
+| 动态移除聚焦元素后焦点落到 body   | 展开省略项、关闭标签等移除当前聚焦节点的操作，需在 `nextTick` 确认原节点已卸载后，把焦点移到相邻或首个新露出项。                                |
+| `asChild` 重复造轮子或破坏插槽    | 优先复用 `@peili-ui/shared` 的 `PlAsChild`，并确保能在克隆子元素内正确渲染 loading/prefix/suffix。                                              |
+| 复合控件变体下子按钮掉出轮廓      | 背景/边框/圆角统一写在父容器（如 `.pl-tabs__tab-item`），而非只写在主 trigger 上。                                                              |
+| 主题切换时 token 不更新           | 确认 CSS 变量设置在组件上或从 ConfigProvider / theme 继承。                                                                                     |
+| Group 继承被忽略                  | 检查 provide/inject 上下文，子组件优先使用自身 prop。                                                                                           |
+| 文档 playground 过期              | 重新构建文档（先 `build:ui` 再 `pnpm run docs`）或清缓存。                                                                                      |
+
+### 常见问题的动态维护规则
+
+- **准入标准（满足其一才记录）**：① 跨组件可复用（至少可能影响 2 个以上组件）；② 隐蔽性强，靠肉眼/单测默认路径不易发现（如多实例冲突、SSR/焦点丢失、组合样式错位）；③ 曾导致返工或被用户明确纠正。
+- **不记录**：单组件一次性的业务逻辑 bug、简单拼写/临时 lint 失误、已由 ESLint/TS 自动拦截的问题。
+- **控制体量**：表格保持精炼（建议 ≤ 12 条）；新增前先看能否合并旧条目，过时条目及时删除。
 
 ## 何时停止
 
@@ -95,5 +113,8 @@ lifecycle: active
 
 - 清单已完整（或有意 N/A 的项已说明），
 - 文档为所有主要功能提供可运行 playground，
-- 新路径测试通过，
-- 亮/暗色视觉检查正确。
+- **命令门禁全部 0 error**：
+  - `npx eslint --ext .ts,.vue packages/<component>/src`
+  - `npx vue-tsc -p tsconfig.src.json --noEmit --composite false`
+  - `cd packages/<component> && npx vitest run`（覆盖多实例、受控边界、异步守卫、键盘/焦点管理等关键路径）
+- 浏览器中实际验证过亮/暗色与主要特性组合的视觉效果。
