@@ -495,6 +495,45 @@
             "link": "/api/Empty/interfaces/EmptySlots"
           }
         ]
+      },
+      {
+        "text": "Collapse 折叠面板",
+        "link": "/api/Collapse/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "CollapseEmits",
+            "link": "/api/Collapse/interfaces/CollapseEmits"
+          },
+          {
+            "text": "CollapseExpose",
+            "link": "/api/Collapse/interfaces/CollapseExpose"
+          },
+          {
+            "text": "CollapseItemEmits",
+            "link": "/api/Collapse/interfaces/CollapseItemEmits"
+          },
+          {
+            "text": "CollapseItemExpose",
+            "link": "/api/Collapse/interfaces/CollapseItemExpose"
+          },
+          {
+            "text": "CollapseItemProps",
+            "link": "/api/Collapse/interfaces/CollapseItemProps"
+          },
+          {
+            "text": "CollapseItemSlots",
+            "link": "/api/Collapse/interfaces/CollapseItemSlots"
+          },
+          {
+            "text": "CollapseProps",
+            "link": "/api/Collapse/interfaces/CollapseProps"
+          },
+          {
+            "text": "CollapseSlots",
+            "link": "/api/Collapse/interfaces/CollapseSlots"
+          }
+        ]
       }
     ]
   },

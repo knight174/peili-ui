@@ -54,6 +54,7 @@
     "@peili-ui/button": "workspace:^",
     "@peili-ui/card": "workspace:^",
     "@peili-ui/checkbox": "workspace:^",
+    "@peili-ui/collapse": "workspace:^",
     "@peili-ui/config-provider": "workspace:^",
     "@peili-ui/dialog": "workspace:^",
     "@peili-ui/drawer": "workspace:^",

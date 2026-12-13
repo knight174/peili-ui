@@ -41,6 +41,7 @@ const groups = [
       { name: 'Card 卡片', desc: '语义化内容容器卡片，支持多变体阴影、容器查询自适应布局、延展链接、选中态与卡片组', link: '/components/card' },
       { name: 'Avatar 头像', desc: '用户或实体头像展示，支持图片降级链、中英文首字母提取、在线状态点、多态与堆叠头像组', link: '/components/avatar' },
       { name: 'Empty 空状态', desc: '无数据、搜索无结果与异常占位引导，内置多套预设主题插画、多种容器外观与加载态', link: '/components/empty' },
+      { name: 'Collapse 折叠面板', desc: '基于原生 details/summary 的折叠面板与手风琴，支持互斥展开、标题大纲模式、异步守卫与平滑高度过渡', link: '/components/collapse' },
     ],
   },
   {

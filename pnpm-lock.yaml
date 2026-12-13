@@ -526,6 +526,9 @@ importers:
       '@peili-ui/checkbox':
         specifier: workspace:^
         version: link:../checkbox
+      '@peili-ui/collapse':
+        specifier: workspace:^
+        version: link:../collapse
       '@peili-ui/config-provider':
         specifier: workspace:^
         version: link:../config-provider

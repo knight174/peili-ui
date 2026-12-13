@@ -26,3 +26,4 @@ export * from './empty';
 export * from './progress';
 export * from './skeleton';
 export * from './tabs';
+export * from './collapse';

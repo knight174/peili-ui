@@ -1,0 +1,414 @@
+@keyframes pl-collapse-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pl-collapse-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pl-collapse {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--pl-collapse-color);
+
+  /* Variant: default (shared bordered list) */
+  &--default {
+    background-color: var(--pl-collapse-bg-color);
+    border: 1px solid var(--pl-collapse-border-color);
+    border-radius: var(--pl-collapse-radius);
+    overflow: hidden;
+
+    .pl-collapse-item + .pl-collapse-item {
+      border-block-start: 1px solid var(--pl-collapse-border-color);
+    }
+  }
+
+  /* Variant: card (separated rounded panels) */
+  &--card {
+    gap: var(--pl-collapse-card-gap);
+
+    .pl-collapse-item {
+      background-color: var(--pl-collapse-bg-color);
+      border: 1px solid var(--pl-collapse-border-color);
+      border-radius: var(--pl-collapse-radius);
+      overflow: hidden;
+    }
+  }
+
+  /* Variant: ghost (hairline dividers only) */
+  &--ghost {
+    background-color: transparent;
+
+    .pl-collapse-item {
+      border-block-end: 1px solid var(--pl-collapse-content-border-color);
+
+      &:first-child {
+        border-block-start: 1px solid var(--pl-collapse-content-border-color);
+      }
+    }
+  }
+
+  /* Variant: filled (muted surface; open lifts to card) */
+  &--filled {
+    gap: var(--pl-collapse-card-gap);
+
+    .pl-collapse-item {
+      background-color: var(--pl-collapse-filled-bg-color);
+      border: 1px solid var(--pl-collapse-filled-border-color);
+      border-radius: var(--pl-collapse-radius);
+      overflow: hidden;
+      transition:
+        background-color 150ms ease-out,
+        border-color 150ms ease-out;
+    }
+
+    .pl-collapse-item--open,
+    .pl-collapse-item[open] {
+      background-color: var(--pl-collapse-filled-open-bg-color);
+      border-color: var(--pl-collapse-border-color);
+      --pl-collapse-header-open-bg-color: transparent;
+    }
+  }
+
+  /* Sizes — 对齐 Tabs / Button：28 / 32 / 36 / 40（default 不另加 modifier） */
+  &--xs {
+    --pl-collapse-header-height: 28px;
+    --pl-collapse-padding-x: var(--pl-spacing-sm);
+    --pl-collapse-padding-y: 2px;
+    --pl-collapse-content-padding-y: var(--pl-spacing-xs);
+    --pl-collapse-font-size: var(--pl-font-size-xs);
+    --pl-collapse-gap: var(--pl-spacing-xxs);
+  }
+
+  &--small {
+    --pl-collapse-header-height: 32px;
+    --pl-collapse-padding-x: var(--pl-spacing-sm);
+    --pl-collapse-padding-y: 2px;
+    --pl-collapse-content-padding-y: var(--pl-spacing-xs);
+    --pl-collapse-font-size: var(--pl-font-size-xs);
+    --pl-collapse-gap: var(--pl-spacing-xxs);
+  }
+
+  &--large {
+    --pl-collapse-header-height: 40px;
+    --pl-collapse-padding-x: var(--pl-spacing-md);
+    --pl-collapse-padding-y: var(--pl-spacing-xxs);
+    --pl-collapse-content-padding-y: var(--pl-spacing-base);
+    --pl-collapse-font-size: var(--pl-font-size-md);
+  }
+}
+
+.pl-collapse-item {
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+
+  &__header {
+    display: flex;
+    gap: var(--pl-collapse-gap);
+    align-items: center;
+    min-block-size: var(--pl-collapse-header-height);
+    background-color: var(--pl-collapse-header-bg-color);
+    transition: background-color 150ms ease-out;
+  }
+
+  &__heading {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  &__summary,
+  &__trigger {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--pl-collapse-gap);
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--pl-collapse-header-height);
+    padding-block: var(--pl-collapse-padding-y);
+    padding-inline: var(--pl-collapse-padding-x);
+    font-family: inherit;
+    font-size: var(--pl-collapse-font-size);
+    font-weight: var(--pl-collapse-title-font-weight);
+    line-height: var(--pl-line-height-normal);
+    color: var(--pl-collapse-color);
+    text-align: start;
+    list-style: none;
+    user-select: none;
+    background-color: var(--pl-collapse-header-bg-color);
+    border: 0;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid var(--pl-collapse-focus-ring-color);
+      outline-offset: -2px;
+    }
+  }
+
+  /*
+   * Heading 模式：触发器与 #extra / 尾部图标共用一行。
+   * 尾部图标移出 button，与 details 模式顺序一致：title → extra → icon-end。
+   */
+  &--heading {
+    .pl-collapse-item__trigger {
+      padding-inline-end: 0;
+      background-color: transparent;
+    }
+
+    .pl-collapse-item__header > .pl-collapse-item__heading:last-child .pl-collapse-item__trigger {
+      padding-inline-end: var(--pl-collapse-padding-x);
+    }
+
+    .pl-collapse-item__extra:last-child,
+    .pl-collapse-item__icon--end {
+      flex-shrink: 0;
+      padding-inline-end: var(--pl-collapse-padding-x);
+    }
+
+    .pl-collapse-item__extra:not(:last-child) {
+      padding-inline-end: 0;
+    }
+
+    /* 焦点环包住整行，避免尾部图标落在 ring 外 */
+    .pl-collapse-item__header:has(.pl-collapse-item__trigger:focus-visible) {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid var(--pl-collapse-focus-ring-color);
+      outline-offset: -2px;
+    }
+
+    .pl-collapse-item__trigger:focus-visible {
+      outline: none;
+    }
+  }
+
+  /* open 底色先写且用 :where() 降权，避免盖住后续 hover / active */
+  :where(&--open) > .pl-collapse-item__header,
+  :where(&[open]) > .pl-collapse-item__summary {
+    background-color: var(--pl-collapse-header-open-bg-color);
+  }
+
+  /* Interactive hover / active — :where() 避免抬高优先级 */
+  &__summary:where(:not([aria-disabled='true'])) {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--pl-collapse-header-hover-bg-color);
+    }
+
+    &:active {
+      background-color: var(--pl-collapse-header-active-bg-color);
+    }
+  }
+
+  &--heading:where(:not(.pl-collapse-item--disabled, .pl-collapse-item--locked, .pl-collapse-item--loading)) {
+    .pl-collapse-item__header {
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--pl-collapse-header-hover-bg-color);
+      }
+
+      &:active {
+        background-color: var(--pl-collapse-header-active-bg-color);
+      }
+    }
+
+    .pl-collapse-item__trigger {
+      cursor: pointer;
+      background-color: transparent;
+    }
+  }
+
+  &--disabled {
+    .pl-collapse-item__summary,
+    .pl-collapse-item__trigger,
+    .pl-collapse-item__header {
+      color: var(--pl-collapse-disabled-color);
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+
+  &--loading {
+    .pl-collapse-item__summary,
+    .pl-collapse-item__trigger,
+    .pl-collapse-item__header {
+      cursor: progress;
+    }
+  }
+
+  &--locked {
+    .pl-collapse-item__summary,
+    .pl-collapse-item__trigger,
+    .pl-collapse-item__header {
+      cursor: default;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--pl-collapse-icon-color);
+    transition: color 150ms ease-out;
+
+    &--end {
+      margin-inline-start: 0;
+    }
+  }
+
+  &--open .pl-collapse-item__icon,
+  &[open] > .pl-collapse-item__summary .pl-collapse-item__icon {
+    color: var(--pl-collapse-icon-open-color);
+  }
+
+  &__chevron {
+    inline-size: 1em;
+    block-size: 1em;
+    rotate: -90deg;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 200ms ease-out;
+    }
+  }
+
+  &:dir(rtl) .pl-collapse-item__chevron {
+    rotate: 90deg;
+  }
+
+  &--open .pl-collapse-item__chevron,
+  &[open] > .pl-collapse-item__summary .pl-collapse-item__chevron {
+    rotate: 0deg;
+  }
+
+  /* Heading 模式尾部图标也在 header 下，需单独覆盖 */
+  &--heading.pl-collapse-item--open > .pl-collapse-item__header .pl-collapse-item__chevron {
+    rotate: 0deg;
+  }
+
+  &__spinner-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__spinner {
+    inline-size: 1em;
+    block-size: 1em;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pl-collapse-spin 0.8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: pl-collapse-pulse 1.2s ease-in-out infinite;
+    }
+  }
+
+  &__prefix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  &__extra {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--pl-spacing-xs);
+    align-items: center;
+  }
+
+  /* Native <details>::details-content intrinsic-size slide animation */
+  &::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  &:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 220ms;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* Exclude closed <details> contents from find-in-page when searchable=false */
+  &--unsearchable {
+    &:not([open])::details-content {
+      display: none;
+    }
+
+    &[open]::details-content {
+      @starting-style {
+        block-size: 0;
+      }
+    }
+  }
+
+  /* Custom heading mode panel */
+  &__panel {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  &__content {
+    box-sizing: border-box;
+    padding-block: var(--pl-collapse-content-padding-y);
+    padding-inline: var(--pl-collapse-padding-x);
+    font-size: var(--pl-collapse-font-size);
+    line-height: var(--pl-line-height-relaxed);
+    color: var(--pl-collapse-content-color);
+    background-color: var(--pl-collapse-content-bg-color);
+  }
+
+  /* 展开后标题与内容区间的轻分隔，两种模式共用 */
+  &--open > .pl-collapse-item__panel > .pl-collapse-item__content,
+  &[open] > .pl-collapse-item__content {
+    border-block-start: 1px solid var(--pl-collapse-content-border-color);
+  }
+}

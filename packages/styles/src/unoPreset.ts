@@ -29,6 +29,7 @@ import {
   progressConfig,
   skeletonConfig,
   tabsConfig,
+  collapseConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -60,6 +61,7 @@ const configMaps = {
   progress: progressConfig,
   skeleton: skeletonConfig,
   tabs: tabsConfig,
+  collapse: collapseConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;
