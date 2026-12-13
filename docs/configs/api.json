@@ -572,6 +572,45 @@
         ]
       },
       {
+        "text": "Breadcrumb 面包屑",
+        "link": "/api/Breadcrumb/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "BreadcrumbEmits",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbEmits"
+          },
+          {
+            "text": "BreadcrumbExpose",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbExpose"
+          },
+          {
+            "text": "BreadcrumbItemData",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbItemData"
+          },
+          {
+            "text": "BreadcrumbItemEmits",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbItemEmits"
+          },
+          {
+            "text": "BreadcrumbItemProps",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbItemProps"
+          },
+          {
+            "text": "BreadcrumbItemSlots",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbItemSlots"
+          },
+          {
+            "text": "BreadcrumbProps",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbProps"
+          },
+          {
+            "text": "BreadcrumbSlots",
+            "link": "/api/Breadcrumb/interfaces/BreadcrumbSlots"
+          }
+        ]
+      },
+      {
         "text": "Pagination 分页器",
         "link": "/api/Pagination/README",
         "collapsed": true,

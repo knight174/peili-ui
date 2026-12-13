@@ -517,6 +517,9 @@ importers:
       '@peili-ui/badge':
         specifier: workspace:^
         version: link:../badge
+      '@peili-ui/breadcrumb':
+        specifier: workspace:^
+        version: link:../breadcrumb
       '@peili-ui/button':
         specifier: workspace:^
         version: link:../button

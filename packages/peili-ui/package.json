@@ -51,6 +51,7 @@
     "@peili-ui/alert": "workspace:^",
     "@peili-ui/avatar": "workspace:^",
     "@peili-ui/badge": "workspace:^",
+    "@peili-ui/breadcrumb": "workspace:^",
     "@peili-ui/button": "workspace:^",
     "@peili-ui/card": "workspace:^",
     "@peili-ui/checkbox": "workspace:^",

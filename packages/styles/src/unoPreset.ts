@@ -30,6 +30,7 @@ import {
   skeletonConfig,
   tabsConfig,
   collapseConfig,
+  breadcrumbConfig,
   paginationConfig,
 } from './unocss';
 
@@ -63,6 +64,7 @@ const configMaps = {
   skeleton: skeletonConfig,
   tabs: tabsConfig,
   collapse: collapseConfig,
+  breadcrumb: breadcrumbConfig,
   pagination: paginationConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 

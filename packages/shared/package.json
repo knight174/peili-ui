@@ -40,6 +40,9 @@
   "scripts": {
     "build": "vite build"
   },
+  "peerDependencies": {
+    "vue": ">=3.0.0"
+  },
   "dependencies": {
     "@types/lodash": "^4.17.7",
     "lodash": "^4.17.21"

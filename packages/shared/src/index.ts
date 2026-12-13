@@ -4,3 +4,4 @@ export * from './typeCheck';
 export * from './focusTrap';
 export * from './overlayStack';
 export * from './zIndex';
+export * from './asChild';
