@@ -10,6 +10,7 @@ import {
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
 import { PlPopup } from '@peili-ui/popup';
+import { nextSelectUid } from './constants';
 import {
   defaultSelectProps,
   type SelectEmits,
@@ -39,8 +40,6 @@ interface ResolvedGroupEntry {
 
 type ResolvedDropdownEntry = ResolvedOptionEntry | ResolvedGroupEntry;
 
-let selectUidCounter = 0;
-
 function isOptionGroup(item: SelectOptionItem): item is SelectOptionGroup {
   return 'options' in item && Array.isArray(item.options);
 }
@@ -61,9 +60,8 @@ defineSlots<SelectSlots>();
 
 const attrs = useAttrs();
 
-const uid = ++selectUidCounter;
+const uid = nextSelectUid();
 const listboxId = `pl-select-listbox-${uid}`;
-
 const comboboxRef = ref<HTMLElement>();
 const dropdownRef = ref<HTMLElement>();
 const visible = ref(false);

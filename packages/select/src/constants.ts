@@ -1,5 +1,13 @@
 import type { SelectSize } from './props';
 
+let selectUidCounter = 0;
+
+/** Module-level id generator so multiple Select instances never collide on listbox ids. */
+export function nextSelectUid(): number {
+  selectUidCounter += 1;
+  return selectUidCounter;
+}
+
 /**
  * 各尺寸下拉选项行高（px）。
  * 与 CSS `--pl-select-option-height`（min-block-size）一致；
