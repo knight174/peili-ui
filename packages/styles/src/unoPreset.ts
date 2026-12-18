@@ -32,6 +32,7 @@ import {
   collapseConfig,
   breadcrumbConfig,
   paginationConfig,
+  formConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -66,6 +67,7 @@ const configMaps = {
   collapse: collapseConfig,
   breadcrumb: breadcrumbConfig,
   pagination: paginationConfig,
+  form: formConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

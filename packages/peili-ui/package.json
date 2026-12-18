@@ -61,6 +61,7 @@
     "@peili-ui/drawer": "workspace:^",
     "@peili-ui/dropdown": "workspace:^",
     "@peili-ui/empty": "workspace:^",
+    "@peili-ui/form": "workspace:^",
     "@peili-ui/icon": "workspace:^",
     "@peili-ui/input": "workspace:^",
     "@peili-ui/overlay": "workspace:^",

@@ -11,6 +11,7 @@ import {
   watch,
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
+import { mergeAriaDescribedby, useFormField } from '@peili-ui/shared';
 import {
   defaultRadioProps,
   RadioBeforeChange,
@@ -52,6 +53,11 @@ const descriptionId = `pl-radio-desc-${radioIdSeed}`;
 const rootRef = ref<HTMLElement>();
 const inputRef = ref<HTMLInputElement>();
 
+const formField = useFormField({
+  claimId: radioGroup === null,
+  focus: radioGroup === null ? () => inputRef.value?.focus() : undefined,
+});
+
 const innerChecked = ref<boolean>(props.defaultChecked);
 const innerLoading = ref(false);
 const hasEdited = ref(false);
@@ -81,16 +87,16 @@ const resolvedVariant = computed<RadioVariant>(
   () => props.variant ?? radioGroup?.variant.value ?? 'default',
 );
 const resolvedSize = computed<RadioSize>(
-  () => props.size ?? radioGroup?.size.value ?? 'default',
+  () => props.size ?? radioGroup?.size.value ?? formField.size.value ?? 'default',
 );
 const resolvedStatus = computed<RadioStatus>(
-  () => props.status ?? radioGroup?.status.value ?? 'default',
+  () => props.status ?? radioGroup?.status.value ?? formField.status.value ?? 'default',
 );
 const resolvedDisabled = computed<boolean>(
-  () => props.disabled ?? radioGroup?.disabled.value ?? false,
+  () => props.disabled ?? radioGroup?.disabled.value ?? formField.disabled.value ?? false,
 );
 const resolvedReadonly = computed<boolean>(
-  () => props.readonly ?? radioGroup?.readonly.value ?? false,
+  () => props.readonly ?? radioGroup?.readonly.value ?? formField.readonly.value ?? false,
 );
 const resolvedLabelPlacement = computed<RadioLabelPlacement>(
   () => props.labelPlacement ?? radioGroup?.labelPlacement.value ?? 'end',
@@ -122,6 +128,7 @@ const forwardedInputAttrs = computed(() => {
     if (
       key !== 'class'
       && key !== 'style'
+      && key !== 'id'
       && key !== 'type'
       && key !== 'value'
       && key !== 'name'
@@ -139,11 +146,25 @@ const forwardedInputAttrs = computed(() => {
       && key !== 'ariaLabelledby'
       && key !== 'aria-describedby'
       && key !== 'ariaDescribedby'
+      && key !== 'aria-required'
+      && key !== 'ariaRequired'
     ) {
       rest[key] = attrs[key];
     }
   });
   return rest;
+});
+
+const resolvedId = computed<string | undefined>(
+  () => (attrs.id as string | undefined) ?? formField.inputId.value,
+);
+
+const resolvedAriaRequired = computed(() => {
+  const explicit = attrs['aria-required'] ?? attrs.ariaRequired;
+  if (explicit !== undefined) {
+    return explicit as 'true' | 'false' | boolean;
+  }
+  return radioGroup === null && formField.required.value ? 'true' : undefined;
 });
 
 const explicitAriaInvalid = computed(
@@ -164,6 +185,9 @@ const resolvedAriaInvalid = computed(() => {
   }
   if (hasNativeConstraint.value) {
     return nativeUserInvalid.value ? 'true' : 'false';
+  }
+  if (radioGroup === null && formField.hasValidation.value) {
+    return 'false';
   }
   return undefined;
 });
@@ -200,17 +224,11 @@ const resolvedAriaLabelledby = computed<string | undefined>(() => {
   return undefined;
 });
 
-const resolvedAriaDescribedby = computed<string | undefined>(() => {
-  const explicit = (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined;
-  const ids: string[] = [];
-  if (explicit) {
-    ids.push(explicit);
-  }
-  if (slots.description) {
-    ids.push(descriptionId);
-  }
-  return ids.length > 0 ? ids.join(' ') : undefined;
-});
+const resolvedAriaDescribedby = computed<string | undefined>(() => mergeAriaDescribedby(
+  (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined,
+  slots.description ? descriptionId : undefined,
+  radioGroup === null ? formField.describedbyId.value : undefined,
+));
 
 const effectiveStatus = computed<RadioStatus>(() => {
   if (resolvedStatus.value !== 'default') {
@@ -332,6 +350,9 @@ function commitSelect() {
     if (nativeUserInvalid.value || hasBlurred.value || hasSubmitted.value) {
       syncNativeValidity();
     }
+    if (!isGroupControlled.value) {
+      formField.onFieldChange();
+    }
   });
 }
 
@@ -452,6 +473,9 @@ function onBlur(e: FocusEvent) {
   hasBlurred.value = true;
   emit('blur', e);
   syncNativeValidity();
+  if (!isGroupControlled.value) {
+    formField.onFieldBlur();
+  }
 }
 
 function onInvalid() {
@@ -490,6 +514,7 @@ defineExpose<RadioExpose>({
     @click="onRootClick"
   >
     <input
+      :id="resolvedId"
       ref="inputRef"
       v-bind="forwardedInputAttrs"
       type="radio"
@@ -505,6 +530,7 @@ defineExpose<RadioExpose>({
       :aria-invalid="resolvedAriaInvalid"
       :aria-labelledby="resolvedAriaLabelledby"
       :aria-describedby="resolvedAriaDescribedby"
+      :aria-required="resolvedAriaRequired"
       @click="onNativeClick"
       @keydown="onNativeKeydown"
       @change="onNativeChange"

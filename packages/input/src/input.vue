@@ -2,6 +2,7 @@
 import {
   computed,
   inject,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
@@ -10,6 +11,7 @@ import {
   watch,
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
+import { mergeAriaDescribedby, useFormField } from '@peili-ui/shared';
 import {
   defaultInputProps,
   InputProps,
@@ -38,8 +40,8 @@ const slots = defineSlots<InputSlots>();
 
 const attrs = useAttrs();
 const inputGroup = inject(INPUT_GROUP_CONTEXT_KEY, null);
-
 const inputRef = ref<HTMLInputElement>();
+const formField = useFormField({ focus: () => inputRef.value?.focus() });
 const isComposing = ref(false);
 const passwordVisible = ref(false);
 const hasEdited = ref(false);
@@ -51,16 +53,16 @@ const resolvedVariant = computed<InputVariant>(
   () => props.variant ?? inputGroup?.variant.value ?? 'outline',
 );
 const resolvedSize = computed<InputSize>(
-  () => props.size ?? inputGroup?.size.value ?? 'default',
+  () => props.size ?? inputGroup?.size.value ?? formField.size.value ?? 'default',
 );
 const resolvedStatus = computed<InputStatus>(
-  () => props.status ?? inputGroup?.status.value ?? 'default',
+  () => props.status ?? inputGroup?.status.value ?? formField.status.value ?? 'default',
 );
 const resolvedDisabled = computed<boolean>(
-  () => props.disabled ?? inputGroup?.disabled.value ?? false,
+  () => props.disabled ?? inputGroup?.disabled.value ?? formField.disabled.value ?? false,
 );
 const resolvedReadonly = computed<boolean>(
-  () => props.readonly ?? inputGroup?.readonly.value ?? false,
+  () => props.readonly ?? inputGroup?.readonly.value ?? formField.readonly.value ?? false,
 );
 
 const wrapperClass = computed(() => attrs.class);
@@ -72,15 +74,37 @@ const forwardedInputAttrs = computed(() => {
     if (
       key !== 'class'
       && key !== 'style'
+      && key !== 'id'
       && key !== 'aria-invalid'
       && key !== 'ariaInvalid'
       && key !== 'aria-busy'
       && key !== 'ariaBusy'
+      && key !== 'aria-describedby'
+      && key !== 'ariaDescribedby'
+      && key !== 'aria-required'
+      && key !== 'ariaRequired'
     ) {
       rest[key] = attrs[key];
     }
   });
   return rest;
+});
+
+const resolvedId = computed<string | undefined>(
+  () => (attrs.id as string | undefined) ?? formField.inputId.value,
+);
+
+const resolvedAriaDescribedby = computed<string | undefined>(() => mergeAriaDescribedby(
+  (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined,
+  formField.describedbyId.value,
+));
+
+const resolvedAriaRequired = computed(() => {
+  const explicit = attrs['aria-required'] ?? attrs.ariaRequired;
+  if (explicit !== undefined) {
+    return explicit as 'true' | 'false' | boolean;
+  }
+  return formField.required.value ? 'true' : undefined;
 });
 
 const explicitAriaInvalid = computed(
@@ -116,6 +140,9 @@ const resolvedAriaInvalid = computed(() => {
   }
   if (hasNativeConstraint.value) {
     return nativeUserInvalid.value ? 'true' : 'false';
+  }
+  if (formField.hasValidation.value) {
+    return 'false';
   }
   return undefined;
 });
@@ -292,6 +319,9 @@ function onInput(e: Event) {
   if (nativeUserInvalid.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldInput();
+  });
 }
 
 function onCompositionStart() {
@@ -312,6 +342,9 @@ function onChange(e: Event) {
   if (hasBlurred.value || hasSubmitted.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldInput();
+  });
 }
 
 function onFocus(e: FocusEvent) {
@@ -322,6 +355,7 @@ function onBlur(e: FocusEvent) {
   hasBlurred.value = true;
   emit('blur', e);
   syncNativeValidity();
+  formField.onFieldBlur();
 }
 
 function onInvalid() {
@@ -376,6 +410,9 @@ function clear() {
   if (nativeUserInvalid.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldChange();
+  });
   focus();
 }
 
@@ -398,6 +435,7 @@ defineExpose<InputExpose>({
       <slot name="prefix" />
     </span>
     <input
+      :id="resolvedId"
       ref="inputRef"
       v-bind="forwardedInputAttrs"
       class="pl-input__inner"
@@ -409,6 +447,8 @@ defineExpose<InputExpose>({
       :maxlength="maxlength"
       :aria-invalid="resolvedAriaInvalid"
       :aria-busy="resolvedAriaBusy"
+      :aria-describedby="resolvedAriaDescribedby"
+      :aria-required="resolvedAriaRequired"
       @compositionstart="onCompositionStart"
       @compositionend="onCompositionEnd"
       @input="onInput"

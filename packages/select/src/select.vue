@@ -10,6 +10,7 @@ import {
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
 import { PlPopup } from '@peili-ui/popup';
+import { mergeAriaDescribedby, useFormField } from '@peili-ui/shared';
 import { nextSelectUid } from './constants';
 import {
   defaultSelectProps,
@@ -20,7 +21,9 @@ import {
   type SelectOptionItem,
   type SelectOptionValue,
   type SelectProps,
+  type SelectSize,
   type SelectSlots,
+  type SelectStatus,
   type SelectValue,
 } from './props';
 
@@ -59,10 +62,27 @@ const emit = defineEmits<SelectEmits>();
 defineSlots<SelectSlots>();
 
 const attrs = useAttrs();
+const comboboxRef = ref<HTMLElement>();
+const formField = useFormField({
+  focus: () => {
+    if (!comboboxRef.value?.hasAttribute('disabled')) {
+      comboboxRef.value?.focus();
+    }
+  },
+});
+
+const resolvedSize = computed<SelectSize>(
+  () => props.size ?? formField.size.value ?? 'default',
+);
+const resolvedStatus = computed<SelectStatus>(
+  () => props.status ?? formField.status.value ?? 'default',
+);
+const resolvedDisabled = computed<boolean>(
+  () => props.disabled ?? formField.disabled.value ?? false,
+);
 
 const uid = nextSelectUid();
 const listboxId = `pl-select-listbox-${uid}`;
-const comboboxRef = ref<HTMLElement>();
 const dropdownRef = ref<HTMLElement>();
 const visible = ref(false);
 const isFocused = ref(false);
@@ -82,15 +102,37 @@ const forwardedComboboxAttrs = computed(() => {
     if (
       key !== 'class'
       && key !== 'style'
+      && key !== 'id'
       && key !== 'aria-invalid'
       && key !== 'ariaInvalid'
       && key !== 'aria-busy'
       && key !== 'ariaBusy'
+      && key !== 'aria-describedby'
+      && key !== 'ariaDescribedby'
+      && key !== 'aria-required'
+      && key !== 'ariaRequired'
     ) {
       rest[key] = attrs[key];
     }
   });
   return rest;
+});
+
+const resolvedId = computed<string | undefined>(
+  () => (attrs.id as string | undefined) ?? formField.inputId.value,
+);
+
+const resolvedAriaDescribedby = computed<string | undefined>(() => mergeAriaDescribedby(
+  (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined,
+  formField.describedbyId.value,
+));
+
+const resolvedAriaRequired = computed(() => {
+  const explicit = attrs['aria-required'] ?? attrs.ariaRequired;
+  if (explicit !== undefined) {
+    return explicit as 'true' | 'false' | boolean;
+  }
+  return formField.required.value ? 'true' : undefined;
 });
 
 const explicitAriaInvalid = computed(
@@ -101,8 +143,11 @@ const resolvedAriaInvalid = computed(() => {
   if (explicitAriaInvalid.value !== undefined) {
     return explicitAriaInvalid.value as 'true' | 'false' | 'grammar' | 'spelling' | boolean;
   }
-  if (props.status === 'error') {
+  if (resolvedStatus.value === 'error') {
     return 'true';
+  }
+  if (formField.hasValidation.value) {
+    return 'false';
   }
   return undefined;
 });
@@ -115,11 +160,11 @@ const resolvedAriaBusy = computed(() => (
 
 const classes = computed(() => {
   const result = [`pl-select--${props.variant}`];
-  if (props.size !== 'default') {
-    result.push(`pl-select--${props.size}`);
+  if (resolvedSize.value !== 'default') {
+    result.push(`pl-select--${resolvedSize.value}`);
   }
-  if (props.status !== 'default') {
-    result.push(`pl-select--${props.status}`);
+  if (resolvedStatus.value !== 'default') {
+    result.push(`pl-select--${resolvedStatus.value}`);
   }
   if (props.block) {
     result.push('pl-select--block');
@@ -130,7 +175,7 @@ const classes = computed(() => {
   if (props.filterable) {
     result.push('pl-select--filterable');
   }
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     result.push('pl-select--disabled');
   }
   if (props.loading) {
@@ -147,8 +192,8 @@ const classes = computed(() => {
 
 const dropdownClasses = computed(() => {
   const result: string[] = [];
-  if (props.size !== 'default') {
-    result.push(`pl-select__dropdown--${props.size}`);
+  if (resolvedSize.value !== 'default') {
+    result.push(`pl-select__dropdown--${resolvedSize.value}`);
   }
   return result;
 });
@@ -292,7 +337,7 @@ const showClear = computed(
   () => (
     props.clearable
     && selectedValues.value.length > 0
-    && !props.disabled
+    && !resolvedDisabled.value
     && !props.loading
   ),
 );
@@ -415,7 +460,7 @@ function resetSearchQuery() {
 
 function setVisible(next: boolean) {
   if (next) {
-    if (props.disabled || props.loading || visible.value) {
+    if (resolvedDisabled.value || props.loading || visible.value) {
       return;
     }
     visible.value = true;
@@ -441,10 +486,13 @@ function onVisibleUpdate(next: boolean) {
 function updateValue(value: SelectValue) {
   emit('update:modelValue', value);
   emit('change', value);
+  nextTick(() => {
+    formField.onFieldChange();
+  });
 }
 
 function selectOption(entry: ResolvedOptionEntry) {
-  if (entry.disabled || props.disabled || props.loading) {
+  if (entry.disabled || resolvedDisabled.value || props.loading) {
     return;
   }
   const { value } = entry.option;
@@ -468,7 +516,7 @@ function selectOption(entry: ResolvedOptionEntry) {
 }
 
 function removeTag(val: SelectOptionValue) {
-  if (props.disabled || props.loading || !props.multiple) {
+  if (resolvedDisabled.value || props.loading || !props.multiple) {
     return;
   }
   const next = selectedValues.value.filter(item => item !== val);
@@ -478,7 +526,7 @@ function removeTag(val: SelectOptionValue) {
 }
 
 function clear() {
-  if (props.disabled || props.loading) {
+  if (resolvedDisabled.value || props.loading) {
     return;
   }
   resetSearchQuery();
@@ -496,7 +544,7 @@ function close() {
 }
 
 function focus() {
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     return;
   }
   comboboxRef.value?.focus();
@@ -507,7 +555,7 @@ function blur() {
 }
 
 function onTriggerMouseDown(e: MouseEvent) {
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     return;
   }
   const target = e.target as HTMLElement | null;
@@ -522,7 +570,7 @@ function onTriggerMouseDown(e: MouseEvent) {
 }
 
 function onTriggerClick() {
-  if (props.disabled || (props.loading && !visible.value)) {
+  if (resolvedDisabled.value || (props.loading && !visible.value)) {
     return;
   }
   comboboxRef.value?.focus();
@@ -540,7 +588,7 @@ function onTriggerClick() {
 }
 
 function onArrowClick() {
-  if (props.disabled || (props.loading && !visible.value)) {
+  if (resolvedDisabled.value || (props.loading && !visible.value)) {
     return;
   }
   comboboxRef.value?.focus();
@@ -559,6 +607,7 @@ function onFocus(e: FocusEvent) {
 function onBlur(e: FocusEvent) {
   isFocused.value = false;
   emit('blur', e);
+  formField.onFieldBlur();
 }
 
 function onSearchInput(e: Event) {
@@ -568,7 +617,7 @@ function onSearchInput(e: Event) {
   const nextQuery = (e.target as HTMLInputElement).value;
   searchQuery.value = nextQuery;
   emit('search', nextQuery);
-  if (!visible.value && !props.disabled && !props.loading) {
+  if (!visible.value && !resolvedDisabled.value && !props.loading) {
     open();
   }
 }
@@ -620,7 +669,7 @@ function handleTypeahead(char: string) {
 }
 
 function activateCurrentOrOpen() {
-  if (props.disabled || (props.loading && !visible.value)) {
+  if (resolvedDisabled.value || (props.loading && !visible.value)) {
     return;
   }
   if (!visible.value) {
@@ -634,7 +683,7 @@ function activateCurrentOrOpen() {
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     return;
   }
 
@@ -738,7 +787,7 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 function onKeyup(e: KeyboardEvent) {
-  if (props.disabled || props.filterable) {
+  if (resolvedDisabled.value || props.filterable) {
     return;
   }
   if (e.key === ' ') {
@@ -751,7 +800,7 @@ function onKeyup(e: KeyboardEvent) {
 }
 
 watch(
-  () => props.disabled,
+  resolvedDisabled,
   (disabled) => {
     if (disabled && visible.value) {
       setVisible(false);
@@ -803,7 +852,7 @@ defineExpose<SelectExpose>({
           type="hidden"
           :name="name"
           :value="val"
-          :disabled="disabled"
+          :disabled="resolvedDisabled"
         >
       </template>
       <input
@@ -811,7 +860,7 @@ defineExpose<SelectExpose>({
         type="hidden"
         :name="name"
         :value="selectedValues[0] ?? ''"
-        :disabled="disabled"
+        :disabled="resolvedDisabled"
       >
     </template>
 
@@ -819,7 +868,7 @@ defineExpose<SelectExpose>({
       :visible="visible"
       trigger="click"
       :placement="placement"
-      :disabled="disabled"
+      :disabled="resolvedDisabled"
       :teleported="teleported"
       match-trigger-width
       :offset="4"
@@ -848,7 +897,7 @@ defineExpose<SelectExpose>({
                   </slot>
                 </span>
                 <button
-                  v-if="!disabled && !loading"
+                  v-if="!resolvedDisabled && !loading"
                   type="button"
                   class="pl-select__tag-close"
                   :aria-label="`移除 ${opt.label}`"
@@ -866,6 +915,7 @@ defineExpose<SelectExpose>({
 
             <input
               v-if="filterable"
+              :id="resolvedId"
               ref="comboboxRef"
               v-bind="forwardedComboboxAttrs"
               type="text"
@@ -880,10 +930,12 @@ defineExpose<SelectExpose>({
               :aria-expanded="visible"
               :aria-controls="listboxId"
               :aria-activedescendant="activeOptionId"
-              :aria-disabled="disabled ? 'true' : undefined"
+              :aria-disabled="resolvedDisabled ? 'true' : undefined"
               :aria-invalid="resolvedAriaInvalid"
               :aria-busy="resolvedAriaBusy"
-              :disabled="disabled"
+              :aria-describedby="resolvedAriaDescribedby"
+              :aria-required="resolvedAriaRequired"
+              :disabled="resolvedDisabled"
               :value="filterInputValue"
               :placeholder="filterInputPlaceholder"
               @compositionstart="onCompositionStart"
@@ -896,6 +948,7 @@ defineExpose<SelectExpose>({
 
             <button
               v-else
+              :id="resolvedId"
               ref="comboboxRef"
               v-bind="forwardedComboboxAttrs"
               type="button"
@@ -905,10 +958,12 @@ defineExpose<SelectExpose>({
               :aria-expanded="visible"
               :aria-controls="listboxId"
               :aria-activedescendant="activeOptionId"
-              :aria-disabled="disabled ? 'true' : undefined"
+              :aria-disabled="resolvedDisabled ? 'true' : undefined"
               :aria-invalid="resolvedAriaInvalid"
               :aria-busy="resolvedAriaBusy"
-              :disabled="disabled"
+              :aria-describedby="resolvedAriaDescribedby"
+              :aria-required="resolvedAriaRequired"
+              :disabled="resolvedDisabled"
               @focus="onFocus"
               @blur="onBlur"
               @keydown="onKeydown"

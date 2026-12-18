@@ -3,13 +3,13 @@
   min-inline-size: 120px;
   vertical-align: middle;
 
-  :deep(.pl-popup__reference) {
+  .pl-popup__reference {
     display: block;
     width: 100%;
   }
 
   /* Popup 自带边框时，下拉内容区不再重复描边 */
-  :deep(.pl-popup) {
+  .pl-popup {
     padding: 0;
     overflow: hidden;
   }

@@ -11,6 +11,7 @@ import {
   watch,
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
+import { mergeAriaDescribedby, useFormField } from '@peili-ui/shared';
 import {
   defaultSwitchProps,
   SwitchEmits,
@@ -50,6 +51,11 @@ const labelId = `pl-switch-label-${switchIdSeed}`;
 const rootRef = ref<HTMLElement>();
 const inputRef = ref<HTMLInputElement>();
 
+const formField = useFormField({
+  claimId: switchGroup === null,
+  focus: switchGroup === null ? () => inputRef.value?.focus() : undefined,
+});
+
 const innerValue = ref<SwitchValue>(
   props.defaultChecked ? props.checkedValue : props.uncheckedValue,
 );
@@ -63,16 +69,16 @@ const resolvedVariant = computed<SwitchVariant>(
   () => props.variant ?? switchGroup?.variant.value ?? 'default',
 );
 const resolvedSize = computed<SwitchSize>(
-  () => props.size ?? switchGroup?.size.value ?? 'default',
+  () => props.size ?? switchGroup?.size.value ?? formField.size.value ?? 'default',
 );
 const resolvedStatus = computed<SwitchStatus>(
-  () => props.status ?? switchGroup?.status.value ?? 'default',
+  () => props.status ?? switchGroup?.status.value ?? formField.status.value ?? 'default',
 );
 const resolvedDisabled = computed<boolean>(
-  () => props.disabled ?? switchGroup?.disabled.value ?? false,
+  () => props.disabled ?? switchGroup?.disabled.value ?? formField.disabled.value ?? false,
 );
 const resolvedReadonly = computed<boolean>(
-  () => props.readonly ?? switchGroup?.readonly.value ?? false,
+  () => props.readonly ?? switchGroup?.readonly.value ?? formField.readonly.value ?? false,
 );
 const resolvedLabelPlacement = computed<SwitchLabelPlacement>(
   () => props.labelPlacement ?? switchGroup?.labelPlacement.value ?? 'end',
@@ -127,6 +133,7 @@ const forwardedInputAttrs = computed(() => {
     if (
       key !== 'class'
       && key !== 'style'
+      && key !== 'id'
       && key !== 'type'
       && key !== 'role'
       && key !== 'value'
@@ -142,11 +149,32 @@ const forwardedInputAttrs = computed(() => {
       && key !== 'ariaInvalid'
       && key !== 'aria-labelledby'
       && key !== 'ariaLabelledby'
+      && key !== 'aria-describedby'
+      && key !== 'ariaDescribedby'
+      && key !== 'aria-required'
+      && key !== 'ariaRequired'
     ) {
       rest[key] = attrs[key];
     }
   });
   return rest;
+});
+
+const resolvedId = computed<string | undefined>(
+  () => (attrs.id as string | undefined) ?? formField.inputId.value,
+);
+
+const resolvedAriaDescribedby = computed<string | undefined>(() => mergeAriaDescribedby(
+  (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined,
+  switchGroup === null ? formField.describedbyId.value : undefined,
+));
+
+const resolvedAriaRequired = computed(() => {
+  const explicit = attrs['aria-required'] ?? attrs.ariaRequired;
+  if (explicit !== undefined) {
+    return explicit as 'true' | 'false' | boolean;
+  }
+  return switchGroup === null && formField.required.value ? 'true' : undefined;
 });
 
 const explicitAriaInvalid = computed(
@@ -167,6 +195,9 @@ const resolvedAriaInvalid = computed(() => {
   }
   if (hasNativeConstraint.value) {
     return nativeUserInvalid.value ? 'true' : 'false';
+  }
+  if (switchGroup === null && formField.hasValidation.value) {
+    return 'false';
   }
   return undefined;
 });
@@ -325,6 +356,9 @@ function commitToggle(nextChecked: boolean) {
     if (nativeUserInvalid.value || hasBlurred.value || hasSubmitted.value) {
       syncNativeValidity();
     }
+    if (!isGroupControlled.value) {
+      formField.onFieldChange();
+    }
   });
 }
 
@@ -424,6 +458,9 @@ function onBlur(e: FocusEvent) {
   hasBlurred.value = true;
   emit('blur', e);
   syncNativeValidity();
+  if (!isGroupControlled.value) {
+    formField.onFieldBlur();
+  }
 }
 
 function onInvalid() {
@@ -462,6 +499,7 @@ defineExpose<SwitchExpose>({
     @click="onRootClick"
   >
     <input
+      :id="resolvedId"
       ref="inputRef"
       v-bind="forwardedInputAttrs"
       type="checkbox"
@@ -476,6 +514,8 @@ defineExpose<SwitchExpose>({
       :aria-readonly="resolvedAriaReadonly"
       :aria-invalid="resolvedAriaInvalid"
       :aria-labelledby="resolvedAriaLabelledby"
+      :aria-describedby="resolvedAriaDescribedby"
+      :aria-required="resolvedAriaRequired"
       @click="onNativeClick"
       @change="onNativeChange"
       @focus="onFocus"

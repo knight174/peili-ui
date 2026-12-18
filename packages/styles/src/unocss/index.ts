@@ -29,3 +29,4 @@ export * from './tabs';
 export * from './collapse';
 export * from './breadcrumb';
 export * from './pagination';
+export * from './form';

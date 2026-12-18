@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue';
+import { useFormField } from '@peili-ui/shared';
 import {
   defaultInputGroupProps,
   InputGroupProps,
@@ -18,12 +19,14 @@ const props = withDefaults(
 
 defineSlots<InputGroupSlots>();
 
+const formField = useFormField({ claimId: false });
+
 provide(INPUT_GROUP_CONTEXT_KEY, {
   variant: computed(() => props.variant),
-  size: computed(() => props.size),
-  status: computed(() => props.status),
-  disabled: computed(() => props.disabled),
-  readonly: computed(() => props.readonly),
+  size: computed(() => props.size ?? formField.size.value),
+  status: computed(() => props.status ?? formField.status.value),
+  disabled: computed(() => props.disabled ?? formField.disabled.value),
+  readonly: computed(() => props.readonly ?? formField.readonly.value),
 });
 
 const classes = computed(() => {

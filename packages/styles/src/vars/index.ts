@@ -28,6 +28,7 @@ import type { TabsCssVarsConfig } from './component/tabs';
 import type { CollapseCssVarsConfig } from './component/collapse';
 import type { BreadcrumbCssVarsConfig } from './component/breadcrumb';
 import type { PaginationCssVarsConfig } from './component/pagination';
+import type { FormCssVarsConfig } from './component/form';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -61,7 +62,8 @@ export interface PeiliuiCssVarsConfig
   TabsCssVarsConfig,
   CollapseCssVarsConfig,
   BreadcrumbCssVarsConfig,
-  PaginationCssVarsConfig {
+  PaginationCssVarsConfig,
+  FormCssVarsConfig {
   [key: string]: string | undefined;
 }
 

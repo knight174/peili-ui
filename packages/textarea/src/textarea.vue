@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   computed,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
@@ -8,12 +9,14 @@ import {
   useAttrs,
 } from 'vue';
 import { PlIcon } from '@peili-ui/icon';
+import { mergeAriaDescribedby, useFormField } from '@peili-ui/shared';
 import {
   defaultTextareaProps,
   TextareaEmits,
   TextareaExpose,
   TextareaProps,
   TextareaResize,
+  TextareaSize,
   TextareaSlots,
   TextareaStatus,
 } from './props';
@@ -33,14 +36,27 @@ const emit = defineEmits<TextareaEmits>();
 const slots = defineSlots<TextareaSlots>();
 
 const attrs = useAttrs();
-
 const textareaRef = ref<HTMLTextAreaElement>();
+const formField = useFormField({ focus: () => textareaRef.value?.focus() });
 const isComposing = ref(false);
 const lastCompositionEndAt = ref<number | null>(null);
 const hasEdited = ref(false);
 const hasBlurred = ref(false);
 const hasSubmitted = ref(false);
 const nativeUserInvalid = ref(false);
+
+const resolvedSize = computed<TextareaSize>(
+  () => props.size ?? formField.size.value ?? 'default',
+);
+const resolvedStatus = computed<TextareaStatus>(
+  () => props.status ?? formField.status.value ?? 'default',
+);
+const resolvedDisabled = computed<boolean>(
+  () => props.disabled ?? formField.disabled.value ?? false,
+);
+const resolvedReadonly = computed<boolean>(
+  () => props.readonly ?? formField.readonly.value ?? false,
+);
 
 const wrapperClass = computed(() => attrs.class);
 const wrapperStyle = computed(() => attrs.style as StyleValue);
@@ -51,15 +67,37 @@ const forwardedTextareaAttrs = computed(() => {
     if (
       key !== 'class'
       && key !== 'style'
+      && key !== 'id'
       && key !== 'aria-invalid'
       && key !== 'ariaInvalid'
       && key !== 'aria-busy'
       && key !== 'ariaBusy'
+      && key !== 'aria-describedby'
+      && key !== 'ariaDescribedby'
+      && key !== 'aria-required'
+      && key !== 'ariaRequired'
     ) {
       rest[key] = attrs[key];
     }
   });
   return rest;
+});
+
+const resolvedId = computed<string | undefined>(
+  () => (attrs.id as string | undefined) ?? formField.inputId.value,
+);
+
+const resolvedAriaDescribedby = computed<string | undefined>(() => mergeAriaDescribedby(
+  (attrs['aria-describedby'] ?? attrs.ariaDescribedby) as string | undefined,
+  formField.describedbyId.value,
+));
+
+const resolvedAriaRequired = computed(() => {
+  const explicit = attrs['aria-required'] ?? attrs.ariaRequired;
+  if (explicit !== undefined) {
+    return explicit as 'true' | 'false' | boolean;
+  }
+  return formField.required.value ? 'true' : undefined;
 });
 
 const explicitAriaInvalid = computed(
@@ -79,11 +117,14 @@ const resolvedAriaInvalid = computed(() => {
   if (explicitAriaInvalid.value !== undefined) {
     return explicitAriaInvalid.value as 'true' | 'false' | 'grammar' | 'spelling' | boolean;
   }
-  if (props.status === 'error') {
+  if (resolvedStatus.value === 'error') {
     return 'true';
   }
   if (hasNativeConstraint.value) {
     return nativeUserInvalid.value ? 'true' : 'false';
+  }
+  if (formField.hasValidation.value) {
+    return 'false';
   }
   return undefined;
 });
@@ -95,8 +136,8 @@ const resolvedAriaBusy = computed(() => (
 ));
 
 const effectiveStatus = computed<TextareaStatus>(() => {
-  if (props.status !== 'default') {
-    return props.status;
+  if (resolvedStatus.value !== 'default') {
+    return resolvedStatus.value;
   }
   if (nativeUserInvalid.value) {
     return 'error';
@@ -151,8 +192,8 @@ const showClear = computed(
   () => (
     props.clearable
     && Boolean(props.modelValue)
-    && !props.disabled
-    && !props.readonly
+    && !resolvedDisabled.value
+    && !resolvedReadonly.value
     && !props.loading
   ),
 );
@@ -175,8 +216,8 @@ const hasFooterArea = computed(
 
 const classes = computed(() => {
   const result = [`pl-textarea--${props.variant}`];
-  if (props.size !== 'default') {
-    result.push(`pl-textarea--${props.size}`);
+  if (resolvedSize.value !== 'default') {
+    result.push(`pl-textarea--${resolvedSize.value}`);
   }
   if (effectiveStatus.value !== 'default') {
     result.push(`pl-textarea--${effectiveStatus.value}`);
@@ -184,10 +225,10 @@ const classes = computed(() => {
   if (props.block) {
     result.push('pl-textarea--block');
   }
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     result.push('pl-textarea--disabled');
   }
-  if (props.readonly) {
+  if (resolvedReadonly.value) {
     result.push('pl-textarea--readonly');
   }
   if (props.loading) {
@@ -274,6 +315,9 @@ function onInput(e: Event) {
   if (nativeUserInvalid.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldInput();
+  });
 }
 
 function onCompositionStart() {
@@ -295,6 +339,9 @@ function onChange(e: Event) {
   if (hasBlurred.value || hasSubmitted.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldInput();
+  });
 }
 
 function onFocus(e: FocusEvent) {
@@ -305,6 +352,7 @@ function onBlur(e: FocusEvent) {
   hasBlurred.value = true;
   emit('blur', e);
   syncNativeValidity();
+  formField.onFieldBlur();
 }
 
 function onInvalid() {
@@ -335,7 +383,7 @@ function onKeydown(e: KeyboardEvent) {
     && !e.metaKey
     && !e.altKey;
 
-  if (props.disabled || props.loading) {
+  if (resolvedDisabled.value || props.loading) {
     if (isEnterSubmit) {
       e.preventDefault();
     }
@@ -360,7 +408,7 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 function onWrapperMouseDown(e: MouseEvent) {
-  if (props.disabled) {
+  if (resolvedDisabled.value) {
     return;
   }
   const target = e.target as HTMLElement | null;
@@ -375,7 +423,7 @@ function onWrapperMouseDown(e: MouseEvent) {
 }
 
 function clear() {
-  if (props.disabled || props.readonly || props.loading) {
+  if (resolvedDisabled.value || resolvedReadonly.value || props.loading) {
     return;
   }
   hasEdited.value = true;
@@ -384,6 +432,9 @@ function clear() {
   if (nativeUserInvalid.value) {
     syncNativeValidity();
   }
+  nextTick(() => {
+    formField.onFieldChange();
+  });
   focus();
 }
 
@@ -412,17 +463,20 @@ defineExpose<TextareaExpose>({
       :data-replicated-value="replicatedValue"
     >
       <textarea
+        :id="resolvedId"
         ref="textareaRef"
         v-bind="forwardedTextareaAttrs"
         class="pl-textarea__inner"
         :value="modelValue"
         :rows="rows"
         :placeholder="placeholder"
-        :disabled="disabled"
-        :readonly="readonly"
+        :disabled="resolvedDisabled"
+        :readonly="resolvedReadonly"
         :maxlength="maxlength"
         :aria-invalid="resolvedAriaInvalid"
         :aria-busy="resolvedAriaBusy"
+        :aria-describedby="resolvedAriaDescribedby"
+        :aria-required="resolvedAriaRequired"
         @compositionstart="onCompositionStart"
         @compositionend="onCompositionEnd"
         @input="onInput"
