@@ -3,6 +3,7 @@ export * from './theme';
 export * from './button';
 export * from './icon';
 export * from './input';
+export * from './input-number';
 export * from './select';
 export * from './dropdown';
 export * from './popup';

@@ -2,6 +2,7 @@ import type { ThemeCssVarsConfig } from './theme';
 import type { ButtonCssVarsConfig } from './component/button';
 import type { IconCssVarsConfig } from './component/icon';
 import type { InputCssVarsConfig } from './component/input';
+import type { InputNumberCssVarsConfig } from './component/input-number';
 import type { SelectCssVarsConfig } from './component/select';
 import type { DropdownCssVarsConfig } from './component/dropdown';
 import type { PopupCssVarsConfig } from './component/popup';
@@ -38,6 +39,7 @@ export interface PeiliuiCssVarsConfig
   ButtonCssVarsConfig,
   IconCssVarsConfig,
   InputCssVarsConfig,
+  InputNumberCssVarsConfig,
   SelectCssVarsConfig,
   DropdownCssVarsConfig,
   PopupCssVarsConfig,

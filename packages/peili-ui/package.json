@@ -64,6 +64,7 @@
     "@peili-ui/form": "workspace:^",
     "@peili-ui/icon": "workspace:^",
     "@peili-ui/input": "workspace:^",
+    "@peili-ui/input-number": "workspace:^",
     "@peili-ui/overlay": "workspace:^",
     "@peili-ui/pagination": "workspace:^",
     "@peili-ui/popover": "workspace:^",

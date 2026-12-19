@@ -1,6 +1,7 @@
 export * from '@peili-ui/button';
 export * from '@peili-ui/icon';
 export * from '@peili-ui/input';
+export * from '@peili-ui/input-number';
 export * from '@peili-ui/textarea';
 export * from '@peili-ui/select';
 export * from '@peili-ui/switch';

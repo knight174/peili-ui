@@ -1,0 +1,402 @@
+.pl-input-number {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--pl-input-number-gap);
+  align-items: stretch;
+  block-size: var(--pl-input-number-height);
+  min-block-size: var(--pl-input-number-height);
+  padding-block: var(--pl-input-number-padding-y);
+  padding-inline: var(--pl-input-number-padding-x);
+  font-family: inherit;
+  font-size: var(--pl-input-number-font-size);
+  line-height: var(--pl-line-height-normal);
+  color: var(--pl-input-number-color);
+  vertical-align: middle;
+  cursor: text;
+  background-color: var(--pl-input-number-bg-color);
+  border-color: var(--pl-input-number-border-color);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: var(--pl-input-number-radius);
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+
+  &:hover:not(.pl-input-number--disabled) {
+    border-color: var(--pl-input-number-hover-border-color);
+  }
+
+  &:focus-within:not(.pl-input-number--disabled) {
+    border-color: var(--pl-input-number-focus-border-color);
+    box-shadow: 0 0 0 2px var(--pl-input-number-focus-shadow-color);
+  }
+
+  @media (forced-colors: active) {
+    &:focus-within:not(.pl-input-number--disabled) {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+
+  /* Layout */
+  &.pl-input-number--block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Sizes — aligned with PlInput / PlButton heights (24 / 28 / 32 / 40px) */
+  &.pl-input-number--xs {
+    --pl-input-number-height: var(--pl-spacing-lg);
+    --pl-input-number-padding-x: var(--pl-spacing-xs);
+    --pl-input-number-padding-y: 2px;
+    --pl-input-number-gap: var(--pl-spacing-xxs);
+    --pl-input-number-font-size: var(--pl-font-size-xs);
+    --pl-input-number-control-width: 22px;
+
+    .pl-input-number__action {
+      min-inline-size: 20px;
+      min-block-size: 20px;
+    }
+  }
+
+  &.pl-input-number--small {
+    --pl-input-number-height: var(--pl-spacing-xl);
+    --pl-input-number-padding-x: var(--pl-spacing-xs);
+    --pl-input-number-padding-y: 2px;
+    --pl-input-number-gap: var(--pl-spacing-xxs);
+    --pl-input-number-font-size: var(--pl-font-size-xs);
+    --pl-input-number-control-width: 24px;
+  }
+
+  &.pl-input-number--large {
+    --pl-input-number-height: 40px;
+    --pl-input-number-padding-x: var(--pl-spacing-base);
+    --pl-input-number-padding-y: var(--pl-spacing-xxs);
+    --pl-input-number-gap: var(--pl-spacing-xs);
+    --pl-input-number-font-size: var(--pl-font-size-md);
+    --pl-input-number-control-width: 32px;
+  }
+
+  /* Variants */
+  &.pl-input-number--filled {
+    --pl-input-number-bg-color: rgb(var(--pl-muted));
+    --pl-input-number-border-color: transparent;
+    --pl-input-number-control-divider-color: rgba(var(--pl-border), 0.55);
+
+    &:hover:not(.pl-input-number--disabled, :focus-within) {
+      background-color: color-mix(in srgb, rgb(var(--pl-muted)) 88%, rgb(var(--pl-foreground)));
+      border-color: transparent;
+    }
+
+    &:focus-within:not(.pl-input-number--disabled) {
+      background-color: rgb(var(--pl-background));
+      border-color: var(--pl-input-number-focus-border-color);
+    }
+  }
+
+  &.pl-input-number--ghost {
+    --pl-input-number-bg-color: transparent;
+    --pl-input-number-border-color: transparent;
+    --pl-input-number-control-divider-color: rgba(var(--pl-border), 0.45);
+    --pl-input-number-control-bg-color: transparent;
+
+    &:hover:not(.pl-input-number--disabled, :focus-within) {
+      background-color: color-mix(in srgb, rgb(var(--pl-muted)) 55%, transparent);
+      border-color: transparent;
+    }
+
+    &:focus-within:not(.pl-input-number--disabled) {
+      background-color: rgb(var(--pl-background));
+      border-color: var(--pl-input-number-focus-border-color);
+    }
+
+    .pl-input-number__control {
+      background-color: transparent;
+
+      &:hover:not(:disabled) {
+        background-color: var(--pl-input-number-control-hover-bg-color);
+      }
+    }
+  }
+
+  /* Validation statuses */
+  &.pl-input-number--error,
+  &:has(.pl-input-number__inner:user-invalid):not(.pl-input-number--disabled) {
+    --pl-input-number-border-color: rgb(var(--pl-destructive));
+    --pl-input-number-hover-border-color: rgb(var(--pl-destructive));
+    --pl-input-number-focus-border-color: rgb(var(--pl-destructive));
+    --pl-input-number-focus-ring-color: rgb(var(--pl-destructive));
+    --pl-input-number-focus-shadow-color: rgba(var(--pl-destructive), 0.18);
+  }
+
+  &.pl-input-number--warning {
+    --pl-input-number-border-color: rgb(var(--pl-warning));
+    --pl-input-number-hover-border-color: rgb(var(--pl-warning));
+    --pl-input-number-focus-border-color: rgb(var(--pl-warning));
+    --pl-input-number-focus-ring-color: rgb(var(--pl-warning));
+    --pl-input-number-focus-shadow-color: rgba(var(--pl-warning), 0.18);
+  }
+
+  &.pl-input-number--success {
+    --pl-input-number-border-color: rgb(var(--pl-success));
+    --pl-input-number-hover-border-color: rgb(var(--pl-success));
+    --pl-input-number-focus-border-color: rgb(var(--pl-success));
+    --pl-input-number-focus-ring-color: rgb(var(--pl-success));
+    --pl-input-number-focus-shadow-color: rgba(var(--pl-success), 0.18);
+  }
+
+  /* States */
+  &.pl-input-number--readonly:not(.pl-input-number--disabled) {
+    background-color: color-mix(
+      in srgb,
+      var(--pl-input-number-readonly-bg-color) 60%,
+      rgb(var(--pl-background))
+    );
+    cursor: default;
+  }
+
+  &.pl-input-number--disabled {
+    color: var(--pl-input-number-disabled-color);
+    cursor: not-allowed;
+    background-color: var(--pl-input-number-disabled-bg-color);
+    border-color: var(--pl-input-number-disabled-border-color);
+
+    .pl-input-number__inner {
+      cursor: not-allowed;
+    }
+  }
+
+  /* Right controls sit flush against the trailing edge */
+  &.pl-input-number--with-controls.pl-input-number--controls-right {
+    padding-inline-end: 0;
+  }
+
+  /* Side controls sit flush against both edges */
+  &.pl-input-number--with-controls.pl-input-number--controls-both {
+    padding-block: 0;
+    padding-inline: 0;
+    gap: 0;
+
+    > .pl-input-number__prefix {
+      padding-inline-start: var(--pl-input-number-padding-x);
+    }
+
+    > .pl-input-number__inner {
+      padding-inline: var(--pl-input-number-padding-x);
+    }
+
+    > .pl-input-number__suffix {
+      padding-inline-end: var(--pl-input-number-padding-x);
+    }
+
+    > .pl-input-number__control {
+      align-self: stretch;
+      min-inline-size: var(--pl-input-number-control-width);
+      border-radius: 0;
+
+      &--decrease {
+        border-inline-end: 1px solid var(--pl-input-number-control-divider-color, var(--pl-input-number-border-color));
+        border-start-start-radius: calc(var(--pl-input-number-radius) - 1px);
+        border-end-start-radius: calc(var(--pl-input-number-radius) - 1px);
+      }
+
+      &--increase {
+        border-inline-start: 1px solid var(--pl-input-number-control-divider-color, var(--pl-input-number-border-color));
+        border-start-end-radius: calc(var(--pl-input-number-radius) - 1px);
+        border-end-end-radius: calc(var(--pl-input-number-radius) - 1px);
+      }
+    }
+  }
+
+  &.pl-input-number--align-left .pl-input-number__inner {
+    text-align: start;
+  }
+
+  &.pl-input-number--align-center .pl-input-number__inner {
+    text-align: center;
+  }
+
+  &.pl-input-number--align-right .pl-input-number__inner {
+    text-align: end;
+  }
+
+  &__inner {
+    flex: 1 1 0%;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    text-align: start;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: var(--pl-input-number-placeholder-color);
+    }
+
+    &:read-only {
+      cursor: default;
+    }
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    color: var(--pl-input-number-placeholder-color);
+
+    :where(svg) {
+      flex-shrink: 0;
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  &__suffix {
+    align-self: stretch;
+    min-block-size: 0;
+  }
+
+  &__loading {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--pl-input-number-placeholder-color);
+  }
+
+  &__spinner {
+    width: 1em;
+    height: 1em;
+  }
+
+  &__action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--pl-input-number-placeholder-color);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: var(--pl-radius-full);
+    outline: none;
+    transition: color 150ms ease-out, background-color 150ms ease-out;
+
+    svg {
+      width: 1em;
+      height: 1em;
+      pointer-events: none;
+    }
+
+    &:hover {
+      color: var(--pl-input-number-color);
+      background-color: color-mix(in srgb, rgb(var(--pl-muted)) 80%, transparent);
+    }
+
+    &:focus-visible {
+      color: var(--pl-input-number-color);
+      outline: 2px solid var(--pl-input-number-focus-ring-color);
+      outline-offset: 1px;
+    }
+  }
+
+  &__controls {
+    display: inline-flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-self: stretch;
+    block-size: calc(100% + 2 * var(--pl-input-number-padding-y));
+    margin-block: calc(-1 * var(--pl-input-number-padding-y));
+    inline-size: var(--pl-input-number-control-width);
+    margin-inline-start: var(--pl-spacing-xxs);
+    overflow: hidden;
+    border-inline-start: 1px solid var(
+      --pl-input-number-control-divider-color,
+      var(--pl-input-number-border-color)
+    );
+    border-start-end-radius: calc(var(--pl-input-number-radius) - 1px);
+    border-end-end-radius: calc(var(--pl-input-number-radius) - 1px);
+
+    .pl-input-number__control {
+      flex: 1 1 0%;
+      min-block-size: 0;
+      border-radius: 0;
+
+      &--increase {
+        border-block-end: 1px solid var(
+          --pl-input-number-control-divider-color,
+          var(--pl-input-number-border-color)
+        );
+      }
+    }
+  }
+
+  &__control {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--pl-input-number-placeholder-color);
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--pl-input-number-control-bg-color) 55%, transparent);
+    border: none;
+    outline: none;
+    transition: color 150ms ease-out, background-color 150ms ease-out;
+
+    svg {
+      width: 0.85em;
+      height: 0.85em;
+      pointer-events: none;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--pl-input-number-color);
+      background-color: var(--pl-input-number-control-hover-bg-color);
+    }
+
+    &:active:not(:disabled) {
+      color: var(--pl-input-number-color);
+      background-color: color-mix(
+        in srgb,
+        var(--pl-input-number-control-hover-bg-color) 78%,
+        rgb(var(--pl-foreground))
+      );
+    }
+
+    &:focus-visible {
+      color: var(--pl-input-number-color);
+      outline: 2px solid var(--pl-input-number-focus-ring-color);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    .pl-input-number__action,
+    .pl-input-number__control {
+      transition: none;
+    }
+  }
+}

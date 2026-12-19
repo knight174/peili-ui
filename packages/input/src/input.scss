@@ -319,6 +319,7 @@
   vertical-align: middle;
 
   > .pl-input,
+  > .pl-input-number,
   > .pl-input-addon,
   > .pl-button {
     position: relative;
@@ -328,18 +329,23 @@
   > .pl-input--error,
   > .pl-input--warning,
   > .pl-input--success,
+  > .pl-input-number--error,
+  > .pl-input-number--warning,
+  > .pl-input-number--success,
   > .pl-button--default:not(:disabled, .pl-button--disabled),
   > .pl-button--destructive:not(:disabled, .pl-button--disabled) {
     z-index: 1;
   }
 
   > .pl-input:hover,
+  > .pl-input-number:hover,
   > .pl-button:hover,
   > .pl-button:active {
     z-index: 2;
   }
 
   > .pl-input:focus-within,
+  > .pl-input-number:focus-within,
   > .pl-button:focus-visible {
     z-index: 3;
   }
@@ -351,7 +357,8 @@
   &--horizontal {
     flex-direction: row;
 
-    > .pl-input {
+    > .pl-input,
+    > .pl-input-number {
       flex: 1 1 auto;
       min-width: 0;
     }
@@ -369,7 +376,10 @@
 
     > .pl-input-addon--filled + .pl-input--filled:not(:focus-within),
     > .pl-input--filled + .pl-input-addon--filled,
-    > .pl-input--filled + .pl-input--filled:not(:focus-within) {
+    > .pl-input--filled + .pl-input--filled:not(:focus-within),
+    > .pl-input-addon--filled + .pl-input-number--filled:not(:focus-within),
+    > .pl-input-number--filled + .pl-input-addon--filled,
+    > .pl-input-number--filled + .pl-input-number--filled:not(:focus-within) {
       box-shadow: inset 1px 0 0 rgb(var(--pl-border) / 0.35);
     }
 
@@ -388,6 +398,7 @@
     flex-direction: column;
 
     > .pl-input,
+    > .pl-input-number,
     > .pl-input-addon,
     > .pl-button {
       width: 100%;
@@ -406,7 +417,10 @@
 
     > .pl-input-addon--filled + .pl-input--filled:not(:focus-within),
     > .pl-input--filled + .pl-input-addon--filled,
-    > .pl-input--filled + .pl-input--filled:not(:focus-within) {
+    > .pl-input--filled + .pl-input--filled:not(:focus-within),
+    > .pl-input-addon--filled + .pl-input-number--filled:not(:focus-within),
+    > .pl-input-number--filled + .pl-input-addon--filled,
+    > .pl-input-number--filled + .pl-input-number--filled:not(:focus-within) {
       box-shadow: inset 0 1px 0 rgb(var(--pl-border) / 0.35);
     }
 

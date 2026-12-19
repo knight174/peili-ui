@@ -26,6 +26,7 @@ const groups = [
     items: [
       { name: 'Form 表单', desc: '表单数据收集、同步与异步校验、状态联动与布局容器，自动串联全部表单原子', link: '/components/form' },
       { name: 'Input 输入框', desc: '文本输入，支持清空、尺寸、只读与前后缀插槽', link: '/components/input' },
+      { name: 'InputNumber 数字输入', desc: '数值输入，支持增减按钮、步长精度、边界钳制、四档尺寸与校验状态', link: '/components/input-number' },
       { name: 'Textarea 文本域', desc: '多行文本输入，支持自适应高度、字数统计、可清空、校验状态与输入法安全回车提交', link: '/components/textarea' },
       { name: 'Checkbox 复选框', desc: '多选与二元勾选控件，支持半选联动、多语义变体、四档尺寸、异步拦截与数量受限复选框组', link: '/components/checkbox' },
       { name: 'Radio 单选框', desc: '互斥单选控件，自动同步组级字段名以支持原生方向键导航，支持多语义变体、异步拦截与单选框组', link: '/components/radio' },

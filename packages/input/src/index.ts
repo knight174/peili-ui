@@ -10,4 +10,6 @@ export { PlInput as Input };
 export type InputInstance = InstanceType<typeof PlInput>;
 export type InputGroupInstance = InstanceType<typeof PlInputGroup>;
 export type InputAddonInstance = InstanceType<typeof PlInputAddon>;
+export { INPUT_GROUP_CONTEXT_KEY } from './context';
+export type { InputGroupContext } from './context';
 export * from './props';

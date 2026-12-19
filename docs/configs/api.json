@@ -222,6 +222,29 @@
         ]
       },
       {
+        "text": "InputNumber 数字输入",
+        "link": "/api/InputNumber/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "InputNumberEmits",
+            "link": "/api/InputNumber/interfaces/InputNumberEmits"
+          },
+          {
+            "text": "InputNumberExpose",
+            "link": "/api/InputNumber/interfaces/InputNumberExpose"
+          },
+          {
+            "text": "InputNumberProps",
+            "link": "/api/InputNumber/interfaces/InputNumberProps"
+          },
+          {
+            "text": "InputNumberSlots",
+            "link": "/api/InputNumber/interfaces/InputNumberSlots"
+          }
+        ]
+      },
+      {
         "text": "Textarea 文本域",
         "link": "/api/Textarea/README",
         "collapsed": true,
