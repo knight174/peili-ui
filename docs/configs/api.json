@@ -406,6 +406,33 @@
             "link": "/api/Switch/interfaces/SwitchSlots"
           }
         ]
+      },
+      {
+        "text": "Slider 滑块",
+        "link": "/api/Slider/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "SliderEmits",
+            "link": "/api/Slider/interfaces/SliderEmits"
+          },
+          {
+            "text": "SliderExpose",
+            "link": "/api/Slider/interfaces/SliderExpose"
+          },
+          {
+            "text": "SliderProps",
+            "link": "/api/Slider/interfaces/SliderProps"
+          },
+          {
+            "text": "SliderSlotScope",
+            "link": "/api/Slider/interfaces/SliderSlotScope"
+          },
+          {
+            "text": "SliderSlots",
+            "link": "/api/Slider/interfaces/SliderSlots"
+          }
+        ]
       }
     ]
   },

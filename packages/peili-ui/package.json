@@ -75,6 +75,7 @@
     "@peili-ui/separator": "workspace:^",
     "@peili-ui/shared": "workspace:^",
     "@peili-ui/skeleton": "workspace:^",
+    "@peili-ui/slider": "workspace:^",
     "@peili-ui/styles": "workspace:^",
     "@peili-ui/switch": "workspace:^",
     "@peili-ui/table": "workspace:^",

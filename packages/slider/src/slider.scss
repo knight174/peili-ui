@@ -1,0 +1,502 @@
+.pl-slider {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-xxs);
+  color: var(--pl-slider-label-color);
+  vertical-align: middle;
+
+  /* Semantic fill variants */
+  &.pl-slider--default,
+  &.pl-slider--primary {
+    --pl-slider-fill-color: rgb(var(--pl-primary));
+    --pl-slider-thumb-color: rgb(var(--pl-primary));
+    --pl-slider-thumb-border-color: rgb(var(--pl-primary-foreground));
+  }
+
+  &.pl-slider--secondary {
+    --pl-slider-fill-color: rgb(var(--pl-secondary-foreground));
+    --pl-slider-thumb-color: rgb(var(--pl-secondary-foreground));
+    --pl-slider-thumb-border-color: rgb(var(--pl-background));
+  }
+
+  &.pl-slider--success {
+    --pl-slider-fill-color: rgb(var(--pl-success));
+    --pl-slider-thumb-color: rgb(var(--pl-success));
+    --pl-slider-thumb-border-color: rgb(var(--pl-success-foreground));
+  }
+
+  &.pl-slider--warning {
+    --pl-slider-fill-color: rgb(var(--pl-warning));
+    --pl-slider-thumb-color: rgb(var(--pl-warning));
+    --pl-slider-thumb-border-color: rgb(var(--pl-warning-foreground));
+  }
+
+  &.pl-slider--destructive {
+    --pl-slider-fill-color: rgb(var(--pl-destructive));
+    --pl-slider-thumb-color: rgb(var(--pl-destructive));
+    --pl-slider-thumb-border-color: rgb(var(--pl-destructive-foreground));
+  }
+
+  &.pl-slider--info {
+    --pl-slider-fill-color: rgb(var(--pl-info));
+    --pl-slider-thumb-color: rgb(var(--pl-info));
+    --pl-slider-thumb-border-color: rgb(var(--pl-info-foreground));
+  }
+
+  /* Validation statuses（与 variant 类名隔离；同步填充色与 thumb） */
+  &.pl-slider--status-error {
+    --pl-slider-fill-color: rgb(var(--pl-destructive));
+    --pl-slider-thumb-color: rgb(var(--pl-destructive));
+    --pl-slider-thumb-border-color: rgb(var(--pl-destructive-foreground));
+    --pl-slider-focus-ring-color: rgb(var(--pl-destructive));
+    --pl-slider-track-color: color-mix(
+      in srgb,
+      rgb(var(--pl-destructive)) 28%,
+      rgb(var(--pl-muted-foreground) / 0.18)
+    );
+  }
+
+  &.pl-slider--status-warning {
+    --pl-slider-fill-color: rgb(var(--pl-warning));
+    --pl-slider-thumb-color: rgb(var(--pl-warning));
+    --pl-slider-thumb-border-color: rgb(var(--pl-warning-foreground));
+    --pl-slider-focus-ring-color: rgb(var(--pl-warning));
+    --pl-slider-track-color: color-mix(
+      in srgb,
+      rgb(var(--pl-warning)) 28%,
+      rgb(var(--pl-muted-foreground) / 0.18)
+    );
+  }
+
+  &.pl-slider--status-success {
+    --pl-slider-fill-color: rgb(var(--pl-success));
+    --pl-slider-thumb-color: rgb(var(--pl-success));
+    --pl-slider-thumb-border-color: rgb(var(--pl-success-foreground));
+    --pl-slider-focus-ring-color: rgb(var(--pl-success));
+  }
+
+  /* Size presets — hit area aligns with Button / Input rhythm */
+  &.pl-slider--xs {
+    --pl-slider-track-size: 2px;
+    --pl-slider-thumb-size: 12px;
+    --pl-slider-hit-size: var(--pl-spacing-lg);
+    --pl-slider-font-size: var(--pl-font-size-xs);
+    --pl-slider-value-min-width: 2.5ch;
+  }
+
+  &.pl-slider--small {
+    --pl-slider-track-size: 4px;
+    --pl-slider-thumb-size: 14px;
+    --pl-slider-hit-size: var(--pl-spacing-xl);
+    --pl-slider-font-size: var(--pl-font-size-xs);
+    --pl-slider-value-min-width: 2.75ch;
+  }
+
+  &.pl-slider--large {
+    --pl-slider-track-size: 8px;
+    --pl-slider-thumb-size: 20px;
+    --pl-slider-hit-size: 40px;
+    --pl-slider-font-size: var(--pl-font-size-md);
+    --pl-slider-value-min-width: 3.5ch;
+  }
+
+  &.pl-slider--block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* 非通栏水平滑块默认宽度 */
+  &:not(.pl-slider--block):not(.pl-slider--vertical) {
+    .pl-slider__row {
+      inline-size: auto;
+    }
+
+    .pl-slider__control {
+      flex: 0 0 auto;
+      inline-size: var(--pl-slider-horizontal-size, 200px);
+    }
+  }
+
+  /* 有刻度时预留文案空间，避免与下方内容重叠 */
+  &.pl-slider--has-marks:not(.pl-slider--vertical) {
+    padding-block-end: calc(var(--pl-font-size-xs) * var(--pl-line-height-tight) + 8px);
+  }
+
+  &.pl-slider--has-marks.pl-slider--vertical {
+    padding-inline-end: calc(var(--pl-font-size-xs) * 3 + 12px);
+  }
+
+  /*
+   * 竖直模式：writing-mode: vertical-lr 会旋转逻辑轴
+   * — inline-size → 物理高度；block-size → 物理宽度
+   */
+  &.pl-slider--vertical {
+    align-items: flex-start;
+
+    .pl-slider__row {
+      flex-direction: column;
+      align-items: center;
+      /* 非 block 时由 control 的固定高度撑起，避免百分比解析到视口 */
+      block-size: auto;
+    }
+
+    .pl-slider__control {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      inline-size: var(--pl-slider-hit-size);
+      block-size: var(--pl-slider-vertical-size, 200px);
+      /* 不设 overflow:hidden，避免裁切侧向刻度文案 */
+    }
+
+    .pl-slider__value {
+      justify-content: center;
+      min-inline-size: 0;
+    }
+
+    &.pl-slider--block {
+      block-size: var(--pl-slider-vertical-size, 200px);
+      inline-size: auto;
+
+      .pl-slider__row {
+        block-size: 100%;
+      }
+
+      .pl-slider__control {
+        flex: 1 1 auto;
+        block-size: 100%;
+      }
+    }
+
+    .pl-slider__input {
+      /*
+       * 竖直模式用水平滑块 + rotate，避开 WebKit writing-mode 下
+       * ::-webkit-slider-* 伪元素宽高/背景全面失效的问题。
+       * -90deg：本地左(min)→下，右(max)→上。
+       * 注意：不可再写 block-size/inline-size: auto，会覆盖 height/width。
+       */
+      width: var(--pl-slider-vertical-size, 200px);
+      height: var(--pl-slider-hit-size);
+      inline-size: var(--pl-slider-vertical-size, 200px);
+      block-size: var(--pl-slider-hit-size);
+      writing-mode: horizontal-tb;
+      direction: ltr;
+      transform: rotate(-90deg);
+      transform-origin: center;
+      flex-shrink: 0;
+      --pl-slider-direction: to right;
+    }
+
+    &.pl-slider--reverse .pl-slider__input {
+      transform: rotate(90deg);
+    }
+
+    .pl-slider__marks {
+      inset-block: calc(var(--pl-slider-thumb-size) / 2);
+      inset-inline: 0;
+    }
+
+    .pl-slider__mark {
+      inset-block-start: auto;
+      inset-block-end: var(--pl-slider-mark-percent);
+      inset-inline-start: 50%;
+      translate: -50% 50%;
+    }
+
+    &.pl-slider--reverse .pl-slider__mark {
+      inset-block-end: auto;
+      inset-block-start: var(--pl-slider-mark-percent);
+      translate: -50% -50%;
+    }
+
+    .pl-slider__mark-dot {
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      translate: -50% -50%;
+    }
+
+    .pl-slider__mark-label {
+      inset-block-start: 50%;
+      inset-inline-start: calc(50% + var(--pl-slider-hit-size) / 2 + 6px);
+      translate: 0 -50%;
+      margin: 0;
+    }
+
+  }
+
+  /* 水平 reverse：在 control 上设 direction，使 input 与 marks 同向 */
+  &.pl-slider--reverse:not(.pl-slider--vertical) {
+    .pl-slider__control {
+      direction: rtl;
+    }
+
+    .pl-slider__input {
+      --pl-slider-direction: to left;
+    }
+  }
+
+  &.pl-slider--disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+
+    .pl-slider__input {
+      cursor: not-allowed;
+    }
+  }
+
+  &.pl-slider--readonly:not(.pl-slider--disabled),
+  &.pl-slider--loading:not(.pl-slider--disabled) {
+    .pl-slider__input {
+      cursor: default;
+    }
+  }
+}
+
+.pl-slider__label {
+  color: var(--pl-slider-label-color);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  line-height: var(--pl-line-height-tight);
+  cursor: pointer;
+
+  .pl-slider--disabled & {
+    cursor: not-allowed;
+  }
+}
+
+.pl-slider__row {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-slider-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.pl-slider__prefix,
+.pl-slider__suffix {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  font-size: var(--pl-slider-font-size);
+  color: rgb(var(--pl-muted-foreground));
+}
+
+.pl-slider__control {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.pl-slider__input {
+  /*
+   * 默认方向；reverse / :dir(rtl) 以更高优先级覆盖。
+   * 勿在此硬重置后再在根上设 --pl-slider-direction，否则 reverse 会被盖掉。
+   */
+  --pl-slider-direction: to right;
+  /* thumb 半径补偿：填充止于 thumb 中心行程 [thumb/2, 100%-thumb/2] */
+  --pl-slider-progress: calc(
+    (var(--pl-slider-thumb-size) / 2)
+    + (100% - var(--pl-slider-thumb-size)) * var(--pl-slider-percent-value, 0) / 100
+  );
+
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--pl-slider-hit-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--pl-slider-fill-color);
+  color: inherit;
+
+  &:dir(rtl) {
+    --pl-slider-direction: to left;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-slider-focus-ring-color);
+    outline-offset: 4px;
+    border-radius: var(--pl-radius-sm);
+  }
+
+  @media (forced-colors: active) {
+    &:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+/* WebKit / Blink — MUST remain separate from Firefox selectors */
+.pl-slider__input::-webkit-slider-runnable-track {
+  block-size: var(--pl-slider-track-size);
+  border: 0;
+  border-radius: var(--pl-slider-track-radius);
+  background: linear-gradient(
+    var(--pl-slider-direction),
+    var(--pl-slider-fill-color) var(--pl-slider-progress),
+    var(--pl-slider-track-color) var(--pl-slider-progress)
+  );
+}
+
+.pl-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--pl-slider-thumb-size);
+  block-size: var(--pl-slider-thumb-size);
+  margin-block-start: calc((var(--pl-slider-track-size) - var(--pl-slider-thumb-size)) / 2);
+  border: 2px solid var(--pl-slider-thumb-border-color);
+  border-radius: var(--pl-slider-thumb-radius);
+  background: var(--pl-slider-thumb-color);
+  box-shadow: var(--pl-slider-thumb-shadow);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* hover/active 缩放：排除 blocked，且不合并 vendor 选择器 */
+.pl-slider:not(.pl-slider--blocked) .pl-slider__input:hover:not(:disabled)::-webkit-slider-thumb {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.06);
+  }
+}
+
+.pl-slider:not(.pl-slider--blocked) .pl-slider__input:active:not(:disabled)::-webkit-slider-thumb {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.1);
+    box-shadow: var(--pl-shadow-md);
+  }
+}
+
+/* Firefox — MUST remain separate from WebKit selectors */
+.pl-slider__input::-moz-range-track {
+  block-size: var(--pl-slider-track-size);
+  border: 0;
+  border-radius: var(--pl-slider-track-radius);
+  background: var(--pl-slider-track-color);
+}
+
+.pl-slider__input::-moz-range-progress {
+  block-size: var(--pl-slider-track-size);
+  border-radius: var(--pl-slider-track-radius);
+  background: var(--pl-slider-fill-color);
+}
+
+.pl-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--pl-slider-thumb-size);
+  block-size: var(--pl-slider-thumb-size);
+  border: 2px solid var(--pl-slider-thumb-border-color);
+  border-radius: var(--pl-slider-thumb-radius);
+  background: var(--pl-slider-thumb-color);
+  box-shadow: var(--pl-slider-thumb-shadow);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.pl-slider:not(.pl-slider--blocked) .pl-slider__input:hover:not(:disabled)::-moz-range-thumb {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.06);
+  }
+}
+
+.pl-slider:not(.pl-slider--blocked) .pl-slider__input:active:not(:disabled)::-moz-range-thumb {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.1);
+    box-shadow: var(--pl-shadow-md);
+  }
+}
+
+/* 竖直模式复用水平 track/thumb 规则（input 已 rotate），无需再覆盖伪元素 */
+
+.pl-slider__marks {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--pl-slider-thumb-size) / 2);
+  pointer-events: none;
+}
+
+.pl-slider__mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--pl-slider-mark-percent);
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* 仅圆点相对轨道中心点居中，文案绝对定位到轨道外侧 */
+.pl-slider__mark-dot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--pl-radius-full);
+  background: var(--pl-slider-track-color);
+  box-shadow: 0 0 0 1px rgb(var(--pl-background));
+  translate: -50% -50%;
+  transition: background-color 150ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.pl-slider__mark--active .pl-slider__mark-dot {
+  background: var(--pl-slider-fill-color);
+}
+
+.pl-slider__mark-label {
+  position: absolute;
+  inset-block-start: calc(var(--pl-slider-hit-size) / 2 + 4px);
+  inset-inline-start: 0;
+  color: rgb(var(--pl-muted-foreground));
+  font-size: var(--pl-font-size-xs);
+  line-height: var(--pl-line-height-tight);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.pl-slider__value {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--pl-spacing-xxs);
+  align-items: center;
+  justify-content: flex-end;
+  min-inline-size: var(--pl-slider-value-min-width);
+  color: var(--pl-slider-value-color);
+  font-size: var(--pl-slider-font-size);
+  font-weight: var(--pl-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pl-slider__loading {
+  display: inline-flex;
+  align-items: center;
+  color: var(--pl-slider-fill-color);
+}
+
+.pl-slider__spinner {
+  font-size: 1em;
+}

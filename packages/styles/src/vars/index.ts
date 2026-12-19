@@ -24,6 +24,7 @@ import type { CardCssVarsConfig } from './component/card';
 import type { AvatarCssVarsConfig } from './component/avatar';
 import type { EmptyCssVarsConfig } from './component/empty';
 import type { ProgressCssVarsConfig } from './component/progress';
+import type { SliderCssVarsConfig } from './component/slider';
 import type { SkeletonCssVarsConfig } from './component/skeleton';
 import type { TabsCssVarsConfig } from './component/tabs';
 import type { CollapseCssVarsConfig } from './component/collapse';
@@ -61,6 +62,7 @@ export interface PeiliuiCssVarsConfig
   AvatarCssVarsConfig,
   EmptyCssVarsConfig,
   ProgressCssVarsConfig,
+  SliderCssVarsConfig,
   SkeletonCssVarsConfig,
   TabsCssVarsConfig,
   CollapseCssVarsConfig,

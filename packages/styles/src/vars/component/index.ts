@@ -23,6 +23,7 @@ export * from './card';
 export * from './avatar';
 export * from './empty';
 export * from './progress';
+export * from './slider';
 export * from './skeleton';
 export * from './tabs';
 export * from './collapse';

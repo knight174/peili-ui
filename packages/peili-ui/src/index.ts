@@ -5,6 +5,7 @@ export * from '@peili-ui/input-number';
 export * from '@peili-ui/textarea';
 export * from '@peili-ui/select';
 export * from '@peili-ui/switch';
+export * from '@peili-ui/slider';
 export * from '@peili-ui/checkbox';
 export * from '@peili-ui/radio';
 export * from '@peili-ui/form';
