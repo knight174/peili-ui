@@ -76,6 +76,7 @@
     "@peili-ui/skeleton": "workspace:^",
     "@peili-ui/styles": "workspace:^",
     "@peili-ui/switch": "workspace:^",
+    "@peili-ui/table": "workspace:^",
     "@peili-ui/tabs": "workspace:^",
     "@peili-ui/tag": "workspace:^",
     "@peili-ui/textarea": "workspace:^",

@@ -635,6 +635,9 @@ importers:
       '@peili-ui/switch':
         specifier: workspace:^
         version: link:../switch
+      '@peili-ui/table':
+        specifier: workspace:^
+        version: link:../table
       '@peili-ui/tabs':
         specifier: workspace:^
         version: link:../tabs
@@ -834,6 +837,46 @@ importers:
       '@peili-ui/shared':
         specifier: workspace:^
         version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)(supports-color@7.2.0)
+
+  packages/table:
+    dependencies:
+      '@peili-ui/button':
+        specifier: workspace:^
+        version: link:../button
+      '@peili-ui/checkbox':
+        specifier: workspace:^
+        version: link:../checkbox
+      '@peili-ui/dropdown':
+        specifier: workspace:^
+        version: link:../dropdown
+      '@peili-ui/empty':
+        specifier: workspace:^
+        version: link:../empty
+      '@peili-ui/pagination':
+        specifier: workspace:^
+        version: link:../pagination
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      '@peili-ui/skeleton':
+        specifier: workspace:^
+        version: link:../skeleton
+      '@peili-ui/tooltip':
+        specifier: workspace:^
+        version: link:../tooltip
       vue:
         specifier: '>=3.0.0'
         version: 3.4.34(typescript@5.5.4)
@@ -5918,8 +5961,8 @@ packages:
   vue-component-type-helpers@3.3.14:
     resolution: {integrity: sha512-Pq3+OnbCiPCHk0R7KSZrx+j/XXaUn2kSQ1epxq60w8CPbByLjC1EJgV51n4WY851sTXUVzsNMuitywdkdVyKjA==}
 
-  vue-component-type-helpers@3.4.1:
-    resolution: {integrity: sha512-kQnhP/qB9F6tWk3vzGXXXYFBbLSDn8KGM+V1TkxzCPJCdcXyArxKUpcJwFoUDUzJ6fnBoXlcxX+RYPeNupQeBg==}
+  vue-component-type-helpers@3.4.3:
+    resolution: {integrity: sha512-TBhm70HDTWAZTKZbVbpckGA1toMRHzKQVSpqMmHGzCwhpRDlU8CBNwOeVlzW/6kPeAockfru2c3juh3l/k8XMQ==}
 
   vue-demi@0.14.10:
     resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
@@ -7778,7 +7821,7 @@ snapshots:
       ts-dedent: 2.2.0
       type-fest: 2.19.0
       vue: 3.4.34(typescript@5.5.4)
-      vue-component-type-helpers: 3.4.1
+      vue-component-type-helpers: 3.4.3
 
   '@testing-library/dom@10.1.0':
     dependencies:
@@ -11679,7 +11722,7 @@ snapshots:
 
   vue-component-type-helpers@3.3.14: {}
 
-  vue-component-type-helpers@3.4.1: {}
+  vue-component-type-helpers@3.4.3: {}
 
   vue-demi@0.14.10(vue@3.4.34(typescript@5.5.4)):
     dependencies:

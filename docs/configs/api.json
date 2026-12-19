@@ -548,6 +548,53 @@
         ]
       },
       {
+        "text": "Table 数据表格",
+        "link": "/api/Table/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "TableActionCommandPayload",
+            "link": "/api/Table/interfaces/TableActionCommandPayload"
+          },
+          {
+            "text": "TableCellSlotScope",
+            "link": "/api/Table/interfaces/TableCellSlotScope"
+          },
+          {
+            "text": "TableColumn",
+            "link": "/api/Table/interfaces/TableColumn"
+          },
+          {
+            "text": "TableEmits",
+            "link": "/api/Table/interfaces/TableEmits"
+          },
+          {
+            "text": "TableEmptySlotScope",
+            "link": "/api/Table/interfaces/TableEmptySlotScope"
+          },
+          {
+            "text": "TableExpose",
+            "link": "/api/Table/interfaces/TableExpose"
+          },
+          {
+            "text": "TableHeaderSlotScope",
+            "link": "/api/Table/interfaces/TableHeaderSlotScope"
+          },
+          {
+            "text": "TablePaginationConfig",
+            "link": "/api/Table/interfaces/TablePaginationConfig"
+          },
+          {
+            "text": "TableProps",
+            "link": "/api/Table/interfaces/TableProps"
+          },
+          {
+            "text": "TableSlots",
+            "link": "/api/Table/interfaces/TableSlots"
+          }
+        ]
+      },
+      {
         "text": "Collapse 折叠面板",
         "link": "/api/Collapse/README",
         "collapsed": true,

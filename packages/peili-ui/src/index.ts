@@ -28,6 +28,7 @@ export * from '@peili-ui/tabs';
 export * from '@peili-ui/collapse';
 export * from '@peili-ui/breadcrumb';
 export * from '@peili-ui/pagination';
+export * from '@peili-ui/table';
 export * from '@peili-ui/shared';
 export * from '@peili-ui/styles';
 export * from '@peili-ui/config-provider';
