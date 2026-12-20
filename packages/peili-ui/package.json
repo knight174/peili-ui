@@ -71,6 +71,7 @@
     "@peili-ui/popup": "workspace:^",
     "@peili-ui/progress": "workspace:^",
     "@peili-ui/radio": "workspace:^",
+    "@peili-ui/segmented": "workspace:^",
     "@peili-ui/select": "workspace:^",
     "@peili-ui/separator": "workspace:^",
     "@peili-ui/shared": "workspace:^",

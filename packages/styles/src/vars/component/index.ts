@@ -26,6 +26,7 @@ export * from './progress';
 export * from './slider';
 export * from './skeleton';
 export * from './tabs';
+export * from './segmented';
 export * from './collapse';
 export * from './breadcrumb';
 export * from './pagination';

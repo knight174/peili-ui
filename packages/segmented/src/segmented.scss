@@ -1,0 +1,256 @@
+.pl-segmented {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  gap: var(--pl-segmented-gap);
+  align-items: stretch;
+  block-size: var(--pl-segmented-height);
+  min-block-size: var(--pl-segmented-height);
+  max-inline-size: 100%;
+  padding: var(--pl-segmented-padding);
+  font-family: inherit;
+  font-size: var(--pl-segmented-font-size);
+  font-weight: var(--pl-segmented-font-weight);
+  line-height: 1.25;
+  color: var(--pl-segmented-color);
+  vertical-align: middle;
+  background-color: var(--pl-segmented-bg-color);
+  border: 1px solid var(--pl-segmented-border-color);
+  border-radius: var(--pl-segmented-radius);
+
+  /* Visually hidden native radios keep a11y tree, Tab order, and form submit */
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  &__item {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    padding-block: 0;
+    padding-inline: var(--pl-segmented-item-padding-x);
+    color: inherit;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--pl-segmented-item-bg-color);
+    border: 1px solid transparent;
+    border-radius: var(--pl-segmented-item-radius);
+    transition:
+      color 150ms ease-out,
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      scale 120ms ease-out;
+
+    &--active {
+      color: var(--pl-segmented-active-color);
+      background-color: var(--pl-segmented-item-active-bg-color);
+      border-color: var(--pl-segmented-item-active-border-color);
+      box-shadow: var(--pl-segmented-item-active-shadow);
+    }
+
+    &--disabled {
+      color: var(--pl-segmented-disabled-color);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    &--icon-only {
+      aspect-ratio: 1;
+      min-inline-size: unset;
+      padding-inline: 0;
+      inline-size: auto;
+      block-size: auto;
+      align-self: stretch;
+    }
+
+    &:has(.pl-segmented__input:focus-visible) {
+      outline: 2px solid var(--pl-segmented-focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Hover / active 仅在可交互时生效 */
+  &:not(.pl-segmented--disabled, .pl-segmented--readonly, .pl-segmented--loading) {
+    .pl-segmented__item:not(
+      .pl-segmented__item--disabled,
+      .pl-segmented__item--active,
+      .pl-segmented__item--loading
+    ):hover {
+      color: var(--pl-segmented-hover-color);
+      background-color: var(--pl-segmented-item-hover-bg-color);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-segmented__item:not(
+        .pl-segmented__item--disabled,
+        .pl-segmented__item--active,
+        .pl-segmented__item--loading
+      ):active {
+        scale: 0.98;
+      }
+    }
+  }
+
+  &__content {
+    position: relative;
+    display: inline-flex;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  &__body {
+    display: inline-flex;
+    gap: var(--pl-spacing-xxs);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    &--inert {
+      visibility: hidden;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--pl-segmented-icon-size);
+  }
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--pl-segmented-icon-size);
+    pointer-events: none;
+  }
+
+  &__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__spinner {
+    display: inline-flex;
+  }
+
+  /* Variants */
+  &--outline {
+    --pl-segmented-bg-color: transparent;
+    --pl-segmented-border-color: rgb(var(--pl-border));
+    --pl-segmented-item-active-bg-color: rgb(var(--pl-secondary));
+    --pl-segmented-item-active-border-color: rgb(var(--pl-border));
+  }
+
+  /* Status */
+  &--status-error {
+    --pl-segmented-border-color: rgb(var(--pl-destructive));
+    --pl-segmented-focus-ring-color: rgb(var(--pl-destructive));
+  }
+
+  &--status-warning {
+    --pl-segmented-border-color: rgb(var(--pl-warning));
+    --pl-segmented-focus-ring-color: rgb(var(--pl-warning));
+  }
+
+  &--status-success {
+    --pl-segmented-border-color: rgb(var(--pl-success));
+    --pl-segmented-focus-ring-color: rgb(var(--pl-success));
+  }
+
+  /* Sizes — align to Button / Input: 24 / 28 / 32 / 40 */
+  &--xs {
+    --pl-segmented-height: var(--pl-spacing-lg);
+    --pl-segmented-padding: 1px;
+    --pl-segmented-item-padding-x: var(--pl-spacing-xs);
+    --pl-segmented-font-size: var(--pl-font-size-xs);
+    --pl-segmented-icon-size: 12px;
+    --pl-segmented-radius: var(--pl-radius-sm);
+    --pl-segmented-item-radius: var(--pl-radius-xs);
+    --pl-segmented-gap: 1px;
+  }
+
+  &--small {
+    --pl-segmented-height: var(--pl-spacing-xl);
+    --pl-segmented-padding: 2px;
+    --pl-segmented-item-padding-x: var(--pl-spacing-sm);
+    --pl-segmented-font-size: var(--pl-font-size-xs);
+    --pl-segmented-icon-size: 14px;
+  }
+
+  &--large {
+    --pl-segmented-height: 40px;
+    --pl-segmented-item-padding-x: var(--pl-spacing-md);
+    --pl-segmented-font-size: var(--pl-font-size-md);
+    --pl-segmented-icon-size: 18px;
+  }
+
+  &--block {
+    display: flex;
+    inline-size: 100%;
+    align-self: stretch;
+
+    .pl-segmented__item {
+      flex: 1 1 0;
+      min-inline-size: 0;
+    }
+
+    .pl-segmented__item--icon-only {
+      aspect-ratio: auto;
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    /* 透明度只落在 item--disabled，避免与父级叠乘 */
+    .pl-segmented__item:not(.pl-segmented__item--disabled) {
+      opacity: 0.6;
+    }
+  }
+
+  &--readonly,
+  &--loading {
+    .pl-segmented__item:not(.pl-segmented__item--disabled) {
+      cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-segmented__item {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pl-segmented__item--active {
+      border-color: Highlight;
+    }
+
+    .pl-segmented__item:has(.pl-segmented__input:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

@@ -342,6 +342,33 @@
         ]
       },
       {
+        "text": "Segmented 分段控制器",
+        "link": "/api/Segmented/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "SegmentedEmits",
+            "link": "/api/Segmented/interfaces/SegmentedEmits"
+          },
+          {
+            "text": "SegmentedExpose",
+            "link": "/api/Segmented/interfaces/SegmentedExpose"
+          },
+          {
+            "text": "SegmentedOption",
+            "link": "/api/Segmented/interfaces/SegmentedOption"
+          },
+          {
+            "text": "SegmentedProps",
+            "link": "/api/Segmented/interfaces/SegmentedProps"
+          },
+          {
+            "text": "SegmentedSlots",
+            "link": "/api/Segmented/interfaces/SegmentedSlots"
+          }
+        ]
+      },
+      {
         "text": "Select 选择器",
         "link": "/api/Select/README",
         "collapsed": true,

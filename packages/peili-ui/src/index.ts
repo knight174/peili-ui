@@ -8,6 +8,7 @@ export * from '@peili-ui/switch';
 export * from '@peili-ui/slider';
 export * from '@peili-ui/checkbox';
 export * from '@peili-ui/radio';
+export * from '@peili-ui/segmented';
 export * from '@peili-ui/form';
 export * from '@peili-ui/popup';
 export * from '@peili-ui/overlay';

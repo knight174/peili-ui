@@ -27,6 +27,7 @@ import type { ProgressCssVarsConfig } from './component/progress';
 import type { SliderCssVarsConfig } from './component/slider';
 import type { SkeletonCssVarsConfig } from './component/skeleton';
 import type { TabsCssVarsConfig } from './component/tabs';
+import type { SegmentedCssVarsConfig } from './component/segmented';
 import type { CollapseCssVarsConfig } from './component/collapse';
 import type { BreadcrumbCssVarsConfig } from './component/breadcrumb';
 import type { PaginationCssVarsConfig } from './component/pagination';
@@ -65,6 +66,7 @@ export interface PeiliuiCssVarsConfig
   SliderCssVarsConfig,
   SkeletonCssVarsConfig,
   TabsCssVarsConfig,
+  SegmentedCssVarsConfig,
   CollapseCssVarsConfig,
   BreadcrumbCssVarsConfig,
   PaginationCssVarsConfig,
