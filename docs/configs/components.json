@@ -23,6 +23,7 @@
       { "text": "Radio 单选框", "link": "/components/radio" },
       { "text": "Segmented 分段控制器", "link": "/components/segmented" },
       { "text": "Select 选择器", "link": "/components/select" },
+      { "text": "Calendar 日历", "link": "/components/calendar" },
       { "text": "Switch 开关", "link": "/components/switch" },
       { "text": "Slider 滑块", "link": "/components/slider" }
     ]

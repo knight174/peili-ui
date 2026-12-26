@@ -250,6 +250,40 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)(supports-color@7.2.0)
 
+  packages/calendar:
+    dependencies:
+      '@peili-ui/button':
+        specifier: workspace:^
+        version: link:../button
+      '@peili-ui/icon':
+        specifier: workspace:^
+        version: link:../icon
+      '@peili-ui/input':
+        specifier: workspace:^
+        version: link:../input
+      '@peili-ui/popup':
+        specifier: workspace:^
+        version: link:../popup
+      '@peili-ui/select':
+        specifier: workspace:^
+        version: link:../select
+      '@peili-ui/shared':
+        specifier: workspace:^
+        version: link:../shared
+      vue:
+        specifier: '>=3.0.0'
+        version: 3.4.34(typescript@5.5.4)
+    devDependencies:
+      '@vue/test-utils':
+        specifier: ^2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.4.34)(@vue/server-renderer@3.4.34(vue@3.4.34(typescript@5.5.4)))(vue@3.4.34(typescript@5.5.4))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      vitest:
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@20.14.13)(happy-dom@21.0.4)(sass@1.77.8)(supports-color@7.2.0)
+
   packages/card:
     dependencies:
       '@peili-ui/shared':
@@ -591,6 +625,9 @@ importers:
       '@peili-ui/button':
         specifier: workspace:^
         version: link:../button
+      '@peili-ui/calendar':
+        specifier: workspace:^
+        version: link:../calendar
       '@peili-ui/card':
         specifier: workspace:^
         version: link:../card
@@ -6039,8 +6076,8 @@ packages:
   vue-component-type-helpers@3.3.14:
     resolution: {integrity: sha512-Pq3+OnbCiPCHk0R7KSZrx+j/XXaUn2kSQ1epxq60w8CPbByLjC1EJgV51n4WY851sTXUVzsNMuitywdkdVyKjA==}
 
-  vue-component-type-helpers@3.4.3:
-    resolution: {integrity: sha512-TBhm70HDTWAZTKZbVbpckGA1toMRHzKQVSpqMmHGzCwhpRDlU8CBNwOeVlzW/6kPeAockfru2c3juh3l/k8XMQ==}
+  vue-component-type-helpers@3.4.4:
+    resolution: {integrity: sha512-+UnAbTiMIaUl9WftpaJo9AcoZFinI6WDFH095S/CaSlbcP/fuPtKWEfk3V62CiK07m/hz5ZwT+5GA2cn95Yn7g==}
 
   vue-demi@0.14.10:
     resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
@@ -7899,7 +7936,7 @@ snapshots:
       ts-dedent: 2.2.0
       type-fest: 2.19.0
       vue: 3.4.34(typescript@5.5.4)
-      vue-component-type-helpers: 3.4.3
+      vue-component-type-helpers: 3.4.4
 
   '@testing-library/dom@10.1.0':
     dependencies:
@@ -11800,7 +11837,7 @@ snapshots:
 
   vue-component-type-helpers@3.3.14: {}
 
-  vue-component-type-helpers@3.4.3: {}
+  vue-component-type-helpers@3.4.4: {}
 
   vue-demi@0.14.10(vue@3.4.34(typescript@5.5.4)):
     dependencies:

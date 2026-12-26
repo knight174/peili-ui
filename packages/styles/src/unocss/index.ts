@@ -34,3 +34,4 @@ export * from './breadcrumb';
 export * from './pagination';
 export * from './form';
 export * from './table';
+export * from './calendar';

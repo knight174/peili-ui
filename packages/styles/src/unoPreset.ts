@@ -37,6 +37,7 @@ import {
   paginationConfig,
   formConfig,
   tableConfig,
+  calendarConfig,
 } from './unocss';
 
 /** 组件名称与预设对象的关系表 */
@@ -76,6 +77,7 @@ const configMaps = {
   pagination: paginationConfig,
   form: formConfig,
   table: tableConfig,
+  calendar: calendarConfig,
 } satisfies Record<string, UserConfig<Theme>>;
 
 type ConfigKeys = keyof typeof configMaps;

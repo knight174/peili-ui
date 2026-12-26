@@ -32,6 +32,7 @@ const groups = [
       { name: 'Radio 单选框', desc: '互斥单选控件，自动同步组级字段名以支持原生方向键导航，支持多语义变体、异步拦截与单选框组', link: '/components/radio' },
       { name: 'Segmented 分段控制器', desc: '紧凑互斥分段选择器，用于视图切换与筛选，支持四档尺寸、通栏、图标与异步拦截', link: '/components/segmented' },
       { name: 'Select 选择器', desc: '基于 Popup 的下拉选择器，支持单选、多选、分组、搜索与校验状态', link: '/components/select' },
+      { name: 'Calendar 日历', desc: '月视图日期选择，支持行内面板与基于 Input / Popup 的选择器模式，可限制范围并自定义单元格', link: '/components/calendar' },
       { name: 'Switch 开关', desc: '原生语义的二元状态开关，支持多语义变体、四档尺寸、加载拦截、自定义值与开关组', link: '/components/switch' },
       { name: 'Slider 滑块', desc: '基于原生 range 的数值滑块，支持语义变体、四档尺寸、刻度标记、竖直方向、加载与校验状态', link: '/components/slider' },
     ],

@@ -33,6 +33,7 @@ import type { BreadcrumbCssVarsConfig } from './component/breadcrumb';
 import type { PaginationCssVarsConfig } from './component/pagination';
 import type { FormCssVarsConfig } from './component/form';
 import type { TableCssVarsConfig } from './component/table';
+import type { CalendarCssVarsConfig } from './component/calendar';
 
 /** 导出组件库主题样式的整体类型（semantic ∪ component） */
 export interface PeiliuiCssVarsConfig
@@ -71,7 +72,8 @@ export interface PeiliuiCssVarsConfig
   BreadcrumbCssVarsConfig,
   PaginationCssVarsConfig,
   FormCssVarsConfig,
-  TableCssVarsConfig {
+  TableCssVarsConfig,
+  CalendarCssVarsConfig {
   [key: string]: string | undefined;
 }
 

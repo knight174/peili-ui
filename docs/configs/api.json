@@ -400,6 +400,33 @@
         ]
       },
       {
+        "text": "Calendar 日历",
+        "link": "/api/Calendar/README",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "CalendarDateSlotProps",
+            "link": "/api/Calendar/interfaces/CalendarDateSlotProps"
+          },
+          {
+            "text": "CalendarEmits",
+            "link": "/api/Calendar/interfaces/CalendarEmits"
+          },
+          {
+            "text": "CalendarExpose",
+            "link": "/api/Calendar/interfaces/CalendarExpose"
+          },
+          {
+            "text": "CalendarProps",
+            "link": "/api/Calendar/interfaces/CalendarProps"
+          },
+          {
+            "text": "CalendarSlots",
+            "link": "/api/Calendar/interfaces/CalendarSlots"
+          }
+        ]
+      },
+      {
         "text": "Switch 开关",
         "link": "/api/Switch/README",
         "collapsed": true,

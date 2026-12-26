@@ -4,6 +4,7 @@ export * from '@peili-ui/input';
 export * from '@peili-ui/input-number';
 export * from '@peili-ui/textarea';
 export * from '@peili-ui/select';
+export * from '@peili-ui/calendar';
 export * from '@peili-ui/switch';
 export * from '@peili-ui/slider';
 export * from '@peili-ui/checkbox';

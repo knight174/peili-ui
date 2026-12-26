@@ -53,6 +53,7 @@
     "@peili-ui/badge": "workspace:^",
     "@peili-ui/breadcrumb": "workspace:^",
     "@peili-ui/button": "workspace:^",
+    "@peili-ui/calendar": "workspace:^",
     "@peili-ui/card": "workspace:^",
     "@peili-ui/checkbox": "workspace:^",
     "@peili-ui/collapse": "workspace:^",
